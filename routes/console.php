@@ -1,0 +1,20 @@
+<?php
+
+use Illuminate\Foundation\Inspiring;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
+
+Artisan::command('inspire', function () {
+    $this->comment(Inspiring::quote());
+})->purpose('Display an inspiring quote');
+
+// Otomatis kembalikan user yang masa aktif Pro-nya habis ke paket Free (cek setiap jam)
+Schedule::command('packages:expire-overdue')
+    ->hourly()
+    ->withoutOverlapping();
+
+// Kirim email pengingat H-3 sebelum paket Pro berakhir (setiap pagi 08:00 WIB)
+Schedule::command('packages:remind-expiring --days=3')
+    ->dailyAt('08:00')
+    ->timezone('Asia/Jakarta')
+    ->withoutOverlapping();

@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Package extends Model
+{
+    protected $fillable = [
+        'code',
+        'product_type',
+        'store_product_id',
+        'name',
+        'price_idr',
+        'price_label',
+        'duration_days',
+        'is_pro',
+        'max_projects',
+        'max_rooms_per_project',
+        'max_floors_per_project',
+        'max_wa_shares_per_day',
+        'description',
+        'features',
+        'is_active',
+        'sort_order',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'price_idr' => 'integer',
+            'duration_days' => 'integer',
+            'is_pro' => 'boolean',
+            'max_projects' => 'integer',
+            'max_rooms_per_project' => 'integer',
+            'max_floors_per_project' => 'integer',
+            'max_wa_shares_per_day' => 'integer',
+            'features' => 'array',
+            'is_active' => 'boolean',
+            'sort_order' => 'integer',
+        ];
+    }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function entitledFeatures(): BelongsToMany
+    {
+        return $this->belongsToMany(Feature::class, 'package_feature')
+            ->withPivot(['limit_value', 'limit_unit'])
+            ->withTimestamps();
+    }
+
+    public static function productTypeOptions(): array
+    {
+        return [
+            'free' => 'Gratis (Free Tier)',
+            'pass' => 'Pass Harian / Jangka Pendek',
+            'one_time_unlock' => 'One-Time Unlock (Fitur Khusus)',
+            'subscription' => 'Langganan (Bulanan / Tahunan)',
+            'lifetime' => 'Lifetime (Sekali Bayar)',
+        ];
+    }
+
+    public function isLifetime(): bool
+    {
+        return $this->is_pro && $this->duration_days === null;
+    }
+
+    public function formattedPrice(): string
+    {
+        if ($this->price_label) {
+            return $this->price_label;
+        }
+
+        if ($this->price_idr <= 0) {
+            return 'Gratis (Rp0)';
+        }
+
+        return 'Rp' . number_format($this->price_idr, 0, ',', '.');
+    }
+
+    public function durationSummary(): string
+    {
+        if (! $this->is_pro) {
+            return 'Selamanya (Tier Gratis)';
+        }
+
+        if ($this->duration_days === null) {
+            return 'Lifetime (Selamanya)';
+        }
+
+        return "{$this->duration_days} Hari";
+    }
+}
