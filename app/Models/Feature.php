@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Feature extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['name', 'feature_code', 'description'];
+
+    public array $filterable = ['category', 'is_active'];
     protected $fillable = [
         'feature_code',
         'name',

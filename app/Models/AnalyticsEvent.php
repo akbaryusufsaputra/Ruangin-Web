@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AnalyticsEvent extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['event_name', 'app_version', 'channel', 'user.name'];
+
+    public array $filterable = ['event_name'];
     public $timestamps = false;
 
     protected $fillable = [

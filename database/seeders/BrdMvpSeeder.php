@@ -7,54 +7,13 @@ use App\Models\ContentItem;
 use App\Models\Feature;
 use App\Models\Package;
 use App\Models\User;
-use App\Support\RbacDefinitions;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\PermissionRegistrar;
 
 class BrdMvpSeeder extends Seeder
 {
     public function run(): void
     {
-        app(PermissionRegistrar::class)->forgetCachedPermissions();
-
-        // 1. Ensure all BRD permissions exist
-        foreach (array_keys(RbacDefinitions::permissions()) as $perm) {
-            Permission::firstOrCreate(['name' => $perm, 'guard_name' => 'web']);
-        }
-
-        // Refresh super_admin & admin permissions
-        $superAdminRole = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
-        $superAdminRole->syncPermissions(array_keys(RbacDefinitions::permissions()));
-
-        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
-        $adminRole->givePermissionTo(['features.manage', 'app_configs.manage', 'content.manage', 'analytics.view']);
-
-        // Seed additional BRD Section 5 Actor Roles
-        $brdRoles = [
-            'product_manager' => [
-                'access_admin_panel', 'features.manage', 'packages.view', 'packages.manage',
-                'app_configs.manage', 'content.manage', 'pricebook.view', 'pricebook.manage', 'analytics.view',
-            ],
-            'finance_monetization' => [
-                'access_admin_panel', 'packages.view', 'packages.manage', 'mobile_users.view', 'analytics.view', 'activity_logs.view',
-            ],
-            'marketing' => [
-                'access_admin_panel', 'content.manage', 'analytics.view', 'mobile_users.view', 'packages.view',
-            ],
-            'customer_support' => [
-                'access_admin_panel', 'mobile_users.view', 'packages.view', 'projects.view_all', 'activity_logs.view',
-            ],
-            'analyst_viewer' => [
-                'access_admin_panel', 'analytics.view', 'projects.view_all', 'packages.view', 'mobile_users.view',
-            ],
-        ];
-
-        foreach ($brdRoles as $roleName => $perms) {
-            $role = Role::firstOrCreate(['name' => $roleName, 'guard_name' => 'web']);
-            $role->syncPermissions($perms);
-        }
+        // BRD actor roles now live in RoleAndAdminSeeder (med-expo role format).
 
         // 2. Seed 20 Canonical Features matching AppFeature enum in ruangin_app
         $features = [

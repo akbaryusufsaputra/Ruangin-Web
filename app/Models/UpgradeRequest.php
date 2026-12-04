@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use App\Mail\UpgradeRequestedMail;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,11 @@ use Illuminate\Support\Facades\Mail;
 
 class UpgradeRequest extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['user.name', 'user.email', 'user_note'];
+
+    public array $filterable = ['status'];
     protected $fillable = [
         'user_id',
         'current_package_id',

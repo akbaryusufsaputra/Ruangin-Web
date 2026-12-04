@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ActivityLog extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['action', 'description', 'user.name'];
+
+    public array $filterable = ['action'];
     public $timestamps = false;
 
     protected $fillable = [

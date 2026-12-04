@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ContentItem extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['title', 'body'];
+
+    public array $filterable = ['content_type', 'status'];
     protected $fillable = [
         'content_type',
         'title',

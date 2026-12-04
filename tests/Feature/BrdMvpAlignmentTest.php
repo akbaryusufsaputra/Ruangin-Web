@@ -24,12 +24,12 @@ class BrdMvpAlignmentTest extends TestCase
         $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
 
         foreach ([
-            '/admin/features',
-            '/admin/packages',
-            '/admin/app-configs',
-            '/admin/content-items',
-            '/admin/installations',
-            '/admin/analytics-events',
+            '/backend/features',
+            '/backend/packages',
+            '/backend/app-configs',
+            '/backend/content-items',
+            '/backend/installations',
+            '/backend/analytics-events',
         ] as $path) {
             $this->actingAs($superAdmin)
                 ->get($path)

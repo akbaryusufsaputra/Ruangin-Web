@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\WelcomeRegisteredMail;
 use App\Models\ActivityLog;
 use App\Models\Package;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -39,7 +40,9 @@ class AuthController extends Controller
             'password' => $validated['password'],
         ]);
 
-        $user->assignRole('staff');
+        if ($staffRoleId = Role::where('slug', 'staff')->value('id')) {
+            $user->roles()->attach($staffRoleId);
+        }
         $user->forceFill(['last_login_at' => now()])->saveQuietly();
 
         ActivityLog::record(
@@ -141,8 +144,9 @@ class AuthController extends Controller
             'phone' => $user->phone,
             'user_type' => $user->user_type,
             'is_active' => (bool) $user->is_active,
-            'roles' => $user->getRoleNames()->values()->all(),
-            'permissions' => $user->getAllPermissions()->pluck('name')->values()->all(),
+            // Same role names as before the med-expo switch (super_admin, staff, ...).
+            'roles' => $user->roles->map(fn ($role) => str_replace('-', '_', $role->slug))->values()->all(),
+            'permissions' => $user->roles->flatMap(fn ($role) => $role->permissions ?? [])->unique()->values()->all(),
             'entitlement' => [
                 'is_pro' => $isPro,
                 'package_code' => $effectivePkg?->code ?? 'free',

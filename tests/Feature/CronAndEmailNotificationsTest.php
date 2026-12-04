@@ -117,7 +117,7 @@ class CronAndEmailNotificationsTest extends TestCase
         $mailable->assertSeeInHtml('temp12345');
 
         $this->actingAs($superAdmin)
-            ->get('/admin/upgrade-requests')
+            ->get('/backend/upgrade-requests')
             ->assertOk();
     }
 }

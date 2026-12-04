@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class AppConfig extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['config_key', 'description'];
+
+    public array $filterable = ['data_type'];
     protected $fillable = [
         'config_key',
         'description',

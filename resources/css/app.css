@@ -1,11 +1,1440 @@
-@import 'tailwindcss';
+/*
+ * The typefaces are loaded with a <link> in resources/views/app.blade.php
+ * rather than an @import here: the browser cannot start fetching a font that
+ * an @import declares until the whole bundle has parsed, whereas the <link>
+ * starts the fetch while the head is still being read.
+ */
+@import "vue-multiselect/dist/vue-multiselect.min.css";
+@import "tailwindcss";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   Med Expo design tokens
+
+   Every colour the interface uses is declared here. Components reference the
+   generated utilities (bg-primary, text-accent, ring-primary/20) rather than
+   literal hex values, so the whole product can be recoloured from this block.
+   ========================================================================== */
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  /*
+   * Three text faces, each with one job. Any face without a job gets removed —
+   * that is what keeps three from reading as decoration.
+   *
+   *   Poppins  base    — the voice of the product. Body copy, headings, page
+   *                      titles, the wordmark. Everything defaults to this.
+   *   Manrope  chrome  — navigation, buttons, labels, table headers. Narrower
+   *                      than Poppins, so a menu label fits in less width, and
+   *                      quiet enough that the chrome sits below the content.
+   *   Geist    data    — figures and table cells. Its tabular numerals line up
+   *                      down a column and its neutral shapes let a number read
+   *                      as data rather than as more prose.
+   *
+   * Geist Mono is reserved for identifiers (registration numbers, tokens):
+   * fixed advance widths let the eye compare them character by character.
+   *
+   * All four are SIL Open Font License 1.1, so commercial use is fine.
+   */
+  --font-sans:
+    Poppins, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --font-nav:
+    Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --font-data:
+    Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --font-mono:
+    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Wine — brand colour. Logo, primary actions, active navigation. */
+  --color-primary: #9b1b4a;
+  --color-primary-dark: #7e1139;
+  --color-primary-tint: #fce7ef;
+  --color-primary-wash: #fdf4f7;
+
+  /* Teal — success, live state, chart series. */
+  --color-accent: #0d9488;
+  --color-accent-dark: #0f766e;
+  --color-accent-tint: #d5f5ef;
+  --color-accent-wash: #f0fdfa;
+
+  /* Indigo — secondary actions that must not compete with the brand. */
+  --color-brand-indigo: #4f46e5;
+  --color-brand-indigo-dark: #4338ca;
+  --color-brand-indigo-tint: #e6e6fc;
+
+  /* Blue — in progress: submitted and genuinely still being worked on by
+     someone else, distinct from Indigo (a secondary action) and from Amber
+     (needs the viewer's own attention). Never a stand-in for success or
+     failure — see badge-info's one caller, an Abstract awaiting review. */
+  --color-info: #2563eb;
+  --color-info-tint: #dbeafe;
+
+  /* Ratings are a data series, not a warning or payment status. */
+  --color-rating: #d88b05;
+  --color-rating-track: #fff4d6;
+
+  /* Amber — pending, deadlines, anything needing attention but not failure. */
+  --color-warn: #d97706;
+  --color-warn-strong: #b45309;
+  --color-warn-tint: #fef3c7;
+  --color-warn-wash: #fffbeb;
+
+  /* Red — unpaid, destructive. */
+  --color-danger: #dc2626;
+  --color-danger-tint: #fee2e2;
+  --color-danger-wash: #fef2f2;
+
+  /* Surfaces and ink. */
+  --color-canvas: #eef2f7;
+  --color-surface: #ffffff;
+  --color-hairline: #e9eef5;
+  --color-ink: #1e293b;
+  --color-ink-strong: #0f172a;
+  --color-ink-muted: #64748b;
+  --color-ink-faint: #94a3b8;
+
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  --shadow-lifted: 0 8px 28px -8px rgb(15 23 42 / 0.16);
+
+  --spacing-230px: 230px;
+
+  --min-height-screen-95: 95vh;
+}
+
+@layer base {
+  button[type="button"],
+  button[type="submit"] {
+    @apply cursor-pointer;
+  }
+
+  /* The browser's own clear glyph ignores the palette; search boxes that
+     need one draw it themselves (MenuSearch). */
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Identifiers read as data, not prose. */
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  /*
+   * Figures use Geist: tabular numerals so columns line up, and neutral
+   * shapes so a number reads as data rather than as more prose.
+   *
+   * `.admin-card table tbody td` is here because the datatable component
+   * renders a plain table rather than the .admin-table class, and that is
+   * where the real data columns live.
+   */
+  .tnum,
+  .admin-table td,
+  .admin-card table tbody td,
+  .page-btn {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  @media (forced-colors: active) {
+    .feedback-rating-fill { background: CanvasText; forced-color-adjust: none; }
+  }
+  @media print {
+    .feedback-rating-fill { print-color-adjust: exact; }
+  }
+
+/* ==========================================================================
+   Surfaces
+   ========================================================================== */
+
+.admin-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-hairline);
+  padding: 1.5rem;
+}
+
+/* Page title block that opens every screen. */
+.page-header {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-hairline);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.page-header__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-strong);
+  line-height: 1.15;
+}
+
+.page-header__subtitle {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+/* Small capsule sitting beside a title, e.g. "Booth A-12". */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--color-accent-tint);
+  color: var(--color-accent-dark);
+  white-space: nowrap;
+}
+
+/* Live/status pill with a leading dot. */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--color-accent-tint);
+  color: var(--color-accent-dark);
+  white-space: nowrap;
+}
+
+.status-pill::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+/* ==========================================================================
+   Stat cards
+   ========================================================================== */
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stat-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stat-card__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+/* Tinted rounded square holding the card's icon. */
+.stat-card__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-hairline);
+  color: var(--color-ink-muted);
+}
+
+.stat-card__value {
+  font-family: var(--font-data);
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--color-ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card__meta {
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+/* Thin progress track used under a couple of the stat cards. */
+.stat-bar {
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--color-hairline);
+  overflow: hidden;
+}
+
+.stat-bar__fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+
+/* Tint variants for the icon chip. */
+.tint-primary {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+.tint-accent {
+  background: var(--color-accent-tint);
+  color: var(--color-accent-dark);
+}
+.tint-indigo {
+  background: var(--color-brand-indigo-tint);
+  color: var(--color-brand-indigo);
+}
+.tint-warn {
+  background: var(--color-warn-tint);
+  color: var(--color-warn-strong);
+}
+.tint-danger {
+  background: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+
+/* Whole-card tints for money summaries. */
+.stat-card--accent {
+  background: var(--color-accent-wash);
+  border-color: var(--color-accent-tint);
+}
+.stat-card--warn {
+  background: var(--color-warn-wash);
+  border-color: var(--color-warn-tint);
+}
+.stat-card--danger {
+  background: var(--color-danger-wash);
+  border-color: var(--color-danger-tint);
+}
+
+/* ==========================================================================
+   Notice banner
+   ========================================================================== */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-warn-tint);
+  background: var(--color-warn-wash);
+  flex-wrap: wrap;
+}
+
+/*
+ * On narrow screens the action has to drop below the text. Without this the
+ * button keeps its place on the row and squeezes the message into a column
+ * two or three words wide.
+ */
+.notice > :last-child {
+  flex-shrink: 0;
+}
+
+@media (max-width: 40rem) {
+  .notice__text {
+    flex-basis: 100%;
+  }
+
+  .notice > .btn-primary {
+    width: 100%;
+  }
+}
+
+.notice__icon {
+  flex-shrink: 0;
+  color: var(--color-warn-strong);
+  margin-top: 0.1rem;
+}
+
+.notice__title {
+  font-weight: 700;
+  color: var(--color-warn-strong);
+  font-size: 0.9375rem;
+}
+
+.notice__body {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  color: var(--color-warn-strong);
+  opacity: 0.85;
+}
+
+/*
+ * A plain statement, not a warning — for a box whose default state (nothing
+ * used yet, or some used with slots still free) has nothing to warn about.
+ * The plain `.notice` above stays yellow for the one state that still is a
+ * warning: a quota fully used up.
+ */
+.notice--neutral {
+  border-color: var(--color-hairline);
+  background: var(--color-surface);
+}
+
+.notice--neutral .notice__icon,
+.notice--neutral .notice__title,
+.notice--neutral .notice__body {
+  color: var(--color-ink-muted);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  font-family: var(--font-nav);
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background-color: var(--color-primary);
+  color: #fff;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 6px 18px -6px rgb(155 27 74 / 0.5);
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background-color: var(--color-accent);
+  color: #fff;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--color-accent-dark);
+  box-shadow: 0 6px 18px -6px rgb(13 148 136 / 0.5);
+}
+
+.btn-indigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background-color: var(--color-brand-indigo);
+  color: #fff;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-indigo:hover:not(:disabled) {
+  background-color: var(--color-brand-indigo-dark);
+  box-shadow: 0 6px 18px -6px rgb(79 70 229 / 0.5);
+}
+
+/* Outlined brand button, e.g. "Buy Additional Package" on the table screen. */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  transition: background-color 0.15s ease;
+}
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--color-primary-wash);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+  border: 1px solid var(--color-hairline);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/*
+ * The large size, for the purchase steps. Those screens are used by people
+ * who may not use a web app often, and a 36px button with 14px text is a
+ * target they miss — this one is 48px tall with 16px text. Combine with a
+ * variant: `btn-primary btn-lg`.
+ */
+.btn-lg {
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: var(--color-danger-tint);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-tint);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.btn-danger:hover:not(:disabled) {
+  background-color: #fecaca;
+}
+
+/* Bare icon button for table row actions. */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-faint);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+/*
+ * Hover uses the tint matching the button's own colour, so an edit action
+ * gives the same strength of feedback as a delete action.
+ */
+.btn-icon:hover {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+.btn-icon.text-primary:hover {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+.btn-icon--danger:hover {
+  background: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+
+/*
+ * Toggled-on state for an icon button that represents a mode rather than a
+ * one-shot action (calendar merge/unmerge, Full Program visibility). It fills
+ * with the tint instead of drawing a border, so an armed button reads the same
+ * way a hovered one does — no extra radius or outline vocabulary to learn.
+ */
+.btn-icon--on {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+.btn-icon--on:hover {
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+}
+
+/* Solid variant for the single primary action in an icon-only toolbar. */
+.btn-icon--primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+.btn-icon--primary:hover {
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+/* Icon buttons carry their glyph as an inline SVG of a fixed size. */
+.btn-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/*
+ * The one tooltip, drawn by resources/js/tooltip.js for anything with a
+ * `title`. Fixed and above every modal, because it follows the pointer
+ * wherever the element is. `data-side` is where it sits relative to the
+ * element; the arrow points back at it.
+ */
+.app-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 16rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  background: var(--color-ink-strong);
+  color: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: var(--shadow-lifted);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.app-tooltip.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.app-tooltip::after {
+  content: "";
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.app-tooltip[data-side="top"]::after {
+  bottom: -0.25rem;
+  left: calc(50% - 0.25rem);
+}
+.app-tooltip[data-side="bottom"]::after {
+  top: -0.25rem;
+  left: calc(50% - 0.25rem);
+}
+.app-tooltip[data-side="right"]::after {
+  left: -0.25rem;
+  top: calc(50% - 0.25rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-tooltip {
+    transition: none;
+    transform: none;
+  }
+}
+
+/*
+ * Fully rounded shape for the dashboard quick actions. Declared after the
+ * variants so it wins the border-radius when combined, e.g.
+ * class="btn-pill btn-primary".
+ */
+.btn-pill {
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+}
+
+/* ==========================================================================
+   Form controls
+   ========================================================================== */
+
+.admin-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.admin-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(155 27 74 / 0.12);
+}
+.admin-input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.admin-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 0.4rem;
+}
+
+/* Validation message shown under a control. */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--color-danger);
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-hairline);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.admin-table thead tr {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.admin-table thead th {
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid var(--color-hairline);
+  transition: background-color 0.1s ease;
+}
+
+.admin-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--color-primary-wash);
+}
+
+.admin-table tbody td {
+  padding: 0.9rem 1.1rem;
+  color: var(--color-ink);
+  vertical-align: middle;
+}
+
+/* Emphasised identity columns, as in the mockup's Reg Number / Full Name. */
+.admin-table .cell-strong {
+  font-weight: 700;
+  color: var(--color-ink-strong);
+}
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-primary {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+.badge-success {
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent-dark);
+}
+.badge-warning {
+  background-color: var(--color-warn-tint);
+  color: var(--color-warn-strong);
+}
+.badge-danger {
+  background-color: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+.badge-neutral {
+  background-color: var(--color-canvas);
+  color: var(--color-ink-muted);
+}
+.badge-indigo {
+  background-color: var(--color-brand-indigo-tint);
+  color: var(--color-brand-indigo);
+}
+.badge-info {
+  background-color: var(--color-info-tint);
+  color: var(--color-info);
+}
+
+/*
+ * One shape for every on/off row state in the admin (Active/Inactive,
+ * Published/Draft, Shown/Hidden). Teal reads as "on" and matches
+ * .badge-success; the off state stays neutral so a switched-off row is
+ * legible without looking like an error. Anything that is genuinely wrong
+ * uses .badge-danger instead.
+ */
+.badge-state-on {
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent-dark);
+}
+.badge-state-off {
+  background-color: var(--color-canvas);
+  color: var(--color-ink-muted);
+}
+
+/* Squared tag used for categories and packages in table cells. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+/* Payment-status pills, outlined so they read as state rather than action. */
+.state {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.state-paid {
+  background: var(--color-accent-wash);
+  border-color: var(--color-accent-tint);
+  color: var(--color-accent-dark);
+}
+.state-pending {
+  background: var(--color-warn-wash);
+  border-color: var(--color-warn-tint);
+  color: var(--color-warn-strong);
+}
+.state-unpaid {
+  background: var(--color-danger-wash);
+  border-color: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+
+/* ==========================================================================
+   Sidebar navigation
+   ========================================================================== */
+
+/*
+ * Navigation is chrome, not content: it should be quiet enough to disappear
+ * once the reader knows where things are. 13.5px in Manrope 600 reads clearly
+ * while sitting a step below the page content in the hierarchy — at 15px the
+ * menu competed with the page title for attention.
+ */
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.625rem;
+  font-family: var(--font-nav);
+  font-size: 0.845rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-ink-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/*
+ * Group heading above a run of menu items. Gives the eye somewhere to rest
+ * between the wordmark and the first link, and leaves an obvious place to
+ * split the menu once the Med Expo sections exist.
+ */
+.nav-section {
+  font-family: var(--font-nav);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  padding: 0 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.nav-item:hover {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.nav-item--active {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/*
+ * Everything else in the sidebar — brand wordmark, submenu links, the user
+ * card — follows the navigation typeface rather than the content one.
+ */
+.sidebar-type {
+  font-family: var(--font-nav);
+}
+
+/* Left accent bar marking the active entry. */
+.nav-item--active::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 0.1875rem;
+  border-radius: 9999px;
+  background: var(--color-primary);
+}
+
+.nav-item--active:hover {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+/* A count beside a sidebar entry — work waiting behind it (menuBadges). */
+.nav-count {
+  margin-left: auto;
+  min-width: 1.25rem;
+  padding: 0 0.4rem;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+/* Icon-only form used while the sidebar is collapsed. */
+.nav-item--compact {
+  justify-content: center;
+  gap: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* The accent bar has no room to sit outside a compact item. */
+.nav-item--compact.nav-item--active::before {
+  display: none;
+}
+
+/* ==========================================================================
+   Activity feed
+   ========================================================================== */
+
+.feed-item {
+  position: relative;
+  padding: 0 0 1.4rem 1.4rem;
+}
+
+/* Connecting line between entries. */
+.feed-item::before {
+  content: "";
+  position: absolute;
+  left: 0.28rem;
+  top: 1rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-hairline);
+}
+
+.feed-item:last-child {
+  padding-bottom: 0;
+}
+
+.feed-item:last-child::before {
+  display: none;
+}
+
+.feed-item__dot {
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+
+.feed-item__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-ink-strong);
+  line-height: 1.35;
+}
+
+.feed-item__body {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  line-height: 1.45;
+}
+
+.feed-item__time {
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled):not(.page-btn--active) {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.page-btn--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: lightgray white;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: white;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: lightgray;
+  border-radius: 20px;
+  border: 1px solid white;
+}
+
+/* Datatables default cell padding */
+.admin-card table thead th,
+.admin-card table tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+
+.admin-card table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.admin-card table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.ql-align-justify {
+  text-align: justify;
+}
+
+.ql-align-right {
+  text-align: right;
+}
+
+.ql-align-left {
+  text-align: left;
+}
+
+.ql-align-center {
+  text-align: center;
+}
+
+.multiselect__placeholder {
+  display: inline-block !important;
+  margin-bottom: 0px !important;
+  padding-top: 0px !important;
+  margin-left: 2px;
+  margin-top: 2px;
+  color: inherit !important;
+}
+
+.multiselect.invalid .multiselect__tags {
+  border: 1px solid #f86c6b !important;
+}
+
+.multiselect__option--highlight {
+  background: var(--color-primary) !important;
+}
+
+.multiselect__option--highlight:after {
+  background: var(--color-primary) !important;
+}
+
+.multiselect__tags {
+  border-color: var(--color-hairline) !important;
+  border-radius: var(--radius-control) !important;
+}
+
+.multiselect__tag {
+  background: var(--color-primary-tint) !important;
+  border: 1px solid transparent !important;
+  border-radius: 0.375rem !important;
+  color: var(--color-primary) !important;
+  font-weight: 600 !important;
+  margin-bottom: 0px !important;
+  margin-right: 5px !important;
+}
+
+.multiselect__tag-icon:after {
+  color: rgba(60, 60, 60, 0.5) !important;
+}
+
+.multiselect__tag-icon:focus,
+.multiselect__tag-icon:hover {
+  background: #f0f0f0 !important;
+}
+
+.multiselect__tag-icon:focus:after,
+.multiselect__tag-icon:hover:after {
+  color: red !important;
+}
+
+.ck-content blockquote {
+  display: block;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 40px;
+  margin-inline-end: 40px;
+}
+
+.ck-content strong,
+.ck-content b {
+  font-weight: bold;
+}
+
+.ck-content i,
+.ck-content address {
+  font-style: italic;
+}
+
+.ck-content h1 {
+  display: block;
+  font-size: 2em;
+  margin-block-start: 0.67em;
+  margin-block-end: 0.67em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-weight: bold;
+}
+
+.ck-content h2 {
+  display: block;
+  font-size: 1.5em;
+  margin-block-start: 0.83em;
+  margin-block-end: 0.83em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-weight: bold;
+}
+
+.ck-content h3 {
+  display: block;
+  font-size: 1.17em;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-weight: bold;
+}
+
+.ck-content h4 {
+  display: block;
+  margin-block-start: 1.33em;
+  margin-block-end: 1.33em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-weight: bold;
+}
+
+.ck-content h5 {
+  display: block;
+  font-size: 0.83em;
+  margin-block-start: 1.67em;
+  margin-block-end: 1.67em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-weight: bold;
+}
+
+.ck-content h6 {
+  display: block;
+  font-size: 0.67em;
+  margin-block-start: 2.33em;
+  margin-block-end: 2.33em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  font-weight: bold;
+}
+
+.ck-content table {
+  display: table;
+  border-collapse: separate;
+  border-spacing: 2px;
+  border-color: gray;
+}
+
+.ck-content .table table td {
+  border: 1px solid #bfbfbf !important;
+}
+
+.ck-content thead {
+  display: table-header-group;
+  vertical-align: middle;
+  border-color: inherit;
+}
+
+.ck-content tbody {
+  display: table-row-group;
+  vertical-align: middle;
+  border-color: inherit;
+}
+
+.ck-content tfoot {
+  display: table-footer-group;
+  vertical-align: middle;
+  border-color: inherit;
+}
+
+.ck-content table > tr {
+  vertical-align: middle;
+}
+
+.ck-content col {
+  display: table-column;
+}
+
+.ck-content colgroup {
+  display: table-column-group;
+}
+
+.ck-content tr {
+  display: table-row;
+  vertical-align: inherit;
+  border-color: inherit;
+}
+
+.ck-content td,
+.ck-content th {
+  display: table-cell;
+  vertical-align: inherit;
+}
+
+.ck-content th {
+  font-weight: bold;
+}
+
+.ck-content caption {
+  display: table-caption;
+  text-align: center;
+}
+
+.ck-content ul,
+.ck-content menu,
+.ck-content dir {
+  display: block;
+  list-style-type: disc;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  padding-inline-start: 40px;
+}
+
+.ck-content ol {
+  display: block;
+  list-style-type: decimal;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  padding-inline-start: 40px;
+}
+
+.ck-content li {
+  display: list-item;
+  text-align: match-parent;
+}
+
+.ck-content ::marker {
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+  text-transform: none;
+}
+
+.ck-content ul ul,
+.ck-content ol ul {
+  list-style-type: circle;
+}
+
+.ck-content ol ol ul,
+.ck-content ol ul ul,
+.ck-content ul ol ul,
+.ck-content ul ul ul {
+  list-style-type: square;
+}
+
+.ck-content a:any-link {
+  color: blue;
+  text-decoration: underline;
+  cursor: auto;
+}
+
+.ck-content a:any-link:active {
+  color: red;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::marker,
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ProseMirror .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  z-index: 20;
+  background-color: #adf;
+  pointer-events: none;
+}
+
+.resize-cursor {
+  cursor: "col-resize";
+}
+
+.Vue-Toastification__toast,
+.Vue-Toastification__toast-body,
+.Vue-Toastification__toast--success,
+.Vue-Toastification__toast--error {
+  font-family: "Poppins", sans-serif !important;
 }

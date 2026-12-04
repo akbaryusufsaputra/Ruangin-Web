@@ -2,101 +2,102 @@
 
 namespace Database\Seeders;
 
+use App\Models\Role;
 use App\Models\User;
-use App\Support\RbacDefinitions;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\PermissionRegistrar;
 
+/**
+ * med-expo style roles: permissions are values from config/user-access.php.
+ * super-admin always receives the whole catalogue, so re-run this after adding a permission.
+ */
 class RoleAndAdminSeeder extends Seeder
 {
     public function run(): void
     {
-        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $crud = fn (string $key, array $only = ['index', 'create', 'edit', 'delete']) => array_map(fn ($a) => "module.{$key}.{$a}", $only);
 
-        $allPermissionNames = array_keys(RbacDefinitions::permissions());
+        $roles = [
+            'super-admin' => ['Super Admin', user_access_permissions('Administrator')],
+            'admin' => ['Admin / Koordinator', [
+                ...$crud('users', ['index', 'create', 'edit']),
+                ...$crud('mobile-users'),
+                'module.installations.index', 'module.analytics-events.index',
+                'module.roles.index',
+                ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
+                ...$crud('features'),
+                'module.upgrade-requests.index', 'module.upgrade-requests.create', 'module.upgrade-requests.approve',
+                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
+                ...$crud('content-items'),
+                ...$crud('pricebook'),
+                'module.projects.index', 'module.projects.delete',
+                'module.log-activity.index',
+                'module.whatsapp-settings.index', 'module.whatsapp-settings.edit',
+            ]],
+            'product-manager' => ['Product Manager', [
+                ...$crud('features'), ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
+                'module.upgrade-requests.index', 'module.upgrade-requests.create', 'module.upgrade-requests.approve',
+                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
+                ...$crud('content-items'), ...$crud('pricebook'),
+                'module.installations.index', 'module.analytics-events.index',
+                'module.whatsapp-settings.index', 'module.whatsapp-settings.edit',
+            ]],
+            'finance-monetization' => ['Finance / Monetization', [
+                ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire', 'module.features.index',
+                'module.upgrade-requests.index', 'module.upgrade-requests.create', 'module.upgrade-requests.approve',
+                'module.mobile-users.index', 'module.installations.index', 'module.analytics-events.index',
+                'module.log-activity.index', 'module.whatsapp-settings.index', 'module.whatsapp-settings.edit',
+            ]],
+            'marketing' => ['Marketing', [
+                ...$crud('content-items'), 'module.installations.index', 'module.analytics-events.index',
+                'module.mobile-users.index', 'module.packages.index', 'module.features.index', 'module.upgrade-requests.index',
+            ]],
+            'customer-support' => ['Customer Support', [
+                'module.mobile-users.index', 'module.installations.index', 'module.packages.index', 'module.features.index',
+                'module.upgrade-requests.index', 'module.projects.index', 'module.log-activity.index',
+            ]],
+            'analyst-viewer' => ['Analyst / Viewer', [
+                'module.installations.index', 'module.analytics-events.index', 'module.projects.index',
+                'module.packages.index', 'module.features.index', 'module.upgrade-requests.index', 'module.mobile-users.index',
+            ]],
+        ];
 
-        foreach ($allPermissionNames as $permName) {
-            Permission::firstOrCreate([
-                'name' => $permName,
-                'guard_name' => 'web',
+        foreach ($roles as $slug => [$name, $permissions]) {
+            Role::withTrashed()->updateOrCreate(['slug' => $slug], [
+                'name' => $name,
+                'type' => 'Administrator',
+                'permissions' => array_values(array_unique(['module.dashboard.index', ...$permissions])),
+                'deleted_at' => null,
             ]);
         }
 
-        // 1. Super Admin — all permissions
-        $superAdminRole = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
-        $superAdminRole->syncPermissions($allPermissionNames);
-
-        // 2. Admin / Koordinator — operational management & manual package upgrade, except deleting admin users or editing roles
-        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
-        $adminRole->syncPermissions([
-            'access_admin_panel',
-            'users.view',
-            'users.create',
-            'users.update',
-            'mobile_users.view',
-            'mobile_users.create',
-            'mobile_users.update',
-            'mobile_users.delete',
-            'roles.view',
-            'packages.view',
-            'packages.manage',
-            'pricebook.view',
-            'pricebook.manage',
-            'projects.view_all',
-            'projects.manage',
-            'projects.sync_own',
-            'activity_logs.view',
+        /* Mobile-app accounts: not a panel type, no permissions. */
+        Role::withTrashed()->updateOrCreate(['slug' => 'staff'], [
+            'name' => 'Staff / Pengguna Mobile',
+            'type' => 'Mobile',
+            'permissions' => [],
+            'allow_mobile_login' => true,
+            'deleted_at' => null,
         ]);
 
-        // 3. Staff / Surveyor Lapangan — mobile usage & personal project sync
-        $staffRole = Role::firstOrCreate(['name' => 'staff', 'guard_name' => 'web']);
-        $staffRole->syncPermissions([
-            'pricebook.view',
-            'projects.sync_own',
+        $this->seedUser('admin@ruangin.local', 'Super Admin Ruangin', '081200000001', 'admin', 'super-admin');
+        $this->seedUser('koordinator@ruangin.local', 'Koordinator Produksi', '081200000002', 'admin', 'admin');
+        $this->seedUser('staff@ruangin.local', 'Surveyor Lapangan 1', '081200000003', 'mobile', 'staff');
+    }
+
+    private function seedUser(string $email, string $name, string $phone, string $type, string $roleSlug): void
+    {
+        $role = Role::where('slug', $roleSlug)->firstOrFail();
+
+        $user = User::updateOrCreate(['email' => $email], [
+            'name' => $name,
+            'phone' => $phone,
+            'user_type' => $type,
+            'is_active' => true,
+            'email_verified_at' => now(),
+            'password' => 'password123',
         ]);
 
-        // Seed default Super Admin account
-        $superAdmin = User::updateOrCreate(
-            ['email' => 'admin@ruangin.local'],
-            [
-                'name' => 'Super Admin Ruangin',
-                'phone' => '081200000001',
-                'user_type' => 'admin',
-                'is_active' => true,
-                'email_verified_at' => now(),
-                'password' => 'password123',
-            ]
-        );
-        $superAdmin->syncRoles([$superAdminRole]);
-
-        // Seed sample Admin Koordinator
-        $koordinator = User::updateOrCreate(
-            ['email' => 'koordinator@ruangin.local'],
-            [
-                'name' => 'Koordinator Produksi',
-                'phone' => '081200000002',
-                'user_type' => 'admin',
-                'is_active' => true,
-                'email_verified_at' => now(),
-                'password' => 'password123',
-            ]
-        );
-        $koordinator->syncRoles([$adminRole]);
-
-        // Seed sample Staff Lapangan (Mobile User)
-        $staff = User::updateOrCreate(
-            ['email' => 'staff@ruangin.local'],
-            [
-                'name' => 'Surveyor Lapangan 1',
-                'phone' => '081200000003',
-                'user_type' => 'mobile',
-                'is_active' => true,
-                'email_verified_at' => now(),
-                'password' => 'password123',
-            ]
-        );
-        $staff->syncRoles([$staffRole]);
+        $user->roles()->sync([$role->id]);
+        $user->forceFill(['last_active_role_id' => $role->id])->saveQuietly();
     }
 }

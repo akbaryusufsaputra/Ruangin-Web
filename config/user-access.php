@@ -1,0 +1,83 @@
+<?php
+
+/*
+ * What an Administrator role may be granted (med-expo format).
+ *
+ * Read through user_access_tree() / user_access_permissions(). Each value is
+ * checked by the `has_access:` route middleware and by hasAccess() in Vue.
+ * Values are stored on roles.permissions, so renaming one here orphans it on
+ * existing roles. The super-admin role holds every value (RoleSeeder).
+ */
+
+$crud = fn (string $key, string $name, array $only = ['index', 'create', 'edit', 'delete']) => array_values(array_filter([
+    in_array('index', $only, true) ? ['label' => "Menu {$name}", 'value' => "module.{$key}.index"] : null,
+    in_array('create', $only, true) ? ['label' => "Tambah {$name}", 'value' => "module.{$key}.create"] : null,
+    in_array('edit', $only, true) ? ['label' => "Edit {$name}", 'value' => "module.{$key}.edit"] : null,
+    in_array('delete', $only, true) ? ['label' => "Hapus {$name}", 'value' => "module.{$key}.delete"] : null,
+]));
+
+return [
+    'access' => [
+        [
+            'module' => 'Overview',
+            'sub_module' => [
+                ['module' => 'Dashboard', 'activities' => [
+                    ['label' => 'Menu Dashboard', 'value' => 'module.dashboard.index'],
+                ]],
+            ],
+        ],
+        [
+            'module' => 'User & Device',
+            'sub_module' => [
+                ['module' => 'User Mobile', 'activities' => $crud('mobile-users', 'User Mobile')],
+                ['module' => 'Installation', 'activities' => $crud('installations', 'Installation', ['index', 'delete'])],
+                ['module' => 'Analytics Event', 'activities' => $crud('analytics-events', 'Analytics Event', ['index'])],
+            ],
+        ],
+        [
+            'module' => 'Monetization',
+            'sub_module' => [
+                ['module' => 'Package', 'activities' => [
+                    ...$crud('packages', 'Package'),
+                    ['label' => 'Upgrade Paket User Manual', 'value' => 'module.packages.assign'],
+                    ['label' => 'Jalankan Cron Expire Paket', 'value' => 'module.packages.run-expire'],
+                ]],
+                ['module' => 'Feature', 'activities' => $crud('features', 'Feature')],
+                ['module' => 'Upgrade Request', 'activities' => [
+                    ['label' => 'Menu Upgrade Request', 'value' => 'module.upgrade-requests.index'],
+                    ['label' => 'Catat Request Manual', 'value' => 'module.upgrade-requests.create'],
+                    ['label' => 'Approve / Reject Request', 'value' => 'module.upgrade-requests.approve'],
+                ]],
+            ],
+        ],
+        [
+            'module' => 'App Management',
+            'sub_module' => [
+                ['module' => 'App Config', 'activities' => [
+                    ...$crud('app-configs', 'App Config'),
+                    ['label' => 'Publish Versi & Rollback', 'value' => 'module.app-configs.publish'],
+                ]],
+                ['module' => 'Content', 'activities' => $crud('content-items', 'Content')],
+            ],
+        ],
+        [
+            'module' => 'Master Data',
+            'sub_module' => [
+                ['module' => 'Project', 'activities' => $crud('projects', 'Project', ['index', 'delete'])],
+                ['module' => 'Pricebook', 'activities' => $crud('pricebook', 'Pricebook')],
+            ],
+        ],
+        [
+            'module' => 'System',
+            'sub_module' => [
+                ['module' => 'User Admin', 'activities' => $crud('users', 'User Admin')],
+                ['module' => 'Role', 'activities' => $crud('roles', 'Role')],
+                ['module' => 'Log Activity', 'activities' => $crud('log-activity', 'Log Activity', ['index'])],
+                ['module' => 'WhatsApp & Email Settings', 'activities' => [
+                    ['label' => 'Menu WhatsApp Settings', 'value' => 'module.whatsapp-settings.index'],
+                    ['label' => 'Edit WhatsApp Settings', 'value' => 'module.whatsapp-settings.edit'],
+                ]],
+            ],
+        ],
+    ],
+];

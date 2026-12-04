@@ -164,28 +164,33 @@ class ApiV1AndMobileUserTest extends TestCase
         $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
         $koordinator = User::where('email', 'koordinator@ruangin.local')->firstOrFail();
 
-        // /admin/users shows admin users, NOT mobile users
+        // Admin users table lists admin users, NOT mobile users
+        $this->actingAs($superAdmin)->get('/backend/users')->assertOk();
         $this->actingAs($superAdmin)
-            ->get('/admin/users')
+            ->getJson('/backend/users/table')
             ->assertOk()
             ->assertSee('Super Admin Ruangin')
             ->assertDontSee('Surveyor Lapangan 1');
 
-        // /admin/mobile-users shows mobile users, NOT admin users (check koordinator@ruangin.local which is not in topbar)
+        // Mobile users table lists mobile users, NOT admin users
         $this->actingAs($superAdmin)
-            ->get('/admin/mobile-users')
+            ->getJson('/backend/mobile-users/table')
             ->assertOk()
             ->assertSee('Surveyor Lapangan 1')
             ->assertDontSee('koordinator@ruangin.local');
 
+        // A mobile user cannot be opened through the admin-user screen
+        $mobile = User::where('email', 'staff@ruangin.local')->firstOrFail();
+        $this->actingAs($superAdmin)->get("/backend/users/{$mobile->id}/edit")->assertNotFound();
+
         // Koordinator has mobile_users.* permissions -> can access mobile-users create/index
         $this->flushSession();
         $this->actingAs($koordinator)
-            ->get('/admin/mobile-users')
+            ->get('/backend/mobile-users')
             ->assertOk();
 
         $this->actingAs($koordinator)
-            ->get('/admin/mobile-users/create')
+            ->get('/backend/mobile-users/create')
             ->assertOk();
     }
 }

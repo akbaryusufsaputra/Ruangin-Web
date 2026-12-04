@@ -2,12 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Package extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['name', 'code'];
+
+    public array $filterable = ['is_pro', 'is_active'];
     protected $fillable = [
         'code',
         'product_type',

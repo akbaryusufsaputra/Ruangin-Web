@@ -2,12 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Installation extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['install_uuid', 'device_model', 'app_version', 'user.name'];
+
+    public array $filterable = ['platform'];
     protected $fillable = [
         'user_id',
         'install_uuid',

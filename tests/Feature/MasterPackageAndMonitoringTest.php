@@ -21,22 +21,19 @@ class MasterPackageAndMonitoringTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_theme_switcher_and_all_fase_3_admin_pages_render(): void
+    public function test_login_and_all_fase_3_admin_pages_render(): void
     {
         $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
 
-        $this->get('/admin/login')
-            ->assertOk()
-            ->assertSee('Light Mode', false)
-            ->assertSee('Dark Mode', false);
+        $this->get('/login')->assertOk();
 
         foreach ([
-            '/admin',
-            '/admin/packages',
-            '/admin/pricebook-entries',
-            '/admin/projects',
-            '/admin/activity-logs',
-            '/admin/manage-whatsapp-settings',
+            '/backend/dashboard',
+            '/backend/packages',
+            '/backend/pricebook',
+            '/backend/projects',
+            '/backend/log-activity',
+            '/backend/whatsapp-settings',
         ] as $path) {
             $this->actingAs($superAdmin)
                 ->get($path)

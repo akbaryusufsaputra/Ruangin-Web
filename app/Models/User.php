@@ -5,10 +5,10 @@ namespace App\Models;
 use App\Mail\PackageUpgradedMail;
 use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
-use Filament\Models\Contracts\FilamentUser;
-use Filament\Panel;
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -16,18 +16,22 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\HasApiTokens;
-use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasRoles, Notifiable;
+    use HasApiTokens, HasDatatable, HasFactory, Notifiable;
+
+    public array $searchable = ['name', 'email', 'phone'];
+
+    public array $filterable = ['package_id', 'is_active'];
 
     protected $fillable = [
         'name',
         'email',
         'phone',
         'user_type',
+        'last_active_role_id',
         'is_active',
         'package_id',
         'package_started_at',
@@ -209,13 +213,53 @@ class User extends Authenticatable implements FilamentUser
         return $history;
     }
 
-    public function canAccessPanel(Panel $panel): bool
+    private ?Role $activeRoleMemo = null;
+
+    /** Every role this user holds; the source of truth for permissions. */
+    public function roles(): BelongsToMany
     {
-        if (! $this->is_active) {
-            return false;
+        return $this->belongsToMany(Role::class)->withTimestamps();
+    }
+
+    /**
+     * The role the user is acting as (med-expo). Falls back to the first held role,
+     * and to an empty unsaved role so callers never deal with null.
+     */
+    public function activeRole(): Role
+    {
+        if ($this->activeRoleMemo !== null) {
+            return $this->activeRoleMemo;
         }
 
-        return $this->hasRole('super_admin')
-            || $this->can('access_admin_panel');
+        $role = $this->last_active_role_id
+            ? $this->roles()->whereKey($this->last_active_role_id)->first()
+            : null;
+
+        if (! $role) {
+            $role = $this->roles()->orderBy('roles.id')->first();
+
+            if ($role && $this->exists) {
+                $this->forceFill(['last_active_role_id' => $role->id])->saveQuietly();
+            }
+        }
+
+        return $this->activeRoleMemo = $role ?? new Role(['name' => '', 'type' => '', 'permissions' => []]);
+    }
+
+    /** Same rule as the has_access middleware: any one of the given permissions is enough. */
+    public function hasAccess(string ...$permissions): bool
+    {
+        return (bool) array_intersect($permissions, $this->activeRole()->permissions ?? []);
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->roles()->where('slug', config('role.super_admin_slug'))->exists();
+    }
+
+    /** Jetstream's default avatar URL, which med-expo's layouts read. */
+    public function getProfilePhotoUrlAttribute(): string
+    {
+        return 'https://ui-avatars.com/api/?name='.urlencode((string) $this->name).'&color=7F9CF5&background=EBF4FF';
     }
 }

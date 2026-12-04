@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PricebookEntry extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['label', 'key'];
+
+    public array $filterable = ['category', 'is_active'];
     protected $fillable = [
         'key',
         'category',

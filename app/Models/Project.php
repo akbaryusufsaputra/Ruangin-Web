@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Project extends Model
 {
+    use HasDatatable;
+
+    public array $searchable = ['name', 'project_type', 'user.name'];
+
+    public array $filterable = ['user_id'];
     protected $fillable = [
         'user_id',
         'client_uuid',
