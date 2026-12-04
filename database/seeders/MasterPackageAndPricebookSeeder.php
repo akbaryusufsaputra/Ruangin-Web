@@ -12,22 +12,14 @@ class MasterPackageAndPricebookSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Default WhatsApp & Manual Upgrade Settings
+        // 1. Support WhatsApp number shown in the app (payments go through Google Play)
         AppSetting::setValue('admin_whatsapp_number', '6281200000001');
-        AppSetting::setValue(
-            'manual_payment_info',
-            'Transfer BCA 1234567890 a.n. Ruangin Official. Setelah transfer, kirim bukti pembayaran ke WhatsApp Admin agar paket langsung diaktifkan.'
-        );
-        AppSetting::setValue(
-            'upgrade_wa_template',
-            'Halo Admin Ruangin, saya {name} ({email}) ingin upgrade paket ke *{package}* ({price}). Mohon info pembayarannya, terima kasih.'
-        );
 
         // 2. Seed 4 Master Packages matching ruangin_app mobile plans
         $packages = [
             [
                 'code' => 'free',
-                'name' => 'Ruangin Gratis (Free)',
+                'name' => 'Sketyuk Gratis (Free)',
                 'price_idr' => 0,
                 'price_label' => 'Gratis (Rp0)',
                 'duration_days' => null,
@@ -57,7 +49,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'max_rooms_per_project' => null,
                 'max_floors_per_project' => null,
                 'max_wa_shares_per_day' => null,
-                'description' => 'Akses penuh seluruh fitur Ruangin Pro selama 30 hari untuk kebutuhan proyek bulanan.',
+                'description' => 'Akses penuh seluruh fitur Sketyuk Pro selama 30 hari untuk kebutuhan proyek bulanan.',
                 'features' => [
                     'Unlimited Proyek, Ruangan & Multi-Lantai',
                     'Export Excel RAB, PDF SPH, AutoCAD (.dxf) & 3D (.obj)',
@@ -98,9 +90,9 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'max_rooms_per_project' => null,
                 'max_floors_per_project' => null,
                 'max_wa_shares_per_day' => null,
-                'description' => 'Sekali bayar untuk akses Ruangin Pro selamanya tanpa biaya perpanjangan.',
+                'description' => 'Sekali bayar untuk akses Sketyuk Pro selamanya tanpa biaya perpanjangan.',
                 'features' => [
-                    'Akses Penuh Ruangin Pro Selamanya',
+                    'Akses Penuh Sketyuk Pro Selamanya',
                     'Tanpa Tagihan Bulanan / Tahunan',
                     'Prioritas Dukungan Tim Produksi',
                 ],

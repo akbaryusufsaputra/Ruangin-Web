@@ -144,6 +144,8 @@ class AuthController extends Controller
             'phone' => $user->phone,
             'user_type' => $user->user_type,
             'is_active' => (bool) $user->is_active,
+            // Pass to BillingFlowParams.setObfuscatedAccountId() so the purchase is bound to this account.
+            'play_obfuscated_account_id' => $user->playAccountId(),
             // Same role names as before the med-expo switch (super_admin, staff, ...).
             'roles' => $user->roles->map(fn ($role) => str_replace('-', '_', $role->slug))->values()->all(),
             'permissions' => $user->roles->flatMap(fn ($role) => $role->permissions ?? [])->unique()->values()->all(),
@@ -151,7 +153,7 @@ class AuthController extends Controller
                 'is_pro' => $isPro,
                 'package_code' => $effectivePkg?->code ?? 'free',
                 'product_type' => $effectivePkg?->product_type ?? 'free',
-                'package_name' => $effectivePkg?->name ?? 'Ruangin Gratis (Free)',
+                'package_name' => $effectivePkg?->name ?? 'Sketyuk Gratis (Free)',
                 'is_lifetime' => $isPro && ($user->package_expires_at === null),
                 'started_at' => $user->package_started_at?->toIso8601String(),
                 'expires_at' => $isPro ? $user->package_expires_at?->toIso8601String() : null,

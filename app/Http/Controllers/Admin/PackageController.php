@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AppSetting;
 use App\Models\Feature;
 use App\Models\Package;
 use Illuminate\Http\JsonResponse;
@@ -36,7 +35,6 @@ class PackageController extends Controller
             ...$p->toArray(),
             'formatted_price' => $p->formattedPrice(),
             'duration_summary' => $p->durationSummary(),
-            'wa_preview_url' => $p->is_pro ? AppSetting::buildUpgradeWhatsappUrl($p) : null,
         ]);
     }
 
@@ -100,6 +98,9 @@ class PackageController extends Controller
         }
         if ($package->users()->exists()) {
             return $this->failed('Paket masih dipakai user. Pindahkan user ke paket lain terlebih dahulu.');
+        }
+        if ($package->hasHistory()) {
+            return $this->failed('Paket sudah punya riwayat transaksi / perubahan paket, jadi tidak bisa dihapus. Nonaktifkan saja paketnya.');
         }
 
         $package->delete();

@@ -5,8 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\AppSetting;
 use App\Models\Package;
-use App\Models\UpgradeRequest;
-use App\Models\User;
+use App\Models\Transaction;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -14,9 +13,6 @@ class PackageController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        /** @var User|null $user */
-        $user = $request->user('sanctum');
-
         $packages = Package::query()
             ->with('entitledFeatures')
             ->where('is_active', true)
@@ -42,77 +38,33 @@ class PackageController extends Controller
                     'max_floors_per_project' => $pkg->max_floors_per_project,
                     'max_wa_shares_per_day' => $pkg->max_wa_shares_per_day,
                 ],
-                'whatsapp_upgrade_url' => $pkg->price_idr > 0
-                    ? AppSetting::buildUpgradeWhatsappUrl($pkg, $user)
-                    : null,
+                // Google Play: "subs" for subscriptions, "inapp" for passes / lifetime / unlocks.
+                'play_product_type' => $pkg->product_type === 'subscription' ? 'subs' : 'inapp',
+                'purchasable' => $pkg->price_idr > 0 && filled($pkg->store_product_id),
             ])
             ->values();
 
         return response()->json([
             'packages' => $packages,
-            'admin_whatsapp_number' => AppSetting::adminWhatsappNumber(),
-            'manual_payment_info' => AppSetting::getValue('manual_payment_info', ''),
+            'support_whatsapp_number' => AppSetting::adminWhatsappNumber(),
         ]);
     }
 
-    public function storeUpgradeRequest(Request $request): JsonResponse
+    /** The user's payment history: every upgrade transaction, newest first. */
+    public function myTransactions(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'package_code' => ['required', 'string', 'exists:packages,code'],
-            'note' => ['nullable', 'string', 'max:500'],
-        ]);
-
-        /** @var User $user */
-        $user = $request->user();
-        $package = Package::query()
-            ->where('code', $validated['package_code'])
-            ->where('is_active', true)
-            ->firstOrFail();
-
-        if (! $package->is_pro) {
-            return response()->json([
-                'message' => 'Hanya paket Pro yang dapat diajukan untuk upgrade.',
-            ], 422);
-        }
-
-        $upgradeRequest = UpgradeRequest::submitForUser($user, $package, $validated['note'] ?? null);
-
-        return response()->json([
-            'message' => 'Request upgrade berhasil dicatat. Silakan lanjutkan konfirmasi ke WhatsApp Admin.',
-            'upgrade_request' => [
-                'id' => $upgradeRequest->id,
-                'status' => $upgradeRequest->status,
-                'package_code' => $package->code,
-                'package_name' => $package->name,
-                'price_idr' => $package->price_idr,
-                'created_at' => $upgradeRequest->created_at?->toIso8601String(),
-            ],
-            'manual_payment_info' => AppSetting::getValue('manual_payment_info', ''),
-            'whatsapp_url' => AppSetting::buildUpgradeWhatsappUrl($package, $user),
-        ], 201);
-    }
-
-    public function myUpgradeRequests(Request $request): JsonResponse
-    {
-        $requests = UpgradeRequest::query()
-            ->with('requestedPackage')
+        $transactions = Transaction::query()
+            ->with('package:id,code,name')
             ->where('user_id', $request->user()->id)
-            ->latest()
-            ->limit(20)
+            ->latest('requested_at')
+            ->latest('id')
+            ->limit(50)
             ->get()
-            ->map(fn (UpgradeRequest $req): array => [
-                'id' => $req->id,
-                'status' => $req->status,
-                'package_code' => $req->requestedPackage?->code,
-                'package_name' => $req->requestedPackage?->name,
-                'user_note' => $req->user_note,
-                'admin_note' => $req->admin_note,
-                'processed_at' => $req->processed_at?->toIso8601String(),
-                'created_at' => $req->created_at?->toIso8601String(),
-            ]);
+            ->map(fn (Transaction $trx): array => $trx->toApiArray());
 
         return response()->json([
-            'upgrade_requests' => $requests,
+            'transactions' => $transactions,
+            'count' => $transactions->count(),
         ]);
     }
 }

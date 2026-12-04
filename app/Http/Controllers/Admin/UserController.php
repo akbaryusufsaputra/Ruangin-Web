@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\WelcomeRegisteredMail;
 use App\Models\Package;
 use App\Models\Role;
+use App\Models\Transaction;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -177,14 +178,17 @@ class UserController extends Controller
         ]);
 
         $package = Package::findOrFail($data['package_id']);
-        $user->assignPackageManually(
-            newPackage: $package,
-            admin: $request->user(),
-            amountPaidIdr: (int) $data['amount_paid_idr'],
-            paymentMethod: $data['payment_method'],
-            notes: $data['notes'] ?? null,
-            customExpiresAt: filled($data['custom_expires_at'] ?? null) ? Carbon::parse($data['custom_expires_at']) : null,
-        );
+        DB::transaction(function () use ($user, $package, $request, $data): void {
+            $history = $user->assignPackageManually(
+                newPackage: $package,
+                admin: $request->user(),
+                amountPaidIdr: (int) $data['amount_paid_idr'],
+                paymentMethod: $data['payment_method'],
+                notes: $data['notes'] ?? null,
+                customExpiresAt: filled($data['custom_expires_at'] ?? null) ? Carbon::parse($data['custom_expires_at']) : null,
+            );
+            Transaction::recordManual($history, $package, $request->user());
+        });
 
         return back()->with('alertState', 'success')->with('alertMessage', "Paket {$user->name} berhasil diubah ke {$package->name}.");
     }

@@ -8,17 +8,23 @@ use App\Models\Project;
 use App\Models\QuickCalcItem;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Offline-first sync for projects and Quick Calc items, keyed by the app's client_uuid.
+ *
+ * Deletes are soft (a tombstone with deleted_at). Delta pulls (?updated_after=...) return
+ * tombstones too, so every device learns about a delete. A push of a record that was
+ * deleted on the server is ignored unless the device edited it after the delete.
+ */
 class ProjectSyncController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $projects = Project::query()
-            ->where('user_id', $request->user()->id)
-            ->orderByDesc('client_updated_at')
-            ->get()
+        $projects = $this->pull(Project::query(), $request, 'client_updated_at')
             ->map(fn (Project $p): array => [
                 'client_uuid' => $p->client_uuid,
                 'name' => $p->name,
@@ -32,11 +38,13 @@ class ProjectSyncController extends Controller
                 'payload_json' => $p->payload_json,
                 'client_updated_at' => $p->client_updated_at?->toIso8601String(),
                 'synced_at' => $p->synced_at?->toIso8601String(),
+                'deleted_at' => $p->deleted_at?->toIso8601String(),
             ]);
 
         return response()->json([
             'projects' => $projects,
             'count' => $projects->count(),
+            'server_time' => now()->toIso8601String(),
         ]);
     }
 
@@ -59,62 +67,83 @@ class ProjectSyncController extends Controller
 
         /** @var User $user */
         $user = $request->user();
-        $syncedUuids = [];
         $now = now();
+        $synced = [];
+        $deleted = [];
 
         foreach ($validated['projects'] as $item) {
-            $project = Project::updateOrCreate(
-                [
-                    'user_id' => $user->id,
-                    'client_uuid' => $item['client_uuid'],
-                ],
-                [
-                    'name' => $item['name'],
-                    'project_type' => $item['project_type'] ?? 'singleRoom',
-                    'default_unit' => $item['default_unit'] ?? 'm',
-                    'default_height_m' => $item['default_height_m'] ?? 3.0,
-                    'floors_count' => $item['floors_count'] ?? 1,
-                    'rooms_count' => $item['rooms_count'] ?? 0,
-                    'total_area_m2' => $item['total_area_m2'] ?? 0,
-                    'estimated_budget_idr' => $item['estimated_budget_idr'] ?? 0,
-                    'payload_json' => $item['payload_json'] ?? null,
-                    'client_updated_at' => ! empty($item['client_updated_at'])
-                        ? Carbon::parse($item['client_updated_at'])
-                        : $now,
-                    'synced_at' => $now,
-                ]
-            );
+            $clientTime = ! empty($item['client_updated_at']) ? Carbon::parse($item['client_updated_at']) : $now;
+            $project = Project::withTrashed()->firstOrNew(['user_id' => $user->id, 'client_uuid' => $item['client_uuid']]);
 
-            $syncedUuids[] = $project->client_uuid;
+            if (! $this->acceptPush($project, $clientTime)) {
+                $deleted[] = $item['client_uuid'];
+
+                continue;
+            }
+
+            $project->fill([
+                'name' => $item['name'],
+                'project_type' => $item['project_type'] ?? 'singleRoom',
+                'default_unit' => $item['default_unit'] ?? 'm',
+                'default_height_m' => $item['default_height_m'] ?? 3.0,
+                'floors_count' => $item['floors_count'] ?? 1,
+                'rooms_count' => $item['rooms_count'] ?? 0,
+                'total_area_m2' => $item['total_area_m2'] ?? 0,
+                'estimated_budget_idr' => $item['estimated_budget_idr'] ?? 0,
+                'payload_json' => $item['payload_json'] ?? null,
+                'client_updated_at' => $clientTime,
+                'synced_at' => $now,
+            ]);
+            $project->deleted_at = null;
+            $project->save();
+
+            $synced[] = $project->client_uuid;
         }
 
         ActivityLog::record(
             action: 'project.synced',
-            description: "{$user->name} menyinkronkan " . count($syncedUuids) . ' proyek dari aplikasi Mobile.',
+            description: "{$user->name} menyinkronkan ".count($synced).' proyek dari aplikasi Mobile.',
             actor: $user,
-            properties: ['synced_count' => count($syncedUuids)],
+            properties: ['synced_count' => count($synced), 'skipped_deleted' => count($deleted)],
         );
 
         return response()->json([
             'message' => 'Sinkronisasi proyek berhasil.',
-            'synced_count' => count($syncedUuids),
-            'synced_uuids' => $syncedUuids,
+            'synced_count' => count($synced),
+            'synced_uuids' => $synced,
+            'deleted_uuids' => $deleted,
             'synced_at' => $now->toIso8601String(),
         ]);
     }
 
     public function destroyProject(Request $request, string $clientUuid): JsonResponse
     {
-        $deleted = Project::query()
-            ->where('user_id', $request->user()->id)
-            ->where('client_uuid', $clientUuid)
-            ->delete();
+        return $this->destroy(Project::query(), $request, $clientUuid, 'Proyek');
+    }
 
-        if (! $deleted) {
-            return response()->json(['message' => 'Proyek tidak ditemukan.'], 404);
-        }
+    public function quickCalcIndex(Request $request): JsonResponse
+    {
+        $items = $this->pull(QuickCalcItem::query(), $request, 'client_created_at')
+            ->map(fn (QuickCalcItem $item): array => [
+                'client_uuid' => $item->client_uuid,
+                'client_project_uuid' => $item->client_project_uuid,
+                'category' => $item->category,
+                'label' => $item->label,
+                'input_mode' => $item->input_mode,
+                'area_m2' => $item->area_m2,
+                'total_estimated_idr' => $item->total_estimated_idr,
+                'config_json' => $item->config_json,
+                'summary_json' => $item->summary_json,
+                'client_created_at' => $item->client_created_at?->toIso8601String(),
+                'synced_at' => $item->synced_at?->toIso8601String(),
+                'deleted_at' => $item->deleted_at?->toIso8601String(),
+            ]);
 
-        return response()->json(['message' => 'Proyek berhasil dihapus dari server.']);
+        return response()->json([
+            'items' => $items,
+            'count' => $items->count(),
+            'server_time' => now()->toIso8601String(),
+        ]);
     }
 
     public function syncQuickCalc(Request $request): JsonResponse
@@ -131,41 +160,92 @@ class ProjectSyncController extends Controller
             'items.*.config_json' => ['nullable', 'string'],
             'items.*.summary_json' => ['nullable', 'string'],
             'items.*.client_created_at' => ['nullable', 'date'],
+            'items.*.client_updated_at' => ['nullable', 'date'],
         ]);
 
         /** @var User $user */
         $user = $request->user();
         $now = now();
         $count = 0;
+        $deleted = [];
 
         foreach ($validated['items'] as $item) {
-            QuickCalcItem::updateOrCreate(
-                [
-                    'user_id' => $user->id,
-                    'client_uuid' => $item['client_uuid'],
-                ],
-                [
-                    'client_project_uuid' => $item['client_project_uuid'] ?? null,
-                    'category' => $item['category'],
-                    'label' => $item['label'],
-                    'input_mode' => $item['input_mode'] ?? 'dimensions',
-                    'area_m2' => $item['area_m2'] ?? 0,
-                    'total_estimated_idr' => $item['total_estimated_idr'] ?? 0,
-                    'config_json' => $item['config_json'] ?? null,
-                    'summary_json' => $item['summary_json'] ?? null,
-                    'client_created_at' => ! empty($item['client_created_at'])
-                        ? Carbon::parse($item['client_created_at'])
-                        : $now,
-                    'synced_at' => $now,
-                ]
-            );
+            $createdAt = ! empty($item['client_created_at']) ? Carbon::parse($item['client_created_at']) : $now;
+            $editedAt = ! empty($item['client_updated_at']) ? Carbon::parse($item['client_updated_at']) : $createdAt;
+            $calc = QuickCalcItem::withTrashed()->firstOrNew(['user_id' => $user->id, 'client_uuid' => $item['client_uuid']]);
+
+            if (! $this->acceptPush($calc, $editedAt)) {
+                $deleted[] = $item['client_uuid'];
+
+                continue;
+            }
+
+            $calc->fill([
+                'client_project_uuid' => $item['client_project_uuid'] ?? null,
+                'category' => $item['category'],
+                'label' => $item['label'],
+                'input_mode' => $item['input_mode'] ?? 'dimensions',
+                'area_m2' => $item['area_m2'] ?? 0,
+                'total_estimated_idr' => $item['total_estimated_idr'] ?? 0,
+                'config_json' => $item['config_json'] ?? null,
+                'summary_json' => $item['summary_json'] ?? null,
+                'client_created_at' => $createdAt,
+                'synced_at' => $now,
+            ]);
+            $calc->deleted_at = null;
+            $calc->save();
             $count++;
         }
 
         return response()->json([
             'message' => 'Sinkronisasi Quick Calc berhasil.',
             'synced_count' => $count,
+            'deleted_uuids' => $deleted,
             'synced_at' => $now->toIso8601String(),
+        ]);
+    }
+
+    public function destroyQuickCalc(Request $request, string $clientUuid): JsonResponse
+    {
+        return $this->destroy(QuickCalcItem::query(), $request, $clientUuid, 'Quick Calc');
+    }
+
+    /** Full pull: live rows only. Delta pull (?updated_after=): changed rows, tombstones included. */
+    private function pull(Builder $query, Request $request, string $orderColumn)
+    {
+        $query->where('user_id', $request->user()->id)->orderByDesc($orderColumn);
+
+        if ($request->filled('updated_after')) {
+            try {
+                $since = Carbon::parse((string) $request->query('updated_after'));
+                $query->withTrashed()->where(fn ($q) => $q->where('updated_at', '>=', $since)->orWhere('deleted_at', '>=', $since));
+            } catch (\Throwable) {
+                // Invalid timestamp: fall back to a full pull.
+            }
+        }
+
+        return $query->get();
+    }
+
+    /** A tombstone wins over a push unless the device edited the record after it was deleted. */
+    private function acceptPush(Model $record, Carbon $clientTime): bool
+    {
+        return ! $record->exists || ! $record->trashed() || $clientTime->gt($record->deleted_at);
+    }
+
+    private function destroy(Builder $query, Request $request, string $clientUuid, string $label): JsonResponse
+    {
+        $record = $query->where('user_id', $request->user()->id)->where('client_uuid', $clientUuid)->first();
+
+        if (! $record) {
+            return response()->json(['message' => "{$label} tidak ditemukan."], 404);
+        }
+
+        $record->delete();
+
+        return response()->json([
+            'message' => "{$label} berhasil dihapus dari server.",
+            'deleted_at' => $record->deleted_at?->toIso8601String(),
         ]);
     }
 }

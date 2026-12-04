@@ -955,7 +955,7 @@ const ICON_ALIAS = {
   menuInstallation: "menuStaff",
   menuAnalyticsEvent: "menuResearchReport",
   menuPackage: "menuSponsorPackage",
-  menuUpgradeRequest: "menuMyOrder",
+  menuTransaction: "menuSponsorOrder",
   menuAppConfig: "menuSettings",
   menuContent: "menuFrontend",
   menuProject: "menuPrograms",

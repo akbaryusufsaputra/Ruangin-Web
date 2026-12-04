@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +21,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasDatatable, HasFactory, Notifiable;
+    use HasApiTokens, HasDatatable, HasFactory, Notifiable, SoftDeletes;
 
     public array $searchable = ['name', 'email', 'phone'];
 
@@ -57,6 +58,7 @@ class User extends Authenticatable
             'package_expiry_reminded_at' => 'datetime',
             'is_active' => 'boolean',
             'password' => 'hashed',
+            'deleted_at' => 'datetime',
         ];
     }
 
@@ -70,6 +72,21 @@ class User extends Authenticatable
                     $user->package_started_at ??= now();
                 }
             }
+        });
+
+        /*
+         * Soft delete keeps the account row so its transactions, package histories and
+         * projects stay intact. Sessions and tokens die, and the email is freed so the
+         * person can register again.
+         */
+        static::deleted(function (User $user): void {
+            if ($user->isForceDeleting()) {
+                return;
+            }
+
+            $user->tokens()->delete();
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+            $user->forceFill(['email' => "deleted+{$user->id}+{$user->email}", 'is_active' => false])->saveQuietly();
         });
 
         static::updated(function (User $user): void {
@@ -87,6 +104,45 @@ class User extends Authenticatable
         });
     }
 
+    /**
+     * Value the app passes to Google Play BillingFlowParams.setObfuscatedAccountId(),
+     * so a purchase token can only be redeemed by the account that bought it.
+     */
+    public function playAccountId(): string
+    {
+        return hash_hmac('sha256', 'ruangin-user:'.$this->getKey(), (string) config('app.key'));
+    }
+
+    /** Back to the Free package; used by the expiry cron and by Google Play refunds/revocations. */
+    public function downgradeToFree(string $paymentMethod, string $note): ?PackageHistory
+    {
+        $free = Package::query()->where('code', 'free')->first();
+        if (! $free || $this->package_id === $free->id) {
+            return null;
+        }
+
+        $previous = $this->package_id;
+        $this->update([
+            'package_id' => $free->id,
+            'package_started_at' => now(),
+            'package_expires_at' => null,
+            'package_expiry_reminded_at' => null,
+            'package_note' => $note,
+        ]);
+
+        return PackageHistory::create([
+            'user_id' => $this->id,
+            'from_package_id' => $previous,
+            'to_package_id' => $free->id,
+            'changed_by' => null,
+            'amount_paid_idr' => 0,
+            'payment_method' => $paymentMethod,
+            'started_at' => now(),
+            'expires_at' => null,
+            'notes' => $note,
+        ]);
+    }
+
     public function package(): BelongsTo
     {
         return $this->belongsTo(Package::class);
@@ -95,6 +151,11 @@ class User extends Authenticatable
     public function packageHistories(): HasMany
     {
         return $this->hasMany(PackageHistory::class)->latest();
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class)->latest('requested_at');
     }
 
     public function projects(): HasMany

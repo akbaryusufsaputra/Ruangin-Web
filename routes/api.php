@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AppConfigAndTelemetryController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\GooglePlayController;
 use App\Http\Controllers\Api\V1\PackageController;
 use App\Http\Controllers\Api\V1\PricebookController;
 use App\Http\Controllers\Api\V1\ProjectSyncController;
@@ -11,13 +12,16 @@ Route::prefix('v1')->group(function (): void {
     // Public health, remote config, content & package catalog
     Route::get('/health', fn () => response()->json([
         'status' => 'ok',
-        'app' => 'Ruangin API v1',
+        'app' => 'Sketyuk API v1',
         'server_time' => now()->toIso8601String(),
     ]));
 
     Route::get('/config', [AppConfigAndTelemetryController::class, 'config']);
     Route::get('/packages', [PackageController::class, 'index']);
     Route::post('/telemetry/events', [AppConfigAndTelemetryController::class, 'ingestEvents'])->middleware('throttle:60,1');
+
+    // Google Play real-time developer notifications (Pub/Sub push, secret in ?token=)
+    Route::post('/google-play/rtdn', [GooglePlayController::class, 'notify'])->middleware('throttle:600,1');
 
     // Mobile Authentication (rate limited)
     Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
@@ -28,9 +32,9 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/auth/me', [AuthController::class, 'me']);
         Route::post('/auth/logout', [AuthController::class, 'logout']);
 
-        // Upgrade Requests (Manual Payment via WhatsApp)
-        Route::get('/upgrade-requests', [PackageController::class, 'myUpgradeRequests']);
-        Route::post('/upgrade-requests', [PackageController::class, 'storeUpgradeRequest']);
+        // Payments: Google Play Billing (purchase in-app, server verifies & activates)
+        Route::post('/purchases/google-play', [GooglePlayController::class, 'redeem'])->middleware('throttle:30,1');
+        Route::get('/transactions', [PackageController::class, 'myTransactions']);
 
         // Master Pricebook Sync
         Route::get('/pricebook', [PricebookController::class, 'index']);
@@ -39,6 +43,8 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/projects', [ProjectSyncController::class, 'index']);
         Route::post('/projects/sync', [ProjectSyncController::class, 'syncProjects']);
         Route::delete('/projects/{clientUuid}', [ProjectSyncController::class, 'destroyProject']);
+        Route::get('/quick-calc', [ProjectSyncController::class, 'quickCalcIndex']);
         Route::post('/quick-calc/sync', [ProjectSyncController::class, 'syncQuickCalc']);
+        Route::delete('/quick-calc/{clientUuid}', [ProjectSyncController::class, 'destroyQuickCalc']);
     });
 });

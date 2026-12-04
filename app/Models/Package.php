@@ -54,6 +54,14 @@ class Package extends Model
         return $this->hasMany(User::class);
     }
 
+    /** Referenced by ledger / history rows (their foreign keys restrict deletes). */
+    public function hasHistory(): bool
+    {
+        return Transaction::where('package_id', $this->id)->exists()
+            || PackageHistory::where('to_package_id', $this->id)->orWhere('from_package_id', $this->id)->exists()
+            || UpgradeRequest::where('requested_package_id', $this->id)->orWhere('current_package_id', $this->id)->exists();
+    }
+
     public function entitledFeatures(): BelongsToMany
     {
         return $this->belongsToMany(Feature::class, 'package_feature')

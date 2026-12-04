@@ -5,10 +5,10 @@ Halo **{{ $user->name }}**, paket **{{ $package->name }}** Anda akan berakhir da
 
 Setelah masa aktif berakhir, akun Anda akan otomatis kembali ke paket **Gratis (Free)**. Semua data proyek lama Anda tetap aman, namun fitur Pro akan terkunci sementara hingga diperpanjang.
 
-Klik tombol di bawah untuk memperpanjang paket melalui WhatsApp Admin:
+Perpanjang paket langsung dari aplikasi Sketyuk (pembayaran lewat Google Play). Kalau Anda berlangganan, perpanjangan berjalan otomatis.
 
-<x-mail::button :url="$whatsappUrl">
-Perpanjang Paket via WhatsApp
+<x-mail::button :url="$renewUrl">
+Buka Sketyuk di Google Play
 </x-mail::button>
 
 Terima kasih,<br>

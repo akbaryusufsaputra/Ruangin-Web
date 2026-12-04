@@ -14,7 +14,7 @@ Halo **{{ $user->name }}**, terima kasih atas konfirmasi Anda. Admin telah menga
 @endif
 </x-mail::panel>
 
-Silakan buka aplikasi **Ruangin** di smartphone Anda (pastikan terhubung internet sebentar untuk sinkronisasi) agar seluruh fitur Pro langsung terbuka.
+Silakan buka aplikasi **Sketyuk** di smartphone Anda (pastikan terhubung internet sebentar untuk sinkronisasi) agar seluruh fitur Pro langsung terbuka.
 
 Terima kasih,<br>
 **Tim {{ config('app.name') }}**

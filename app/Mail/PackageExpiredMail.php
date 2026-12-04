@@ -34,7 +34,7 @@ class PackageExpiredMail extends Mailable
             with: [
                 'user' => $this->user,
                 'previousPackage' => $this->previousPackage,
-                'whatsappUrl' => AppSetting::buildUpgradeWhatsappUrl($this->previousPackage, $this->user),
+                'renewUrl' => AppSetting::playStoreUrl(),
             ],
         );
     }

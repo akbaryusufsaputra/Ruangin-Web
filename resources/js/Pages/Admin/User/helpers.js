@@ -3,7 +3,7 @@ export function waLink(user) {
   let digits = String(user.phone ?? "").replace(/\D+/g, "");
   if (digits.startsWith("0")) digits = "62" + digits.slice(1);
   const pkg = user.package?.name ?? "Free";
-  const msg = `Halo ${user.name}, paket Ruangin Anda (*${pkg}*) sudah aktif. Silakan buka aplikasi Ruangin untuk sinkronisasi.`;
+  const msg = `Halo ${user.name}, paket Sketyuk Anda (*${pkg}*) sudah aktif. Silakan buka aplikasi Sketyuk untuk sinkronisasi.`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
 }
 

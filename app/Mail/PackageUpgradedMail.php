@@ -24,7 +24,7 @@ class PackageUpgradedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Selamat! Paket {$this->package->name} Anda Sudah Aktif — Ruangin",
+            subject: "Selamat! Paket {$this->package->name} Anda Sudah Aktif — Sketyuk",
         );
     }
 

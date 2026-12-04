@@ -11,14 +11,12 @@ use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** The four AppSetting rows used by upgrade requests: admin WA, notification email, payment info, WA template. */
+/** Support WhatsApp number (shown in the app) and the admin notification email. */
 class WhatsappSettingController extends Controller
 {
     private const DEFAULTS = [
         'admin_whatsapp_number' => '6281200000001',
         'admin_notification_email' => 'admin@ruangin.local',
-        'manual_payment_info' => 'Transfer BCA 1234567890 a.n. Ruangin Official — Kirim bukti transfer ke WhatsApp Admin untuk aktivasi instan.',
-        'upgrade_wa_template' => 'Halo Admin Ruangin, saya {name} ({email}) ingin upgrade paket ke *{package}* ({price}). Mohon info pembayarannya, terima kasih.',
     ];
 
     public function index(): Response
@@ -35,15 +33,13 @@ class WhatsappSettingController extends Controller
         $data = $request->validate([
             'admin_whatsapp_number' => ['required', 'string', 'max:30'],
             'admin_notification_email' => ['required', 'email', 'max:255'],
-            'manual_payment_info' => ['required', 'string'],
-            'upgrade_wa_template' => ['required', 'string'],
         ]);
 
         foreach ($data as $key => $value) {
             AppSetting::setValue($key, (string) $value);
         }
 
-        log_activity('Memperbarui nomor WhatsApp Admin, email notifikasi & instruksi pembayaran manual.', action: 'settings.whatsapp_updated');
+        log_activity('Memperbarui nomor WhatsApp support & email notifikasi admin.', action: 'settings.whatsapp_updated');
 
         return $this->done('admin.whatsapp-settings.index', 'Pengaturan WhatsApp & Email berhasil disimpan.');
     }

@@ -3,9 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\PackageUpgradedMail;
-use App\Mail\UpgradeRequestedMail;
 use App\Mail\WelcomeRegisteredMail;
-use App\Models\UpgradeRequest;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -66,22 +64,15 @@ class ApiV1AndMobileUserTest extends TestCase
             ->assertOk()
             ->assertJsonCount(6, 'packages');
 
-        // 3. Submit upgrade request via API
-        $this->withToken($token)
-            ->postJson('/api/v1/upgrade-requests', [
-                'package_code' => 'ruangin_pro_monthly',
-                'note' => 'Mau upgrade bulanan via WA',
-            ])
-            ->assertCreated()
-            ->assertJsonPath('upgrade_request.status', 'pending')
-            ->assertJsonStructure(['whatsapp_url', 'manual_payment_info']);
-
-        Mail::assertSent(UpgradeRequestedMail::class, 2);
-
-        // 4. Admin approves request -> mobile /me immediately sees Pro active
+        // 3. Pro gets activated (Google Play flow: GooglePlayBillingTest; here an admin assigns it)
         $admin = User::where('email', 'koordinator@ruangin.local')->firstOrFail();
-        $req = UpgradeRequest::firstOrFail();
-        $req->approve($admin, 39000, 'manual_wa', 'TF BCA diterima');
+        $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
+        $staff->assignPackageManually(
+            newPackage: \App\Models\Package::where('code', 'ruangin_pro_monthly')->firstOrFail(),
+            admin: $admin,
+            amountPaidIdr: 39000,
+            paymentMethod: 'promo_admin',
+        );
 
         Mail::assertSent(PackageUpgradedMail::class);
 

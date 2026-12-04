@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\UpgradeRequest;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Middleware;
@@ -17,8 +17,8 @@ class HandleInertiaRequests extends Middleware
             'mainMenu' => fn () => prepare_main_menu(),
             /* Read by SiteLogo.vue; no logo_url, so it draws med-expo's initial tile + name. */
             'site' => fn () => [
-                'name' => 'Ruangin Control Panel',
-                'short_name' => 'Ruangin',
+                'name' => 'Sketyuk Control Panel',
+                'short_name' => 'Sketyuk',
             ],
             'currentRoute' => Route::currentRouteName(),
             'homeRoute' => fn () => home_for($request->user()),
@@ -42,11 +42,11 @@ class HandleInertiaRequests extends Middleware
                 : [],
             /* Sidebar counters keyed by menu uniqid. */
             'menuBadges' => function () use ($request) {
-                if (! $request->user()?->hasAccess('module.upgrade-requests.index')) {
+                if (! $request->user()?->hasAccess('module.transactions.index')) {
                     return (object) [];
                 }
 
-                return ['menuUpgradeRequest' => UpgradeRequest::where('status', 'pending')->count()];
+                return ['menuTransaction' => Transaction::where('status', 'pending')->count()];
             },
         ]);
     }

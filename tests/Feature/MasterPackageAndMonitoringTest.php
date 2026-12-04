@@ -76,16 +76,11 @@ class MasterPackageAndMonitoringTest extends TestCase
         $this->assertSame('free', $staff->effectivePackage()?->code);
     }
 
-    public function test_whatsapp_upgrade_url_uses_configured_number_and_template(): void
+    public function test_renew_links_point_to_the_play_store_listing(): void
     {
-        AppSetting::setValue('admin_whatsapp_number', '081299998888');
-        $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
-        $yearly = Package::where('code', 'ruangin_pro_yearly')->firstOrFail();
+        config(['services.google_play.package_name' => 'id.ruangin.app']);
 
-        $url = AppSetting::buildUpgradeWhatsappUrl($yearly, $staff);
-
-        $this->assertStringStartsWith('https://wa.me/6281299998888?text=', $url);
-        $this->assertStringContainsString(rawurlencode('Pro Tahunan'), $url);
+        $this->assertSame('https://play.google.com/store/apps/details?id=id.ruangin.app', AppSetting::playStoreUrl());
     }
 
     public function test_pricebook_is_seeded_and_logs_price_updates(): void

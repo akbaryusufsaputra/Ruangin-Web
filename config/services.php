@@ -14,6 +14,21 @@ return [
     |
     */
 
+    /*
+     * Google Play Billing (Android in-app purchases).
+     *   package_name          applicationId of the Ruangin app, e.g. id.ruangin.app
+     *   service_account_json  absolute path to the service-account key JSON that has
+     *                         "View financial data" + "Manage orders and subscriptions"
+     *                         in Play Console → Users and permissions
+     *   rtdn_token            shared secret appended to the Pub/Sub push URL:
+     *                         /api/v1/google-play/rtdn?token=...
+     */
+    'google_play' => [
+        'package_name' => env('GOOGLE_PLAY_PACKAGE_NAME'),
+        'service_account_json' => env('GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'),
+        'rtdn_token' => env('GOOGLE_PLAY_RTDN_TOKEN'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

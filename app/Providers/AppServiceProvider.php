@@ -15,6 +15,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         require_once app_path('Helpers/collections.php');
+
+        $this->app->singleton(\App\Services\GooglePlay\GooglePlayClient::class, fn () => \App\Services\GooglePlay\GooglePlayClient::fromConfig());
     }
 
     public function boot(): void

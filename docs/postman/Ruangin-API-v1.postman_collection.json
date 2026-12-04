@@ -1,0 +1,2296 @@
+{
+  "info": {
+    "_postman_id": "6f1c2b7e-3d4a-4b8e-9a21-5c7d8e9f0a1b",
+    "name": "Ruangin API v1",
+    "description": "REST API untuk aplikasi mobile Ruangin.\n\n**Setup:** set `ruangin_api_url` (default `http://ruangin-web.test/api/v1`). Jalankan **Register** atau **Login** dulu \u2014 token otomatis tersimpan ke variable `token`, lalu dipakai semua endpoint di folder yang butuh auth (Bearer).\n\n**Pembayaran:** lewat Google Play Billing. Aplikasi membeli via BillingClient lalu kirim token ke **Redeem Google Play Purchase**; paket aktif otomatis tanpa approval admin. Endpoint upgrade-request (WhatsApp) sudah dihapus.\n\n**Rate limit:** register 10/menit, login 5/menit, purchase 30/menit, telemetry 60/menit.\n\nContoh response diambil dari hasil eksekusi asli ke server lokal (data seeder), token & email disamarkan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "ruangin_api_url",
+      "value": "http://ruangin-web.test/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "project_uuid",
+      "value": "proj-7f3a9c2e"
+    },
+    {
+      "key": "quick_calc_uuid",
+      "value": "qc-51b8d0aa"
+    },
+    {
+      "key": "rtdn_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/health",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Cek server hidup."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/health",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\",\n  \"app\": \"Ruangin API v1\",\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "App Config & Content",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/config",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "config"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Remote config publik (`is_public`) + konten published (FAQ, banner, dsb)."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/config",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "config"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"config_versions\": {\n    \"latest_app_version\": 1,\n    \"maintenance_mode\": 1,\n    \"min_app_version\": 1,\n    \"paywall_enabled\": 1,\n    \"telemetry_enabled\": 1\n  },\n  \"parameters\": {\n    \"latest_app_version\": \"1.0.0\",\n    \"maintenance_mode\": false,\n    \"min_app_version\": \"1.0.0\",\n    \"paywall_enabled\": true,\n    \"telemetry_enabled\": true\n  },\n  \"content\": [\n    {\n      \"id\": 1,\n      \"type\": \"faq\",\n      \"title\": \"Apakah Ruangin bisa dipakai tanpa sinyal internet?\",\n      \"body\": \"Ya! Ruangin dirancang offline-first. Seluruh pengukuran ruangan, sketsa 2D/3D, dan kalkulasi kebutuhan material berjalan 100% di HP Anda tanpa internet.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"release_note\",\n      \"title\": \"Ruangin v1.0.0 \u2014 Rilis Perdana\",\n      \"body\": \"Rilis perdana aplikasi Ruangin: Sketsa 2D/3D, Quick Calc 22 sub-pekerjaan, Scan OCR Laser Meter gratis, serta sinkronisasi paket & Master Pricebook.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"faq\",\n      \"title\": \"Bagaimana cara upgrade ke Ruangin Pro?\",\n      \"body\": \"Pilih paket yang diinginkan di menu Upgrade aplikasi, lalu klik tombol Request via WhatsApp Admin. Setelah konfirmasi pembayaran diterima, Admin akan langsung mengaktifkan paket Pro Anda.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Package Catalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/packages",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "packages"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Daftar paket aktif. Untuk Google Play Billing pakai `store_product_id` sebagai product ID, `play_product_type` (`subs` / `inapp`) sebagai tipe produk di `QueryProductDetailsParams`, dan tampilkan tombol beli hanya bila `purchasable` = true. Harga yang ditampilkan sebaiknya dari `ProductDetails` (sudah sesuai mata uang & pajak Play)."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/packages",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "packages"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"packages\": [\n    {\n      \"id\": 1,\n      \"code\": \"free\",\n      \"product_type\": \"free\",\n      \"store_product_id\": null,\n      \"name\": \"Ruangin Gratis (Free)\",\n      \"price_idr\": 0,\n      \"price_label\": \"Gratis (Rp0)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Paket dasar gratis untuk coba ukur ruangan, Quick Calc, dan Scan OCR tanpa batas.\",\n      \"features\": [\n        \"Maksimal 2 Proyek & 2 Ruangan/Proyek\",\n        \"Bangunan 1 Lantai\",\n        \"Kuota Share WhatsApp 1x/hari\",\n        \"Scan OCR Laser Meter 100% Gratis\"\n      ],\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": false\n    },\n    {\n      \"id\": 5,\n      \"code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"store_product_id\": \"ruangin_pro_pass_2d\",\n      \"name\": \"Pro Pass 2 Hari\",\n      \"price_idr\": 15000,\n      \"price_label\": \"Rp15.000 / 2 hari\",\n      \"duration_days\": 2,\n      \"duration_label\": \"2 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses cepat seluruh fitur Pro selama 48 jam untuk survei proyek mendadak.\",\n      \"features\": [\n        \"Buka seluruh 20 fitur Pro selama 2 hari\",\n        \"Cocok untuk kebutuhan survei & export kilat\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 6,\n      \"code\": \"quick_calc_unlock\",\n      \"product_type\": \"one_time_unlock\",\n      \"store_product_id\": \"ruangin_quick_calc_unlock\",\n      \"name\": \"Quick Calc Spesialis Unlock\",\n      \"price_idr\": 49000,\n      \"price_label\": \"Rp49.000 (1\u00d7 bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Buka fitur kalkulator kontraktor spesialis & HOK selamanya tanpa langganan bulanan.\",\n      \"features\": [\n        \"Kalkulator HOK & Upah Tukang\",\n        \"Skenario Material & Kontrol Budget\",\n        \"Pricebook Permanen & Penawaran Klien\"\n      ],\n      \"unlocked_features\": [\n        \"whatsapp_share_unlimited\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\"\n      ],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"ruangin_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_monthly\",\n      \"name\": \"Pro Bulanan\",\n      \"price_idr\": 39000,\n      \"price_label\": \"Rp39.000/bulan\",\n      \"duration_days\": 30,\n      \"duration_label\": \"30 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses penuh seluruh fitur Ruangin Pro selama 30 hari untuk kebutuhan proyek bulanan.\",\n      \"features\": [\n        \"Unlimited Proyek, Ruangan & Multi-Lantai\",\n        \"Export Excel RAB, PDF SPH, AutoCAD (.dxf) & 3D (.obj)\",\n        \"AR / Live Camera Floor Trace & White-Label Usaha\",\n        \"Kalkulator Upah HOK & Kontrol Budget Belanja\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"ruangin_pro_yearly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_yearly\",\n      \"name\": \"Pro Tahunan\",\n      \"price_idr\": 249000,\n      \"price_label\": \"Rp249.000/tahun\",\n      \"duration_days\": 365,\n      \"duration_label\": \"365 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Pilihan paling hemat untuk kontraktor & tim produksi aktif sepanjang tahun.\",\n      \"features\": [\n        \"Semua Fitur Pro Bulanan selama 365 Hari\",\n        \"Hemat lebih dari 45% dibanding bulanan\",\n        \"Sinkronisasi Proyek & Pricebook Tim\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 4,\n      \"code\": \"ruangin_pro_lifetime\",\n      \"product_type\": \"lifetime\",\n      \"store_product_id\": \"ruangin_pro_lifetime\",\n      \"name\": \"Pro Lifetime\",\n      \"price_idr\": 449000,\n      \"price_label\": \"Rp449.000 (1\u00d7 bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Lifetime (Selamanya)\",\n      \"is_pro\": true,\n      \"description\": \"Sekali bayar untuk akses Ruangin Pro selamanya tanpa biaya perpanjangan.\",\n      \"features\": [\n        \"Akses Penuh Ruangin Pro Selamanya\",\n        \"Tanpa Tagihan Bulanan / Tahunan\",\n        \"Prioritas Dukungan Tim Produksi\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    }\n  ],\n  \"support_whatsapp_number\": \"6281200000001\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Telemetry Events",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/telemetry/events",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "telemetry",
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"install_uuid\": \"b7d1c2e0-postman-demo\",\n  \"platform\": \"android\",\n  \"app_version\": \"1.0.0\",\n  \"device_model\": \"Pixel 7\",\n  \"events\": [\n    {\n      \"event_name\": \"app_open\",\n      \"channel\": \"android_app\",\n      \"properties\": {\n        \"screen\": \"home\"\n      },\n      \"event_time\": \"2026-12-05T08:00:00+07:00\"\n    },\n    {\n      \"event_name\": \"calc_started\",\n      \"properties\": {\n        \"category\": \"cat_dinding\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Kirim batch event analytics (1\u2013100 event). Token opsional \u2014 jika ada, event dikaitkan ke user."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/telemetry/events",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "telemetry",
+                    "events"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"install_uuid\": \"b7d1c2e0-postman-demo\",\n  \"platform\": \"android\",\n  \"app_version\": \"1.0.0\",\n  \"device_model\": \"Pixel 7\",\n  \"events\": [\n    {\n      \"event_name\": \"app_open\",\n      \"channel\": \"android_app\",\n      \"properties\": {\n        \"screen\": \"home\"\n      },\n      \"event_time\": \"2026-12-05T08:00:00+07:00\"\n    },\n    {\n      \"event_name\": \"calc_started\",\n      \"properties\": {\n        \"category\": \"cat_dinding\"\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Telemetry events diterima.\",\n  \"ingested_count\": 2\n}"
+            },
+            {
+              "name": "422 Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/telemetry/events",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "telemetry",
+                    "events"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"install_uuid\": \"x\",\n  \"events\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"The events field is required.\",\n  \"errors\": {\n    \"events\": [\n      \"The events field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/auth/register",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Demo\",\n  \"email\": \"demo@example.test\",\n  \"phone\": \"081234567890\",\n  \"password\": \"password123\",\n  \"device_name\": \"postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Daftar user mobile baru (otomatis paket Free). Token tersimpan ke `{{token}}`."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/register",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Postman Demo\",\n  \"email\": \"demo@example.test\",\n  \"phone\": \"081234567890\",\n  \"password\": \"password123\",\n  \"device_name\": \"postman\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Pendaftaran berhasil.\",\n  \"token\": \"1|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n  \"token_type\": \"Bearer\",\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": false,\n      \"package_code\": \"free\",\n      \"product_type\": \"free\",\n      \"package_name\": \"Ruangin Gratis (Free)\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T18:38:26+00:00\",\n      \"expires_at\": null,\n      \"is_expired\": false,\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      }\n    },\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\"\n  }\n}"
+            },
+            {
+              "name": "422 Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/register",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"\",\n  \"email\": \"bukan-email\",\n  \"password\": \"123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"The name field is required. (and 2 more errors)\",\n  \"errors\": {\n    \"name\": [\n      \"The name field is required.\"\n    ],\n    \"email\": [\n      \"The email field must be a valid email address.\"\n    ],\n    \"password\": [\n      \"The password field must be at least 8 characters.\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    if (json.token) { pm.collectionVariables.set(\"token\", json.token); }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/auth/login",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.test\",\n  \"password\": \"password123\",\n  \"device_name\": \"postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Login user mobile. Token tersimpan ke `{{token}}`."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"demo@example.test\",\n  \"password\": \"password123\",\n  \"device_name\": \"postman\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Login berhasil.\",\n  \"token\": \"1|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n  \"token_type\": \"Bearer\",\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T19:27:58+00:00\",\n      \"expires_at\": \"2026-12-06T19:27:58+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  }\n}"
+            },
+            {
+              "name": "422 Wrong Credentials",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"demo@example.test\",\n  \"password\": \"salah-password\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Email atau password tidak sesuai.\",\n  \"errors\": {\n    \"email\": [\n      \"Email atau password tidak sesuai.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "403 Account Inactive",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"demo@example.test\",\n  \"password\": \"password123\",\n  \"device_name\": \"postman\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Akun Anda sedang dinonaktifkan oleh Admin. Hubungi Admin via WhatsApp.\"\n}"
+            },
+            {
+              "name": "429 Too Many Attempts",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"demo@example.test\",\n  \"password\": \"salah-password\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Too Many Attempts.\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    if (json.token) { pm.collectionVariables.set(\"token\", json.token); }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me (Profile & Entitlement)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/auth/me",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Profil user + status paket (entitlement, fitur terbuka, limit)."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/me",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T19:27:58+00:00\",\n      \"expires_at\": \"2026-12-06T19:27:58+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  },\n  \"server_time\": \"2026-12-04T19:45:48+00:00\"\n}"
+            },
+            {
+              "name": "401 Unauthenticated",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/me",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/auth/logout",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Hapus token yang sedang dipakai."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/auth/logout",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Logout berhasil.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pembayaran (Google Play)",
+      "item": [
+        {
+          "name": "Redeem Google Play Purchase",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/purchases/google-play",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "purchases",
+                "google-play"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Dipanggil aplikasi **setelah** `BillingClient` sukses (onPurchasesUpdated) dan saat *restore purchases* (`queryPurchasesAsync`). Aman dipanggil berulang: 1 order Play = 1 transaksi.\n\nServer memverifikasi token ke Google Play Developer API, mencatat transaksi, mengaktifkan paket, lalu **acknowledge** (atau **consume** untuk Pro Pass). Aplikasi tidak perlu acknowledge sendiri.\n\n- `product_id`: ID produk/langganan di Play Console = `store_product_id` paket\n- `purchase_token`: `Purchase.getPurchaseToken()`\n\nSaat membuka billing flow, set `BillingFlowParams.setObfuscatedAccountId(user.play_obfuscated_account_id)` dari `/auth/me`; pembelian dari akun lain ditolak (403).\n\n| Status | Arti |\n|---|---|\n| 200 | Lunas, paket aktif (`user.entitlement` sudah terbaru) |\n| 202 | Pembayaran tertunda (mis. bayar tunai di minimarket); paket aktif otomatis lewat RTDN |\n| 403 | Pembelian milik akun Ruangin lain |\n| 409 | Token sudah dipakai akun lain |\n| 422 | Validasi gagal / token tidak valid / produk tidak dikenal / langganan tidak aktif |\n| 503 | Server belum dikonfigurasi Google Play |\n\nContoh 200/202/403/409/422-token disusun dari format response kode (server lokal belum punya kredensial Google Play); 503 dan 422-validasi adalah hasil asli."
+          },
+          "response": [
+            {
+              "name": "200 OK - lunas",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "purchases",
+                    "google-play"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Pembelian berhasil. Paket sudah aktif.\",\n  \"transaction\": {\n    \"code\": \"TRX-20261205-00002\",\n    \"status\": \"approved\",\n    \"source\": \"google_play\",\n    \"package_code\": \"ruangin_pro_monthly\",\n    \"package_name\": \"Ruangin Pro Bulanan\",\n    \"amount_idr\": 39000,\n    \"amount_paid_idr\": 39000,\n    \"payment_method\": \"google_play\",\n    \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n    \"approved_at\": \"2026-12-05T03:00:02+00:00\",\n    \"rejected_at\": null,\n    \"refunded_at\": null,\n    \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n    \"order_id\": \"GPA.3345-1234-5678-90123\",\n    \"store_product_id\": \"ruangin_pro_monthly\"\n  },\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"ruangin_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"package_name\": \"Ruangin Pro Bulanan\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-05T03:00:00+00:00\",\n      \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  }\n}"
+            },
+            {
+              "name": "202 Accepted - pembayaran tertunda",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "purchases",
+                    "google-play"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Pembayaran masih diproses Google Play. Paket aktif otomatis setelah pembayaran selesai.\",\n  \"transaction\": {\n    \"code\": \"TRX-20261205-00002\",\n    \"status\": \"pending\",\n    \"source\": \"google_play\",\n    \"package_code\": \"ruangin_pro_monthly\",\n    \"package_name\": \"Ruangin Pro Bulanan\",\n    \"amount_idr\": 39000,\n    \"amount_paid_idr\": null,\n    \"payment_method\": \"google_play\",\n    \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n    \"approved_at\": null,\n    \"rejected_at\": null,\n    \"refunded_at\": null,\n    \"expires_at\": null,\n    \"order_id\": null,\n    \"store_product_id\": \"ruangin_pro_monthly\"\n  },\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T19:27:58+00:00\",\n      \"expires_at\": \"2026-12-06T19:27:58+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  }\n}"
+            },
+            {
+              "name": "403 Akun lain",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "purchases",
+                    "google-play"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Pembelian ini dibuat dari akun Ruangin lain.\"\n}"
+            },
+            {
+              "name": "409 Token sudah dipakai",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "purchases",
+                    "google-play"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Pembelian ini sudah terhubung ke akun Ruangin lain.\"\n}"
+            },
+            {
+              "name": "422 Token tidak valid",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "purchases",
+                    "google-play"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Token pembelian tidak valid menurut Google Play.\"\n}"
+            },
+            {
+              "name": "422 Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "purchases",
+                    "google-play"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"The product id field is required. (and 1 more error)\",\n  \"errors\": {\n    \"product_id\": [\n      \"The product id field is required.\"\n    ],\n    \"purchase_token\": [\n      \"The purchase token field is required.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "503 Belum dikonfigurasi",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "purchases",
+                    "google-play"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"opaque-token-from-BillingClient\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Pembayaran Google Play belum dikonfigurasi di server.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/transactions",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "transactions"
+              ]
+            },
+            "description": "Riwayat transaksi user (maks 50, terbaru dulu).\n\n- `pending`: pembayaran Play belum selesai\n- `approved`: lunas; `approved_at` = waktu lunas, `expires_at` = akhir periode\n- `rejected`: pembayaran dibatalkan\n- `refunded`: di-refund Google Play; akses paket dicabut\n\n`source`: `google_play`, `admin_manual` (admin assign paket), `upgrade_request` (sistem lama via WhatsApp). Perpanjangan langganan = transaksi baru dengan `order_id` berakhiran `..0`, `..1`, dst.\n\nContoh pertama menambahkan 1 transaksi Google Play ilustrasi; contoh kedua data lokal asli."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/transactions",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "transactions"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"transactions\": [\n    {\n      \"code\": \"TRX-20261205-00002\",\n      \"status\": \"approved\",\n      \"source\": \"google_play\",\n      \"package_code\": \"ruangin_pro_monthly\",\n      \"package_name\": \"Ruangin Pro Bulanan\",\n      \"amount_idr\": 39000,\n      \"amount_paid_idr\": 39000,\n      \"payment_method\": \"google_play\",\n      \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n      \"approved_at\": \"2026-12-05T03:00:02+00:00\",\n      \"rejected_at\": null,\n      \"refunded_at\": null,\n      \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n      \"order_id\": \"GPA.3345-1234-5678-90123\",\n      \"store_product_id\": \"ruangin_pro_monthly\"\n    },\n    {\n      \"code\": \"TRX-20261204-00001\",\n      \"status\": \"approved\",\n      \"source\": \"upgrade_request\",\n      \"package_code\": \"pro_pass_2d\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"amount_idr\": 15000,\n      \"amount_paid_idr\": 15000,\n      \"payment_method\": \"manual_wa\",\n      \"requested_at\": \"2026-12-04T18:38:43+00:00\",\n      \"approved_at\": \"2026-12-04T19:27:58+00:00\",\n      \"rejected_at\": null,\n      \"refunded_at\": null,\n      \"expires_at\": null,\n      \"order_id\": null,\n      \"store_product_id\": null\n    }\n  ],\n  \"count\": 2\n}"
+            },
+            {
+              "name": "200 OK - data lokal asli",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/transactions",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "transactions"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"transactions\": [\n    {\n      \"code\": \"TRX-20261204-00001\",\n      \"status\": \"approved\",\n      \"source\": \"upgrade_request\",\n      \"package_code\": \"pro_pass_2d\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"amount_idr\": 15000,\n      \"amount_paid_idr\": 15000,\n      \"payment_method\": \"manual_wa\",\n      \"requested_at\": \"2026-12-04T18:38:43+00:00\",\n      \"approved_at\": \"2026-12-04T19:27:58+00:00\",\n      \"rejected_at\": null,\n      \"refunded_at\": null,\n      \"expires_at\": null,\n      \"order_id\": null,\n      \"store_product_id\": null\n    }\n  ],\n  \"count\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Google Play RTDN (webhook)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/google-play/rtdn?token={{rtdn_token}}",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "google-play",
+                "rtdn"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{rtdn_token}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5ydWFuZ2luLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/ruangin/subscriptions/play-rtdn\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "**Dipanggil Google, bukan aplikasi.** Endpoint push untuk Pub/Sub subscription dari *Real-time developer notifications* (Play Console, Monetization setup).\n\nPush URL: `https://<domain>/api/v1/google-play/rtdn?token=<GOOGLE_PLAY_RTDN_TOKEN>`\n\nMenangani perpanjangan, pembatalan, grace period, on hold, pending ke lunas, dan refund (`voidedPurchaseNotification`). Membalas 204 agar Pub/Sub tidak mengirim ulang; 403 bila token salah.\n\nContoh 204 disusun dari format Pub/Sub; 403 hasil asli."
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/google-play/rtdn?token={{rtdn_token}}",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "google-play",
+                    "rtdn"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{rtdn_token}}"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5ydWFuZ2luLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/ruangin/subscriptions/play-rtdn\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"\""
+            },
+            {
+              "name": "403 Token salah",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/google-play/rtdn?token={{rtdn_token}}",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "google-play",
+                    "rtdn"
+                  ],
+                  "query": [
+                    {
+                      "key": "token",
+                      "value": "{{rtdn_token}}"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5ydWFuZ2luLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/ruangin/subscriptions/play-rtdn\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Forbidden.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pricebook",
+      "item": [
+        {
+          "name": "Get Pricebook",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/pricebook",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "pricebook"
+              ]
+            },
+            "description": "Master harga material aktif (full pull). Query opsional: `category`."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/pricebook",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "pricebook"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"entries\": [\n    {\n      \"key\": \"hollow_2x4_4m\",\n      \"category\": \"ceiling\",\n      \"label\": \"Hollow Galvalum 2x4 cm (4m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 18500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hollow_4x4_4m\",\n      \"category\": \"ceiling\",\n      \"label\": \"Hollow Galvalum 4x4 cm (4m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 24000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kompon_sekrup_20kg\",\n      \"category\": \"ceiling\",\n      \"label\": \"Kompon Gypsum 20 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 72000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"sekrup_gypsum_kotak\",\n      \"category\": \"ceiling\",\n      \"label\": \"Sekrup Gypsum Hitam\",\n      \"unit\": \"kotak\",\n      \"price_idr\": 35000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kabel_nym_2x15_50m\",\n      \"category\": \"electrical\",\n      \"label\": \"Kabel NYM 2x1.5 mm (Roll 50m)\",\n      \"unit\": \"roll\",\n      \"price_idr\": 435000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kabel_nym_3x25_50m\",\n      \"category\": \"electrical\",\n      \"label\": \"Kabel NYM 3x2.5 mm (Roll 50m)\",\n      \"unit\": \"roll\",\n      \"price_idr\": 785000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"saklar_dinding\",\n      \"category\": \"electrical\",\n      \"label\": \"Saklar Dinding Standar SNI\",\n      \"unit\": \"buah\",\n      \"price_idr\": 22000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"stop_kontak_dinding\",\n      \"category\": \"electrical\",\n      \"label\": \"Stop Kontak Arde Standar SNI\",\n      \"unit\": \"buah\",\n      \"price_idr\": 25000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"paint_sealer_2_5l\",\n      \"category\": \"paint\",\n      \"label\": \"Cat Dasar Alkali Sealer 2.5L\",\n      \"unit\": \"galon\",\n      \"price_idr\": 145000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"plamir_tembok_5kg\",\n      \"category\": \"paint\",\n      \"label\": \"Plamir Tembok Jadi 5 kg\",\n      \"unit\": \"pail\",\n      \"price_idr\": 65000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"baja_ringan_c75_6m\",\n      \"category\": \"roof\",\n      \"label\": \"Kanal C75 Baja Ringan 0.75mm (6m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 92000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"reng_baja_ringan_6m\",\n      \"category\": \"roof\",\n      \"label\": \"Reng Baja Ringan 0.45mm (6m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 42000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"sekrup_roofing_kotak\",\n      \"category\": \"roof\",\n      \"label\": \"Sekrup Baja Ringan / Roofing\",\n      \"unit\": \"kotak\",\n      \"price_idr\": 65000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batu_split\",\n      \"category\": \"tile\",\n      \"label\": \"Batu Split Cor 1/2\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 340000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"granit_60x60_dus\",\n      \"category\": \"tile\",\n      \"label\": \"Granit Lantai 60x60 cm (1.44 m\u00b2)\",\n      \"unit\": \"dus\",\n      \"price_idr\": 165000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_beton\",\n      \"category\": \"tile\",\n      \"label\": \"Pasir Beton Cor\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 330000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"nat_keramik_1kg\",\n      \"category\": \"tile\",\n      \"label\": \"Pengisi Nat Keramik 1 kg\",\n      \"unit\": \"bungkus\",\n      \"price_idr\": 16000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_perekat_keramik_40kg\",\n      \"category\": \"tile\",\n      \"label\": \"Semen Perekat Keramik 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 115000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"bata_merah\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Merah Standar\",\n      \"unit\": \"buah\",\n      \"price_idr\": 950,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hebel_10_pcs\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Ringan / Hebel 10 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 8500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batako\",\n      \"category\": \"wall\",\n      \"label\": \"Batako Press 40x20 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 3800,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_pasang\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Pasang\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 285000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_plester_halus\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Plester Halus / Ayak\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 310000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"mortar_hebel_40kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen Mortar Perekat Hebel 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 85000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_pc_50kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen PC 50 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 68000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"count\": 25,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Pricebook (filter category)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/pricebook?category=wall",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "pricebook"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "wall"
+                }
+              ]
+            },
+            "description": "Contoh filter per kategori."
+          },
+          "response": [
+            {
+              "name": "200 OK - category=wall",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/pricebook?category=wall",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "pricebook"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "wall"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"entries\": [\n    {\n      \"key\": \"bata_merah\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Merah Standar\",\n      \"unit\": \"buah\",\n      \"price_idr\": 950,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hebel_10_pcs\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Ringan / Hebel 10 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 8500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batako\",\n      \"category\": \"wall\",\n      \"label\": \"Batako Press 40x20 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 3800,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_pasang\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Pasang\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 285000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_plester_halus\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Plester Halus / Ayak\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 310000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"mortar_hebel_40kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen Mortar Perekat Hebel 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 85000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_pc_50kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen PC 50 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 68000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"count\": 7,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Pricebook (delta sync)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "pricebook"
+              ],
+              "query": [
+                {
+                  "key": "updated_after",
+                  "value": "2026-12-04T19:44:49.726Z"
+                }
+              ]
+            },
+            "description": "Delta sync: `updated_after` (ISO-8601) mengembalikan **semua** entri yang berubah, termasuk yang dinonaktifkan admin (`is_active: false`). Aplikasi harus menghapusnya dari cache lokal.\n\nContoh pertama disusun (1 entri dinonaktifkan); contoh kedua hasil asli."
+          },
+          "response": [
+            {
+              "name": "200 OK - ada entri dinonaktifkan",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "pricebook"
+                  ],
+                  "query": [
+                    {
+                      "key": "updated_after",
+                      "value": "2026-12-04T19:44:49.726Z"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"entries\": [\n    {\n      \"key\": \"hollow_2x4_4m\",\n      \"category\": \"ceiling\",\n      \"label\": \"Hollow Galvalum 2x4 cm (4m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 18500,\n      \"is_active\": false,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"count\": 1,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
+            },
+            {
+              "name": "200 OK - tidak ada perubahan (asli)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "pricebook"
+                  ],
+                  "query": [
+                    {
+                      "key": "updated_after",
+                      "value": "2026-12-04T19:44:49.726Z"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"entries\": [],\n  \"count\": 0,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Projects & Quick Calc",
+      "item": [
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/projects",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            },
+            "description": "Full pull: proyek aktif saja. Tambah `?updated_after=<ISO-8601>` untuk delta: proyek yang berubah **termasuk yang dihapus** (`deleted_at` terisi). Hapus juga di perangkat."
+          },
+          "response": [
+            {
+              "name": "200 OK - full",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/projects",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "projects"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"projects\": [\n    {\n      \"client_uuid\": \"proj-7f3a9c2e\",\n      \"name\": \"Renovasi Kamar Tidur\",\n      \"project_type\": \"singleRoom\",\n      \"default_unit\": \"m\",\n      \"default_height_m\": 3,\n      \"floors_count\": 1,\n      \"rooms_count\": 2,\n      \"total_area_m2\": 24.5,\n      \"estimated_budget_idr\": 15000000,\n      \"payload_json\": \"{\\\"rooms\\\":[{\\\"name\\\":\\\"Kamar 1\\\",\\\"length\\\":4,\\\"width\\\":3.5}]}\",\n      \"client_updated_at\": \"2026-12-04T19:45:50+00:00\",\n      \"synced_at\": \"2026-12-04T19:45:51+00:00\",\n      \"deleted_at\": null\n    }\n  ],\n  \"count\": 1,\n  \"server_time\": \"2026-12-04T19:45:51+00:00\"\n}"
+            },
+            {
+              "name": "200 OK - delta dengan tombstone",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/projects?updated_after=2026-12-04T19:35:53.379Z",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "projects"
+                  ],
+                  "query": [
+                    {
+                      "key": "updated_after",
+                      "value": "2026-12-04T19:35:53.379Z"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"projects\": [\n    {\n      \"client_uuid\": \"proj-7f3a9c2e\",\n      \"name\": \"Renovasi Kamar Tidur\",\n      \"project_type\": \"singleRoom\",\n      \"default_unit\": \"m\",\n      \"default_height_m\": 3,\n      \"floors_count\": 1,\n      \"rooms_count\": 2,\n      \"total_area_m2\": 24.5,\n      \"estimated_budget_idr\": 15000000,\n      \"payload_json\": \"{\\\"rooms\\\":[{\\\"name\\\":\\\"Kamar 1\\\",\\\"length\\\":4,\\\"width\\\":3.5}]}\",\n      \"client_updated_at\": \"2026-12-04T19:45:50+00:00\",\n      \"synced_at\": \"2026-12-04T19:45:51+00:00\",\n      \"deleted_at\": \"2026-12-04T19:45:52+00:00\"\n    }\n  ],\n  \"count\": 1,\n  \"server_time\": \"2026-12-04T19:45:53+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sync Projects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/projects/sync",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "projects",
+                "sync"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projects\": [\n    {\n      \"client_uuid\": \"proj-7f3a9c2e\",\n      \"name\": \"Renovasi Kamar Tidur\",\n      \"project_type\": \"singleRoom\",\n      \"default_unit\": \"m\",\n      \"default_height_m\": 3,\n      \"floors_count\": 1,\n      \"rooms_count\": 2,\n      \"total_area_m2\": 24.5,\n      \"estimated_budget_idr\": 15000000,\n      \"payload_json\": \"{\\\"rooms\\\":[{\\\"name\\\":\\\"Kamar 1\\\",\\\"length\\\":4,\\\"width\\\":3.5}]}\",\n      \"client_updated_at\": \"2026-12-04T19:45:50.986Z\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Upsert batch proyek (maks 100) berdasarkan `client_uuid`.\n\nProyek yang sudah dihapus di server **tidak dihidupkan lagi** oleh perangkat lain, kecuali `client_updated_at` lebih baru dari waktu hapus. UUID yang diabaikan dikembalikan di `deleted_uuids`; hapus dari perangkat."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/projects/sync",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "projects",
+                    "sync"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projects\": [\n    {\n      \"client_uuid\": \"proj-7f3a9c2e\",\n      \"name\": \"Renovasi Kamar Tidur\",\n      \"project_type\": \"singleRoom\",\n      \"default_unit\": \"m\",\n      \"default_height_m\": 3,\n      \"floors_count\": 1,\n      \"rooms_count\": 2,\n      \"total_area_m2\": 24.5,\n      \"estimated_budget_idr\": 15000000,\n      \"payload_json\": \"{\\\"rooms\\\":[{\\\"name\\\":\\\"Kamar 1\\\",\\\"length\\\":4,\\\"width\\\":3.5}]}\",\n      \"client_updated_at\": \"2026-12-04T19:45:50.986Z\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Sinkronisasi proyek berhasil.\",\n  \"synced_count\": 1,\n  \"synced_uuids\": [\n    \"proj-7f3a9c2e\"\n  ],\n  \"deleted_uuids\": [],\n  \"synced_at\": \"2026-12-04T19:45:51+00:00\"\n}"
+            },
+            {
+              "name": "200 OK - salinan lama dari perangkat lain",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/projects/sync",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "projects",
+                    "sync"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projects\": [\n    {\n      \"client_uuid\": \"proj-7f3a9c2e\",\n      \"name\": \"Renovasi Kamar Tidur\",\n      \"project_type\": \"singleRoom\",\n      \"default_unit\": \"m\",\n      \"default_height_m\": 3,\n      \"floors_count\": 1,\n      \"rooms_count\": 2,\n      \"total_area_m2\": 24.5,\n      \"estimated_budget_idr\": 15000000,\n      \"payload_json\": \"{\\\"rooms\\\":[{\\\"name\\\":\\\"Kamar 1\\\",\\\"length\\\":4,\\\"width\\\":3.5}]}\",\n      \"client_updated_at\": \"2026-12-04T18:45:53.046Z\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Sinkronisasi proyek berhasil.\",\n  \"synced_count\": 0,\n  \"synced_uuids\": [],\n  \"deleted_uuids\": [\n    \"proj-7f3a9c2e\"\n  ],\n  \"synced_at\": \"2026-12-04T19:45:53+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/projects/{{project_uuid}}",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "projects",
+                "{{project_uuid}}"
+              ]
+            },
+            "description": "Hapus proyek (soft delete / tombstone) berdasarkan `client_uuid`."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/projects/{{project_uuid}}",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "projects",
+                    "{{project_uuid}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Proyek berhasil dihapus dari server.\",\n  \"deleted_at\": \"2026-12-04T19:45:52+00:00\"\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/projects/{{project_uuid}}",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "projects",
+                    "{{project_uuid}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Proyek tidak ditemukan.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Quick Calc",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/quick-calc",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "quick-calc"
+              ]
+            },
+            "description": "Sama seperti List Projects: full pull, atau `?updated_after=` untuk delta dengan tombstone."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/quick-calc",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "quick-calc"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"client_uuid\": \"qc-51b8d0aa\",\n      \"client_project_uuid\": \"proj-7f3a9c2e\",\n      \"category\": \"cat_dinding\",\n      \"label\": \"Cat dinding kamar\",\n      \"input_mode\": \"dimensions\",\n      \"area_m2\": 42,\n      \"total_estimated_idr\": 1250000,\n      \"config_json\": \"{\\\"layers\\\":2}\",\n      \"summary_json\": \"{\\\"liters\\\":10.5}\",\n      \"client_created_at\": \"2026-12-05T09:05:00+00:00\",\n      \"synced_at\": \"2026-12-04T18:38:54+00:00\",\n      \"deleted_at\": null\n    },\n    {\n      \"client_uuid\": \"qc-51b8d0aa\",\n      \"client_project_uuid\": \"proj-7f3a9c2e\",\n      \"category\": \"cat_dinding\",\n      \"label\": \"Cat dinding kamar\",\n      \"input_mode\": \"dimensions\",\n      \"area_m2\": 42,\n      \"total_estimated_idr\": 1250000,\n      \"config_json\": \"{\\\"layers\\\":2}\",\n      \"summary_json\": \"{\\\"liters\\\":10.5}\",\n      \"client_created_at\": \"2026-12-04T19:45:51+00:00\",\n      \"synced_at\": \"2026-12-04T19:45:51+00:00\",\n      \"deleted_at\": null\n    }\n  ],\n  \"count\": 2,\n  \"server_time\": \"2026-12-04T19:45:52+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sync Quick Calc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/quick-calc/sync",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "quick-calc",
+                "sync"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"client_uuid\": \"qc-51b8d0aa\",\n      \"client_project_uuid\": \"proj-7f3a9c2e\",\n      \"category\": \"cat_dinding\",\n      \"label\": \"Cat dinding kamar\",\n      \"input_mode\": \"dimensions\",\n      \"area_m2\": 42,\n      \"total_estimated_idr\": 1250000,\n      \"config_json\": \"{\\\"layers\\\":2}\",\n      \"summary_json\": \"{\\\"liters\\\":10.5}\",\n      \"client_created_at\": \"2026-12-04T19:45:51.592Z\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Upsert batch item Quick Calc (maks 200) berdasarkan `client_uuid`. Opsional `client_updated_at` per item; aturan tombstone sama dengan proyek."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/quick-calc/sync",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "quick-calc",
+                    "sync"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"client_uuid\": \"qc-51b8d0aa\",\n      \"client_project_uuid\": \"proj-7f3a9c2e\",\n      \"category\": \"cat_dinding\",\n      \"label\": \"Cat dinding kamar\",\n      \"input_mode\": \"dimensions\",\n      \"area_m2\": 42,\n      \"total_estimated_idr\": 1250000,\n      \"config_json\": \"{\\\"layers\\\":2}\",\n      \"summary_json\": \"{\\\"liters\\\":10.5}\",\n      \"client_created_at\": \"2026-12-04T19:45:51.592Z\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Sinkronisasi Quick Calc berhasil.\",\n  \"synced_count\": 1,\n  \"deleted_uuids\": [],\n  \"synced_at\": \"2026-12-04T19:45:51+00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Quick Calc",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/quick-calc/{{quick_calc_uuid}}",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "quick-calc",
+                "{{quick_calc_uuid}}"
+              ]
+            },
+            "description": "Hapus item Quick Calc (soft delete) berdasarkan `client_uuid`."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/quick-calc/{{quick_calc_uuid}}",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "quick-calc",
+                    "{{quick_calc_uuid}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Quick Calc berhasil dihapus dari server.\",\n  \"deleted_at\": \"2026-12-04T19:45:52+00:00\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

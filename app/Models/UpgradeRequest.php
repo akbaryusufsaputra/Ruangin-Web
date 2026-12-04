@@ -2,21 +2,17 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\HasDatatable;
-use App\Mail\UpgradeRequestedMail;
-use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * Legacy: upgrade requests from the manual WhatsApp-payment era. Payments now go through
+ * Google Play (see App\Services\GooglePlay\PlayPurchaseService); no new rows are created.
+ * Kept read-only because old transactions point at these rows.
+ */
 class UpgradeRequest extends Model
 {
-    use HasDatatable;
-
-    public array $searchable = ['user.name', 'user.email', 'user_note'];
-
-    public array $filterable = ['status'];
     protected $fillable = [
         'user_id',
         'current_package_id',
@@ -37,7 +33,7 @@ class UpgradeRequest extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function currentPackage(): BelongsTo
@@ -55,99 +51,8 @@ class UpgradeRequest extends Model
         return $this->belongsTo(User::class, 'processed_by');
     }
 
-    public static function submitForUser(User $user, Package $requestedPackage, ?string $userNote = null): self
+    public function transaction(): HasOne
     {
-        $req = static::create([
-            'user_id' => $user->id,
-            'current_package_id' => $user->package_id,
-            'requested_package_id' => $requestedPackage->id,
-            'status' => 'pending',
-            'user_note' => $userNote,
-        ]);
-
-        ActivityLog::record(
-            action: 'package.upgrade_requested',
-            description: "{$user->name} mengajukan request upgrade ke {$requestedPackage->name}.",
-            actor: $user,
-            subject: $req,
-            properties: [
-                'requested_package' => $requestedPackage->code,
-                'user_note' => $userNote,
-            ]
-        );
-
-        $req->sendRequestNotifications();
-
-        return $req;
-    }
-
-    public function sendRequestNotifications(): void
-    {
-        $this->loadMissing(['user', 'requestedPackage']);
-
-        // 1. Send confirmation + manual payment/WA instructions to the User
-        if ($this->user && $this->user->email) {
-            try {
-                Mail::to($this->user->email)->send(new UpgradeRequestedMail($this, forAdmin: false));
-            } catch (\Throwable $e) {
-                Log::warning('Gagal mengirim email konfirmasi request upgrade ke user: ' . $e->getMessage());
-            }
-        }
-
-        // 2. Send notification email to Admin
-        $adminEmail = AppSetting::getValue('admin_notification_email', 'admin@ruangin.local');
-        if ($adminEmail) {
-            try {
-                Mail::to($adminEmail)->send(new UpgradeRequestedMail($this, forAdmin: true));
-            } catch (\Throwable $e) {
-                Log::warning('Gagal mengirim email notifikasi request upgrade ke admin: ' . $e->getMessage());
-            }
-        }
-    }
-
-    public function approve(
-        User $admin,
-        ?int $amountPaidIdr = null,
-        string $paymentMethod = 'manual_wa',
-        ?string $adminNote = null,
-        ?CarbonInterface $customExpiresAt = null
-    ): PackageHistory {
-        $this->loadMissing(['user', 'requestedPackage']);
-
-        $history = $this->user->assignPackageManually(
-            newPackage: $this->requestedPackage,
-            admin: $admin,
-            amountPaidIdr: $amountPaidIdr,
-            paymentMethod: $paymentMethod,
-            notes: $adminNote ?: $this->user_note,
-            customExpiresAt: $customExpiresAt,
-        );
-
-        $this->update([
-            'status' => 'approved',
-            'admin_note' => $adminNote,
-            'processed_by' => $admin->id,
-            'processed_at' => now(),
-        ]);
-
-        return $history;
-    }
-
-    public function reject(User $admin, ?string $adminNote = null): void
-    {
-        $this->update([
-            'status' => 'rejected',
-            'admin_note' => $adminNote,
-            'processed_by' => $admin->id,
-            'processed_at' => now(),
-        ]);
-
-        ActivityLog::record(
-            action: 'package.upgrade_rejected',
-            description: "Request upgrade {$this->user?->name} ke {$this->requestedPackage?->name} ditolak.",
-            actor: $admin,
-            subject: $this,
-            properties: ['admin_note' => $adminNote],
-        );
+        return $this->hasOne(Transaction::class);
     }
 }

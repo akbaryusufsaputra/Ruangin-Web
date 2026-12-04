@@ -43,9 +43,8 @@ return [
                     ['label' => 'Jalankan Cron Expire Paket', 'value' => 'module.packages.run-expire'],
                 ]],
                 ['module' => 'Feature', 'activities' => $crud('features', 'Feature')],
-                ['module' => 'Upgrade Request', 'activities' => [
-                    ['label' => 'Menu Upgrade Request', 'value' => 'module.upgrade-requests.index'],
-                    ['label' => 'Approve / Reject Request', 'value' => 'module.upgrade-requests.approve'],
+                ['module' => 'Transaksi', 'activities' => [
+                    ['label' => 'Menu Transaksi & Pendapatan', 'value' => 'module.transactions.index'],
                 ]],
             ],
         ],

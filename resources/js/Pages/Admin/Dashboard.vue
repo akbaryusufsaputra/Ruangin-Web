@@ -10,7 +10,7 @@
       <header class="page-header">
         <div class="min-w-0">
           <div class="flex items-center gap-3 flex-wrap">
-            <h1 class="page-header__title">Ruangin Control Panel</h1>
+            <h1 class="page-header__title">Sketyuk Control Panel</h1>
             <span class="status-pill">Live</span>
           </div>
           <p class="page-header__subtitle">Ringkasan pengguna, paket, proyek, dan pricebook</p>
@@ -30,6 +30,60 @@
           </Link>
         </article>
       </div>
+
+      <section class="admin-card">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-nav text-base font-semibold text-ink-strong">Pendapatan Bulanan</h2>
+            <p class="text-sm text-ink-muted">Transaksi lunas (Google Play &amp; assign manual), berdasarkan tanggal lunas</p>
+          </div>
+          <label class="flex items-center gap-2 text-sm font-semibold text-ink">
+            Bulan
+            <input type="month" class="admin-input py-2 w-auto" :value="revenue.month" :max="currentMonth" @change="changeMonth($event.target.value)" />
+          </label>
+        </div>
+
+        <div class="grid gap-4 grid-cols-1 lg:grid-cols-3">
+          <div class="space-y-1">
+            <p class="text-sm text-ink-muted">Total {{ revenue.label }}</p>
+            <p class="stat-card__value">Rp{{ formatMoney(revenue.total) }}</p>
+            <p class="text-sm text-ink-muted">{{ revenue.count }} transaksi lunas</p>
+            <p class="text-sm" :class="changeClass">{{ changeText }}</p>
+
+            <div v-if="revenue.byPackage.length" class="pt-3">
+              <p class="text-xs font-semibold text-ink-muted mb-2">Per paket</p>
+              <ul class="space-y-1.5 text-sm">
+                <li v-for="row in revenue.byPackage" :key="row.package" class="flex justify-between gap-3">
+                  <span>{{ row.package }} <span class="text-ink-muted">· {{ row.count }}x</span></span>
+                  <span class="tnum font-medium text-ink-strong">Rp{{ formatMoney(row.total) }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <p class="text-xs font-semibold text-ink-muted mb-2">12 bulan terakhir</p>
+            <div class="flex items-end gap-1.5 h-44" role="list" aria-label="Pendapatan 12 bulan terakhir">
+              <button
+                v-for="m in revenue.trend"
+                :key="m.month"
+                type="button"
+                role="listitem"
+                class="group flex-1 h-full flex flex-col justify-end items-center gap-1 min-w-0"
+                :title="`${m.label}: Rp${formatMoney(m.total)}`"
+                @click="changeMonth(m.month)"
+              >
+                <span
+                  class="w-full rounded-t-sm transition-colors"
+                  :class="m.month === revenue.month ? 'bg-accent' : 'bg-accent-tint group-hover:bg-accent/50'"
+                  :style="{ height: barHeight(m.total) }"
+                ></span>
+                <span class="text-[0.65rem] text-ink-muted truncate w-full text-center" :class="{ 'font-semibold text-ink-strong': m.month === revenue.month }">{{ m.short }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section v-if="latestUpgrades.length" class="admin-card">
         <h2 class="font-nav text-base font-semibold text-ink-strong mb-4">5 Upgrade Paket Terakhir</h2>
@@ -60,7 +114,7 @@
 
 <script setup>
 import { computed } from "vue";
-import { Head, Link } from "@inertiajs/vue3";
+import { Head, Link, router } from "@inertiajs/vue3";
 import AdminLayout from "@/Layouts/AdminLayout.vue";
 import Breadcrumb from "@/Layouts/Breadcrumb.vue";
 import { formatMoney } from "@/mixins";
@@ -68,7 +122,30 @@ import { formatMoney } from "@/mixins";
 const props = defineProps({
   breadcrumbs: Array,
   stats: Object,
+  revenue: Object,
   latestUpgrades: { type: Array, default: () => [] },
+});
+
+const now = new Date();
+const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+
+const changeMonth = (month) => {
+  if (!month || month === props.revenue.month) return;
+  router.get(route("admin.dashboard.index"), { month }, { only: ["revenue"], preserveState: true, preserveScroll: true, replace: true });
+};
+
+const trendMax = computed(() => Math.max(...props.revenue.trend.map((m) => m.total), 0));
+const barHeight = (total) => (trendMax.value > 0 && total > 0 ? `${Math.max((total / trendMax.value) * 85, 3)}%` : "2px");
+
+const changeText = computed(() => {
+  const { changePercent, previousTotal } = props.revenue;
+  if (changePercent === null) return previousTotal === 0 ? "Bulan sebelumnya: Rp0" : "";
+  const sign = changePercent > 0 ? "+" : "";
+  return `${sign}${changePercent}% dari bulan sebelumnya (Rp${formatMoney(previousTotal)})`;
+});
+const changeClass = computed(() => {
+  const p = props.revenue.changePercent;
+  return p > 0 ? "text-accent-dark" : p < 0 ? "text-danger" : "text-ink-muted";
 });
 
 const s = props.stats;
@@ -85,10 +162,10 @@ const cards = computed(() => [
   },
   { label: "User Paket Pro Aktif", value: `${num(s.proUsers)} User`, meta: `${s.packageCount} master package tersedia` },
   {
-    label: "Rekap Pembayaran Manual",
+    label: "Total Pendapatan",
     value: `Rp${formatMoney(s.manualRevenue)}`,
-    meta: "Konfirmasi upgrade via WhatsApp",
-    link: { label: "Upgrade requests", route: "admin.upgrade-requests.index", access: "module.upgrade-requests.index" },
+    meta: `Semua transaksi lunas · ${s.pendingTransactions} menunggu pembayaran`,
+    link: { label: "Lihat transaksi", route: "admin.transactions.index", access: "module.transactions.index" },
   },
   { label: "Proyek Tersinkronisasi", value: `${num(s.projects)} Proyek`, meta: `Total luas: ${num(s.totalArea, 1)} m²` },
   { label: "Total Estimasi RAB", value: `Rp${formatMoney(s.totalRab)}`, meta: "Akumulasi Proyek & Quick Calc" },

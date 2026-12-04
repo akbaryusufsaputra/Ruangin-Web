@@ -5,10 +5,11 @@ namespace App\Models;
 use App\Models\Concerns\HasDatatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
 {
-    use HasDatatable;
+    use HasDatatable, SoftDeletes;
 
     public array $searchable = ['name', 'project_type', 'user.name'];
 
@@ -44,6 +45,6 @@ class Project extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 }

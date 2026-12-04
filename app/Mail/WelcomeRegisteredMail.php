@@ -21,7 +21,7 @@ class WelcomeRegisteredMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Selamat Datang di Ruangin — Akun Anda Siap Digunakan',
+            subject: 'Selamat Datang di Sketyuk — Akun Anda Siap Digunakan',
         );
     }
 
@@ -31,7 +31,7 @@ class WelcomeRegisteredMail extends Mailable
             markdown: 'emails.welcome-registered',
             with: [
                 'user' => $this->user,
-                'packageName' => $this->user->effectivePackage()?->name ?? 'Ruangin Gratis (Free)',
+                'packageName' => $this->user->effectivePackage()?->name ?? 'Sketyuk Gratis (Free)',
                 'temporaryPassword' => $this->temporaryPassword,
             ],
         );

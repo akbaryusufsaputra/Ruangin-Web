@@ -14,9 +14,10 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SwitchRoleController;
-use App\Http\Controllers\Admin\UpgradeRequestController;
+use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsappSettingController;
+use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 use Laravel\Fortify\Http\Controllers\NewPasswordController;
@@ -37,7 +38,10 @@ Route::middleware('guest:'.config('fortify.guard'))->group(function () {
 
 Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-Route::redirect('/', '/backend/dashboard');
+/*
+ * Public landing page; the admin panel lives under /backend.
+ */
+Route::get('/', [LandingController::class, 'index'])->name('landing');
 
 /*
  * Standard med-expo resource block: index/table/create/store/edit/update/destroy,
@@ -91,12 +95,7 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
     Route::post('packages/run-expire', [PackageController::class, 'runExpire'])->name('packages.run-expire')
         ->middleware('has_access:module.packages.run-expire');
     $crud('features', FeatureController::class, 'features', 'feature');
-    $crud('upgrade-requests', UpgradeRequestController::class, 'upgrade-requests', 'upgradeRequest', ['index']);
-    Route::controller(UpgradeRequestController::class)->prefix('upgrade-requests')->name('upgrade-requests.')
-        ->middleware('has_access:module.upgrade-requests.approve')->group(function () {
-            Route::post('/{upgradeRequest}/approve', 'approve')->name('approve');
-            Route::post('/{upgradeRequest}/reject', 'reject')->name('reject');
-        });
+    $crud('transactions', TransactionController::class, 'transactions', 'transaction', ['index']);
 
     // App Management
     $crud('app-configs', AppConfigController::class, 'app-configs', 'appConfig');

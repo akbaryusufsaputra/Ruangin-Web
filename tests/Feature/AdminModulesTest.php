@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\AppConfig;
 use App\Models\Package;
 use App\Models\Role;
-use App\Models\UpgradeRequest;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -43,31 +42,6 @@ class AdminModulesTest extends TestCase
         $this->assertSame($pro->id, $mobile->package_id);
         $this->assertNotNull($mobile->package_expires_at);
         $this->assertDatabaseHas('package_histories', ['user_id' => $mobile->id, 'to_package_id' => $pro->id, 'amount_paid_idr' => 39000]);
-    }
-
-    public function test_upgrade_request_approve_and_reject(): void
-    {
-        $mobile = User::where('email', 'staff@ruangin.local')->firstOrFail();
-        $pro = Package::where('code', 'ruangin_pro_yearly')->firstOrFail();
-
-        $first = UpgradeRequest::submitForUser($mobile, $pro, 'mau upgrade');
-        $this->actingAs($this->superAdmin)->post("/backend/upgrade-requests/{$first->id}/approve", [
-            'amount_paid_idr' => $pro->price_idr,
-            'payment_method' => 'manual_wa',
-        ])->assertSessionHas('alertState', 'success');
-        $this->assertSame('approved', $first->fresh()->status);
-        $this->assertSame($pro->id, $mobile->fresh()->package_id);
-
-        // Already processed: refused.
-        $this->actingAs($this->superAdmin)->post("/backend/upgrade-requests/{$first->id}/reject", ['admin_note' => 'x'])
-            ->assertSessionHas('alertState', 'error');
-
-        $second = UpgradeRequest::submitForUser($mobile, $pro);
-        $this->actingAs($this->superAdmin)->post("/backend/upgrade-requests/{$second->id}/reject", [])
-            ->assertSessionHasErrors('admin_note');
-        $this->actingAs($this->superAdmin)->post("/backend/upgrade-requests/{$second->id}/reject", ['admin_note' => 'Belum bayar'])
-            ->assertSessionHas('alertState', 'success');
-        $this->assertSame('rejected', $second->fresh()->status);
     }
 
     public function test_app_config_create_publish_and_rollback(): void

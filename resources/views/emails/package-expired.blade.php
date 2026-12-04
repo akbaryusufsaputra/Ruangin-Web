@@ -1,12 +1,12 @@
 <x-mail::message>
 # Masa Aktif {{ $previousPackage->name }} Telah Berakhir
 
-Halo **{{ $user->name }}**, masa aktif paket **{{ $previousPackage->name }}** Anda telah berakhir, sehingga sistem secara otomatis mengembalikan akun Anda ke paket **Ruangin Gratis (Free)**.
+Halo **{{ $user->name }}**, masa aktif paket **{{ $previousPackage->name }}** Anda telah berakhir, sehingga sistem secara otomatis mengembalikan akun Anda ke paket **Sketyuk Gratis (Free)**.
 
-Tenang saja — seluruh data proyek yang sudah Anda buat tetap tersimpan dengan aman. Anda dapat mengaktifkan kembali fitur Pro kapan saja dengan menghubungi Admin via WhatsApp:
+Tenang saja — seluruh data proyek yang sudah Anda buat tetap tersimpan dengan aman. Anda dapat mengaktifkan kembali fitur Pro kapan saja langsung dari aplikasi Sketyuk (pembayaran lewat Google Play):
 
-<x-mail::button :url="$whatsappUrl">
-Aktifkan Kembali via WhatsApp
+<x-mail::button :url="$renewUrl">
+Buka Sketyuk di Google Play
 </x-mail::button>
 
 Terima kasih,<br>

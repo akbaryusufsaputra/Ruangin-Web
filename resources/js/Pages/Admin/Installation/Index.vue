@@ -2,7 +2,7 @@
   <ResourceIndex
     :breadcrumbs="breadcrumbs"
     title="Installations"
-    subtitle="Perangkat yang memasang aplikasi Ruangin"
+    subtitle="Perangkat yang memasang aplikasi Sketyuk"
     noun="Installation"
     permission="module.installations"
     :table-route="route('admin.installations.table')"

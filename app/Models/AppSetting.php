@@ -42,22 +42,13 @@ class AppSetting extends Model
         return $digits;
     }
 
-    public static function buildUpgradeWhatsappUrl(Package $package, ?User $user = null): string
+    /** Where users renew / upgrade now: the app's Play Store listing (opens the app if installed). */
+    public static function playStoreUrl(): string
     {
-        $phone = static::adminWhatsappNumber();
-        $template = static::getValue(
-            'upgrade_wa_template',
-            'Halo Admin Ruangin, saya {name} ({email}) ingin upgrade paket ke *{package}* ({price}). Mohon info pembayarannya, terima kasih.'
-        );
+        $package = config('services.google_play.package_name');
 
-        $message = strtr((string) $template, [
-            '{name}' => $user?->name ?? 'Pengguna Ruangin',
-            '{email}' => $user?->email ?? '-',
-            '{package}' => $package->name,
-            '{code}' => $package->code,
-            '{price}' => $package->formattedPrice(),
-        ]);
-
-        return 'https://wa.me/' . $phone . '?text=' . rawurlencode($message);
+        return $package
+            ? 'https://play.google.com/store/apps/details?id='.rawurlencode($package)
+            : 'https://play.google.com/store/search?q=Sketyuk&c=apps';
     }
 }

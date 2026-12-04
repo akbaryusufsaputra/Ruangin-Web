@@ -26,7 +26,7 @@ class AdminRbacTest extends TestCase
 
     public function test_guest_is_redirected_to_login(): void
     {
-        $this->get('/')->assertRedirect('/backend/dashboard');
+        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Landing/Index')->has('packages'));
         $this->get('/backend/dashboard')->assertRedirect('/login');
         $this->get('/login')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Admin/Auth/Login'));
     }

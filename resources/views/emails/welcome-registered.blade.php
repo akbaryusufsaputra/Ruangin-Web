@@ -1,7 +1,7 @@
 <x-mail::message>
 # Halo, {{ $user->name }}!
 
-Selamat datang di **Ruangin**. Akun Anda telah berhasil dibuat dan siap digunakan di aplikasi Mobile Ruangin.
+Selamat datang di **Sketyuk**. Akun Anda telah berhasil dibuat dan siap digunakan di aplikasi Mobile Sketyuk.
 
 <x-mail::panel>
 **Detail Akun Anda:**
@@ -12,7 +12,7 @@ Selamat datang di **Ruangin**. Akun Anda telah berhasil dibuat dan siap digunaka
 @endif
 </x-mail::panel>
 
-Anda sudah bisa langsung login di aplikasi Ruangin untuk mulai mengukur ruangan, membuat sketsa 2D/3D, dan menghitung estimasi material secara offline maupun online.
+Anda sudah bisa langsung login di aplikasi Sketyuk untuk mulai mengukur ruangan, membuat sketsa 2D/3D, dan menghitung estimasi material secara offline maupun online.
 
 Terima kasih,<br>
 **Tim {{ config('app.name') }}**

@@ -32,7 +32,7 @@
 
       <div class="relative max-w-md">
         <h1 class="text-4xl font-bold leading-[1.15] tracking-tight">
-          Kelola Ruangin dari satu panel.
+          Kelola Sketyuk dari satu panel.
         </h1>
         <p class="mt-5 text-white/75 leading-relaxed">
           Paket langganan, upgrade manual via WhatsApp, pricebook material, dan proyek yang tersinkron dari aplikasi mobile.

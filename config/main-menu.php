@@ -36,7 +36,7 @@ return [
         $section('sectionMonetization', 'Monetization'),
         $item('menuPackage', 'Packages', 'admin.packages.index', 'module.packages.index'),
         $item('menuFeature', 'Features', 'admin.features.index', 'module.features.index'),
-        $item('menuUpgradeRequest', 'Upgrade Requests', 'admin.upgrade-requests.index', 'module.upgrade-requests.index'),
+        $item('menuTransaction', 'Transaksi', 'admin.transactions.index', 'module.transactions.index'),
 
         $section('sectionAppManagement', 'App Management'),
         $item('menuAppConfig', 'App Configs', 'admin.app-configs.index', 'module.app-configs.index'),

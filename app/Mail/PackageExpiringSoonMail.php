@@ -24,7 +24,7 @@ class PackageExpiringSoonMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Pengingat: Paket {$this->package->name} Berakhir dalam {$this->daysRemaining} Hari — Ruangin",
+            subject: "Pengingat: Paket {$this->package->name} Berakhir dalam {$this->daysRemaining} Hari — Sketyuk",
         );
     }
 
@@ -37,7 +37,7 @@ class PackageExpiringSoonMail extends Mailable
                 'package' => $this->package,
                 'daysRemaining' => $this->daysRemaining,
                 'expiresAt' => $this->user->package_expires_at,
-                'whatsappUrl' => AppSetting::buildUpgradeWhatsappUrl($this->package, $this->user),
+                'renewUrl' => AppSetting::playStoreUrl(),
             ],
         );
     }
