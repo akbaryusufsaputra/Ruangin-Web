@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Package;
 use App\Models\UpgradeRequest;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-/** Upgrade requests: list, record a manual request, approve (assigns the package) or reject. */
+/** Upgrade requests: list, approve (assigns the package) or reject. */
 class UpgradeRequestController extends CrudController
 {
     public const STATUSES = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'];
@@ -41,34 +39,13 @@ class UpgradeRequestController extends CrudController
 
     protected function formProps(): array
     {
-        return [
-            'statuses' => self::options(self::STATUSES),
-            'proPackages' => Package::where('is_active', true)->where('is_pro', true)->orderBy('sort_order')->get()
-                ->map(fn (Package $p) => ['value' => $p->id, 'label' => "{$p->name} — {$p->formattedPrice()}"]),
-            // shortcut: every user in one <select>; switch to a remote search select if the user count grows large.
-            'users' => request()->routeIs('admin.upgrade-requests.create')
-                ? User::orderBy('name')->get(['id', 'name', 'email'])->map(fn (User $u) => ['value' => $u->id, 'label' => "{$u->name} ({$u->email})"])
-                : [],
-        ];
+        return ['statuses' => self::options(self::STATUSES)];
     }
 
+    /** Requests only come from the mobile app; admins approve or reject them here. */
     protected function rules(?Model $record): array
     {
-        return [
-            'user_id' => ['required', Rule::exists('users', 'id')],
-            'requested_package_id' => ['required', Rule::exists('packages', 'id')->where('is_active', true)->where('is_pro', true)],
-            'user_note' => ['nullable', 'string', 'max:1000'],
-        ];
-    }
-
-    /** "Catat Request Manual": logs and emails the user and admin, like a request from the app. */
-    public function store(Request $request): RedirectResponse
-    {
-        $data = $request->validate($this->rules(null));
-
-        UpgradeRequest::submitForUser(User::findOrFail($data['user_id']), Package::findOrFail($data['requested_package_id']), $data['user_note'] ?? null);
-
-        return $this->done('admin.upgrade-requests.index', 'Request upgrade berhasil dicatat.');
+        return [];
     }
 
     public function approve(Request $request, UpgradeRequest $upgradeRequest): RedirectResponse

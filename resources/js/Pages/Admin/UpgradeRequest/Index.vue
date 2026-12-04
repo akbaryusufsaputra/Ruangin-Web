@@ -8,7 +8,6 @@
     permission="module.upgrade-requests"
     :table-route="route('admin.upgrade-requests.table')"
     :query="query"
-    :create-route="route('admin.upgrade-requests.create')"
     :columns="columns"
   >
     <template #filters>

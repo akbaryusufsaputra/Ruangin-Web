@@ -25,7 +25,7 @@ class RoleAndAdminSeeder extends Seeder
                 'module.roles.index',
                 ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
                 ...$crud('features'),
-                'module.upgrade-requests.index', 'module.upgrade-requests.create', 'module.upgrade-requests.approve',
+                'module.upgrade-requests.index', 'module.upgrade-requests.approve',
                 ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
                 ...$crud('content-items'),
                 ...$crud('pricebook'),
@@ -35,7 +35,7 @@ class RoleAndAdminSeeder extends Seeder
             ]],
             'product-manager' => ['Product Manager', [
                 ...$crud('features'), ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
-                'module.upgrade-requests.index', 'module.upgrade-requests.create', 'module.upgrade-requests.approve',
+                'module.upgrade-requests.index', 'module.upgrade-requests.approve',
                 ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
                 ...$crud('content-items'), ...$crud('pricebook'),
                 'module.installations.index', 'module.analytics-events.index',
@@ -43,7 +43,7 @@ class RoleAndAdminSeeder extends Seeder
             ]],
             'finance-monetization' => ['Finance / Monetization', [
                 ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire', 'module.features.index',
-                'module.upgrade-requests.index', 'module.upgrade-requests.create', 'module.upgrade-requests.approve',
+                'module.upgrade-requests.index', 'module.upgrade-requests.approve',
                 'module.mobile-users.index', 'module.installations.index', 'module.analytics-events.index',
                 'module.log-activity.index', 'module.whatsapp-settings.index', 'module.whatsapp-settings.edit',
             ]],

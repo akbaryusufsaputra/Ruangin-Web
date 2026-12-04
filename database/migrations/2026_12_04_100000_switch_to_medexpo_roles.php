@@ -30,7 +30,7 @@ return new class extends Migration
         'packages.view' => ['module.packages.index', 'module.features.index', 'module.upgrade-requests.index'],
         'packages.manage' => [
             'module.packages.create', 'module.packages.edit', 'module.packages.delete', 'module.packages.assign',
-            'module.packages.run-expire', 'module.upgrade-requests.create', 'module.upgrade-requests.approve',
+            'module.packages.run-expire', 'module.upgrade-requests.approve',
             'module.whatsapp-settings.index', 'module.whatsapp-settings.edit',
         ],
         'pricebook.view' => ['module.pricebook.index'],

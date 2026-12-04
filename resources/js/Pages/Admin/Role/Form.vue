@@ -52,6 +52,10 @@ const allValues = computed(() =>
   currentAccess.value.flatMap((m) => m.sub_module.flatMap((s) => s.activities.map((a) => a.value))),
 );
 
+/* Drop stored permissions no longer in the catalogue, or saving would be refused. */
+form.permissions = form.permissions.filter((p) => allValues.value.includes(p));
+form.defaults();
+
 /* A permission from another type's catalogue would be refused by the server. */
 watch(() => form.type, () => (form.permissions = form.permissions.filter((p) => allValues.value.includes(p))));
 

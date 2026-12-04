@@ -45,7 +45,6 @@ return [
                 ['module' => 'Feature', 'activities' => $crud('features', 'Feature')],
                 ['module' => 'Upgrade Request', 'activities' => [
                     ['label' => 'Menu Upgrade Request', 'value' => 'module.upgrade-requests.index'],
-                    ['label' => 'Catat Request Manual', 'value' => 'module.upgrade-requests.create'],
                     ['label' => 'Approve / Reject Request', 'value' => 'module.upgrade-requests.approve'],
                 ]],
             ],

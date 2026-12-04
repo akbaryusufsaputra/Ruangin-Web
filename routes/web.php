@@ -91,7 +91,7 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
     Route::post('packages/run-expire', [PackageController::class, 'runExpire'])->name('packages.run-expire')
         ->middleware('has_access:module.packages.run-expire');
     $crud('features', FeatureController::class, 'features', 'feature');
-    $crud('upgrade-requests', UpgradeRequestController::class, 'upgrade-requests', 'upgradeRequest', ['index', 'create']);
+    $crud('upgrade-requests', UpgradeRequestController::class, 'upgrade-requests', 'upgradeRequest', ['index']);
     Route::controller(UpgradeRequestController::class)->prefix('upgrade-requests')->name('upgrade-requests.')
         ->middleware('has_access:module.upgrade-requests.approve')->group(function () {
             Route::post('/{upgradeRequest}/approve', 'approve')->name('approve');
