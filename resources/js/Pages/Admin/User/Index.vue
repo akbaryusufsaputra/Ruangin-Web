@@ -40,6 +40,13 @@
         <p class="text-xs text-ink-muted">{{ row.email }}</p>
       </div>
     </template>
+    <template #cell.login_method="{ row }">
+      <span
+        class="badge"
+        :class="row.google_id ? 'badge-primary' : 'badge-neutral'"
+        :title="row.google_id ? 'Akun terhubung ke Google (bisa juga login email jika pernah daftar manual)' : 'Daftar & login manual dengan email + password'"
+      >{{ row.google_id ? "Google" : "Email" }}</span>
+    </template>
     <template #cell.roles="{ row }">
       <div class="flex flex-wrap gap-1 justify-center">
         <span v-for="r in row.roles" :key="r.id" class="badge" :class="r.slug === 'super-admin' ? 'badge-danger' : 'badge-primary'">{{ r.name }}</span>
@@ -117,6 +124,7 @@ const query = reactive({ "filters[package_id]": "", "filters[is_active]": "" });
 
 const columns = [
   { uniqid: "name", label: "Nama", field: "name", sortable: true },
+  ...(props.kind.withRoles ? [] : [{ uniqid: "login_method", label: "Cara Login", field: (row) => (row.google_id ? "Google" : "Email") }]),
   { uniqid: "phone", label: "No. WA", field: (row) => row.phone ?? "-" },
   ...(props.kind.withRoles ? [{ uniqid: "roles", label: "Role", field: "roles" }] : [{ uniqid: "projects_count", label: "Proyek Sync", field: "projects_count" }]),
   { uniqid: "package", label: "Paket Mobile", field: "package" },

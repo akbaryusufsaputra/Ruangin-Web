@@ -26,6 +26,7 @@ Route::prefix('v1')->group(function (): void {
     // Mobile Authentication (rate limited)
     Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::post('/auth/google', [AuthController::class, 'google'])->middleware('throttle:10,1');
 
     // Authenticated & Active Mobile Endpoints
     Route::middleware(['auth:sanctum', 'active'])->group(function (): void {

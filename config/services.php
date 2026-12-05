@@ -29,6 +29,12 @@ return [
         'rtdn_token' => env('GOOGLE_PLAY_RTDN_TOKEN'),
     ],
 
+    // "Masuk dengan Google" (POST /api/v1/auth/google). Web OAuth client ID;
+    // must equal GOOGLE_SERVER_CLIENT_ID in the app. Comma-separate to allow several.
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

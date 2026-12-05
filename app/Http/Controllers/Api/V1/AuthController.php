@@ -8,11 +8,13 @@ use App\Models\ActivityLog;
 use App\Models\Package;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\GoogleIdTokenVerifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -109,6 +111,116 @@ class AuthController extends Controller
             'token_type' => 'Bearer',
             'user' => $this->formatUserPayload($user),
         ]);
+    }
+
+    /**
+     * "Masuk dengan Google": verifies the app's Google ID token, then logs the
+     * user in, links an existing email account, or registers a new one.
+     * Spec: Ruangin repo, docs/api/google_auth_api.md.
+     */
+    public function google(Request $request, GoogleIdTokenVerifier $verifier): JsonResponse
+    {
+        $validated = $request->validate([
+            'id_token' => ['required', 'string', 'max:4096'],
+            'device_name' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $claims = $verifier->verify($validated['id_token']);
+        if ($claims === null) {
+            return response()->json([
+                'message' => 'Login Google tidak valid. Coba lagi.',
+            ], 401);
+        }
+
+        // Trashed users are included so a deleted account is refused instead
+        // of hitting the unique email index on create.
+        $user = User::withTrashed()->with('package')->where('google_id', $claims['sub'])->first()
+            ?? User::withTrashed()->with('package')->where('email', $claims['email'])->first();
+
+        if ($user?->trashed()) {
+            return response()->json([
+                'message' => 'Akun ini sudah dihapus. Hubungi Admin via WhatsApp.',
+            ], 403);
+        }
+
+        $isNewUser = false;
+        if ($user === null) {
+            $user = $this->registerFromGoogle($claims);
+            $isNewUser = true;
+        } else {
+            if (! $user->is_active) {
+                return response()->json([
+                    'message' => 'Akun Anda sedang dinonaktifkan oleh Admin. Hubungi Admin via WhatsApp.',
+                ], 403);
+            }
+            // Link an email/password account to Google on its first Google login.
+            // Safe: Google verified that this person owns the email.
+            $user->forceFill([
+                'google_id' => $claims['sub'],
+                'email_verified_at' => $user->email_verified_at ?? now(),
+                'last_login_at' => now(),
+            ])->saveQuietly();
+
+            ActivityLog::record(
+                action: 'auth.login_mobile_google',
+                description: "{$user->name} login dengan Google melalui aplikasi Mobile.",
+                actor: $user,
+                subject: $user,
+            );
+        }
+
+        $token = $user->createToken($validated['device_name'] ?? 'ruangin-mobile')->plainTextToken;
+
+        return response()->json([
+            'message' => $isNewUser ? 'Akun baru dibuat dengan Google.' : 'Login dengan Google berhasil.',
+            'token' => $token,
+            'token_type' => 'Bearer',
+            'is_new_user' => $isNewUser,
+            'user' => $this->formatUserPayload($user->fresh('package')),
+        ]);
+    }
+
+    /** @param array{sub: string, email: string, name: ?string} $claims */
+    private function registerFromGoogle(array $claims): User
+    {
+        $freePackage = Package::query()->where('code', 'free')->first();
+        $name = $claims['name'] ?: Str::before($claims['email'], '@');
+
+        $user = User::create([
+            'name' => $name,
+            'email' => $claims['email'],
+            'google_id' => $claims['sub'],
+            'user_type' => 'mobile',
+            'is_active' => true,
+            'package_id' => $freePackage?->id,
+            'package_started_at' => now(),
+            // No password chosen: a random one, so password login stays closed
+            // until the user sets one (e.g. via "lupa password").
+            'password' => Str::random(48),
+        ]);
+        $user->forceFill([
+            'email_verified_at' => now(),
+            'last_login_at' => now(),
+        ])->saveQuietly();
+
+        if ($staffRoleId = Role::where('slug', 'staff')->value('id')) {
+            $user->roles()->attach($staffRoleId);
+        }
+
+        ActivityLog::record(
+            action: 'auth.register_mobile_google',
+            description: "User mobile baru mendaftar dengan Google: {$user->name} ({$user->email}).",
+            actor: $user,
+            subject: $user,
+        );
+
+        try {
+            Mail::to($user->email)->send(new WelcomeRegisteredMail($user));
+        } catch (\Throwable $e) {
+            Log::warning("Gagal mengirim email selamat datang mobile ke {$user->email}: {$e->getMessage()}");
+        }
+
+        return $user;
     }
 
     public function me(Request $request): JsonResponse

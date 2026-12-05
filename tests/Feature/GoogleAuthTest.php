@@ -1,0 +1,189 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\WelcomeRegisteredMail;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Firebase\JWT\JWT;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Tests\TestCase;
+
+/**
+ * POST /api/v1/auth/google. Signs real RS256 ID tokens with a throwaway key
+ * and serves its public key as Google's JWKS, so the full verification runs.
+ */
+class GoogleAuthTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const CLIENT_ID = 'web-client.apps.googleusercontent.com';
+
+    private string $privateKey;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+        Mail::fake();
+        config(['services.google.client_id' => self::CLIENT_ID]);
+
+        [$key, $this->privateKey] = $this->newRsaKey();
+        $rsa = openssl_pkey_get_details($key)['rsa'];
+        $b64 = fn (string $bin) => rtrim(strtr(base64_encode($bin), '+/', '-_'), '=');
+
+        Http::fake([
+            'www.googleapis.com/oauth2/v3/certs' => Http::response([
+                'keys' => [[
+                    'kty' => 'RSA', 'alg' => 'RS256', 'use' => 'sig', 'kid' => 'test-kid',
+                    'n' => $b64($rsa['n']), 'e' => $b64($rsa['e']),
+                ]],
+            ], 200, ['Cache-Control' => 'public, max-age=3600']),
+        ]);
+    }
+
+    /**
+     * Throwaway RSA key. Windows PHP builds (e.g. Laragon) need openssl.cnf
+     * passed explicitly; it ships in extras/ssl next to php.exe.
+     *
+     * @return array{0: \OpenSSLAsymmetricKey, 1: string} key and its PEM
+     */
+    private function newRsaKey(): array
+    {
+        $options = ['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA];
+        $cnf = dirname(PHP_BINARY).'/extras/ssl/openssl.cnf';
+        if (! getenv('OPENSSL_CONF') && is_file($cnf)) {
+            $options['config'] = $cnf;
+        }
+
+        $key = openssl_pkey_new($options);
+        $this->assertNotFalse($key, 'openssl_pkey_new failed: '.openssl_error_string());
+        openssl_pkey_export($key, $pem, null, $options);
+
+        return [$key, $pem];
+    }
+
+    private function idToken(array $overrides = []): string
+    {
+        $claims = array_merge([
+            'iss' => 'https://accounts.google.com',
+            'aud' => self::CLIENT_ID,
+            'sub' => '1122334455',
+            'email' => 'Sari@Gmail.com',
+            'email_verified' => true,
+            'name' => 'Sari Google',
+            'iat' => time(),
+            'exp' => time() + 3600,
+        ], $overrides);
+
+        return JWT::encode($claims, $this->privateKey, 'RS256', 'test-kid');
+    }
+
+    public function test_first_google_login_registers_a_free_mobile_user(): void
+    {
+        $res = $this->postJson('/api/v1/auth/google', [
+            'id_token' => $this->idToken(),
+            'device_name' => 'Pixel 7',
+        ]);
+
+        $res->assertOk()
+            ->assertJsonPath('is_new_user', true)
+            ->assertJsonPath('user.email', 'sari@gmail.com')
+            ->assertJsonPath('user.name', 'Sari Google')
+            ->assertJsonPath('user.user_type', 'mobile')
+            ->assertJsonPath('user.entitlement.package_code', 'free')
+            ->assertJsonStructure(['token', 'token_type', 'user' => ['id', 'entitlement']]);
+
+        $user = User::where('email', 'sari@gmail.com')->firstOrFail();
+        $this->assertSame('1122334455', $user->google_id);
+        $this->assertNotNull($user->email_verified_at);
+        Mail::assertSent(WelcomeRegisteredMail::class);
+
+        $this->withToken($res->json('token'))
+            ->getJson('/api/v1/auth/me')
+            ->assertOk()
+            ->assertJsonPath('user.email', 'sari@gmail.com');
+    }
+
+    public function test_second_google_login_reuses_the_account(): void
+    {
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->assertOk();
+
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken(['email' => 'renamed@gmail.com'])])
+            ->assertOk()
+            ->assertJsonPath('is_new_user', false)
+            ->assertJsonPath('user.email', 'sari@gmail.com');
+
+        $this->assertSame(1, User::where('google_id', '1122334455')->count());
+    }
+
+    public function test_google_login_links_existing_email_account(): void
+    {
+        $this->postJson('/api/v1/auth/google', [
+            'id_token' => $this->idToken(['email' => 'staff@ruangin.local', 'sub' => '999']),
+        ])
+            ->assertOk()
+            ->assertJsonPath('is_new_user', false)
+            ->assertJsonPath('user.email', 'staff@ruangin.local');
+
+        $this->assertSame('999', User::where('email', 'staff@ruangin.local')->value('google_id'));
+
+        // The old password still works.
+        $this->postJson('/api/v1/auth/login', [
+            'email' => 'staff@ruangin.local',
+            'password' => 'password123',
+        ])->assertOk();
+    }
+
+    public function test_refuses_tokens_that_fail_verification(): void
+    {
+        $bad = [
+            'wrong audience' => $this->idToken(['aud' => 'someone-else.apps.googleusercontent.com']),
+            'wrong issuer' => $this->idToken(['iss' => 'https://evil.example.com']),
+            'expired' => $this->idToken(['iat' => time() - 7200, 'exp' => time() - 3600]),
+            'email not verified' => $this->idToken(['email_verified' => false]),
+            'garbage' => 'not-a-jwt',
+        ];
+
+        foreach ($bad as $case => $token) {
+            $this->postJson('/api/v1/auth/google', ['id_token' => $token])
+                ->assertStatus(401, "case: {$case}")
+                ->assertJsonPath('message', 'Login Google tidak valid. Coba lagi.');
+        }
+        $this->assertDatabaseMissing('users', ['email' => 'sari@gmail.com']);
+    }
+
+    public function test_refuses_a_token_signed_by_another_key(): void
+    {
+        [, $otherPem] = $this->newRsaKey();
+        $forged = JWT::encode([
+            'iss' => 'https://accounts.google.com', 'aud' => self::CLIENT_ID, 'sub' => '1',
+            'email' => 'x@gmail.com', 'email_verified' => true, 'exp' => time() + 3600,
+        ], $otherPem, 'RS256', 'test-kid');
+
+        $this->postJson('/api/v1/auth/google', ['id_token' => $forged])->assertStatus(401);
+    }
+
+    public function test_inactive_account_is_refused(): void
+    {
+        User::where('email', 'staff@ruangin.local')->update(['is_active' => false]);
+
+        $this->postJson('/api/v1/auth/google', [
+            'id_token' => $this->idToken(['email' => 'staff@ruangin.local']),
+        ])->assertStatus(403);
+    }
+
+    public function test_refuses_everything_when_client_id_is_not_configured(): void
+    {
+        config(['services.google.client_id' => null]);
+
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->assertStatus(401);
+    }
+
+    public function test_requires_id_token(): void
+    {
+        $this->postJson('/api/v1/auth/google', [])->assertStatus(422);
+    }
+}
