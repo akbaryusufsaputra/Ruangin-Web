@@ -63,6 +63,10 @@ return [
             'sub_module' => [
                 ['module' => 'Project', 'activities' => $crud('projects', 'Project', ['index', 'delete'])],
                 ['module' => 'Pricebook', 'activities' => $crud('pricebook', 'Pricebook')],
+                ['module' => 'Usulan Material', 'activities' => [
+                    ['label' => 'Menu Usulan Material', 'value' => 'module.material-suggestions.index'],
+                    ['label' => 'Setujui / Tolak Usulan Material', 'value' => 'module.material-suggestions.edit'],
+                ]],
             ],
         ],
         [

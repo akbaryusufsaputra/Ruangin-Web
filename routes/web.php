@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\InstallationController;
 use App\Http\Controllers\Admin\LogActivityController;
 use App\Http\Controllers\Admin\MobileUserController;
 use App\Http\Controllers\Admin\PackageController;
+use App\Http\Controllers\Admin\MaterialSuggestionController;
 use App\Http\Controllers\Admin\PricebookEntryController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
@@ -111,6 +112,15 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
     Route::get('projects/{project}', [ProjectController::class, 'show'])->name('projects.show')
         ->middleware('has_access:module.projects.index');
     $crud('pricebook', PricebookEntryController::class, 'pricebook', 'pricebookEntry');
+    $crud('material-suggestions', MaterialSuggestionController::class, 'material-suggestions', 'materialSuggestion', ['index']);
+    Route::controller(MaterialSuggestionController::class)->prefix('material-suggestions')->name('material-suggestions.')->group(function () {
+        Route::get('/{materialSuggestion}', 'show')->name('show')->middleware('has_access:module.material-suggestions.index');
+        Route::middleware('has_access:module.material-suggestions.edit')->group(function () {
+            Route::post('/{materialSuggestion}/approve', 'approve')->name('approve');
+            Route::post('/{materialSuggestion}/reject', 'reject')->name('reject');
+            Route::post('/{materialSuggestion}/withdraw', 'withdraw')->name('withdraw');
+        });
+    });
 
     // System
     $crud('users', UserController::class, 'users', 'user');

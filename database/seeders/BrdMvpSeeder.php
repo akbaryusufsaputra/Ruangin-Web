@@ -37,6 +37,8 @@ class BrdMvpSeeder extends Seeder
             ['feature_code' => 'shopping_list_budget_control', 'name' => 'Checklist Belanja & Kontrol Budget', 'category' => 'contractor', 'sort_order' => 18],
             ['feature_code' => 'survey_photo_annotation', 'name' => 'Foto Survei, Anotasi & Bundle Before', 'category' => 'measurement', 'sort_order' => 19],
             ['feature_code' => 'local_backup_restore', 'name' => 'Backup & Restore Lokal (.zip)', 'category' => 'branding', 'sort_order' => 20],
+            ['feature_code' => 'custom_materials', 'name' => 'Material Saya (Material & Rumus Sendiri)', 'category' => 'contractor', 'sort_order' => 21],
+            ['feature_code' => 'quick_calc_pro_modules', 'name' => 'Kalkulator Cepat Pro (Atap, Plumbing, Elektrikal)', 'category' => 'contractor', 'sort_order' => 22],
         ];
 
         $featureIdsByCode = [];
@@ -98,7 +100,7 @@ class BrdMvpSeeder extends Seeder
             ]
         );
 
-        // Map all 20 features to full Pro packages
+        // Map every feature to the full Pro packages
         $allFeatureIds = array_values($featureIdsByCode);
         foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly', 'ruangin_pro_lifetime'] as $proCode) {
             Package::where('code', $proCode)->first()?->entitledFeatures()->sync($allFeatureIds);

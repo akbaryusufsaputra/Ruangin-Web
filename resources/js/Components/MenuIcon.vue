@@ -960,6 +960,7 @@ const ICON_ALIAS = {
   menuContent: "menuFrontend",
   menuProject: "menuPrograms",
   menuPricebook: "menuCustomTransaction",
+  menuMaterialSuggestion: "menuResearchReport",
   menuWhatsappSetting: "menuSiteMenu",
 };
 </script>

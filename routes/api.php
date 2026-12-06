@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AppConfigAndTelemetryController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\GooglePlayController;
+use App\Http\Controllers\Api\V1\MaterialSuggestionController;
 use App\Http\Controllers\Api\V1\PackageController;
 use App\Http\Controllers\Api\V1\PricebookController;
 use App\Http\Controllers\Api\V1\ProjectSyncController;
@@ -47,5 +48,9 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/quick-calc', [ProjectSyncController::class, 'quickCalcIndex']);
         Route::post('/quick-calc/sync', [ProjectSyncController::class, 'syncQuickCalc']);
         Route::delete('/quick-calc/{clientUuid}', [ProjectSyncController::class, 'destroyQuickCalc']);
+
+        // Material Saya: suggestions for review + approved community catalogue
+        Route::post('/material-suggestions', [MaterialSuggestionController::class, 'store'])->middleware('throttle:60,1440');
+        Route::get('/materials/global', [MaterialSuggestionController::class, 'global']);
     });
 });

@@ -45,6 +45,7 @@ return [
         $section('sectionMasterData', 'Master Data'),
         $item('menuProject', 'Projects', 'admin.projects.index', 'module.projects.index'),
         $item('menuPricebook', 'Pricebook', 'admin.pricebook.index', 'module.pricebook.index'),
+        $item('menuMaterialSuggestion', 'Usulan Material', 'admin.material-suggestions.index', 'module.material-suggestions.index'),
 
         $section('sectionSystem', 'System'),
         $item('menuUser', 'User Admin', 'admin.users.index', 'module.users.index'),
