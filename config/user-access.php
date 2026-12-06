@@ -56,6 +56,11 @@ return [
                     ['label' => 'Publish Versi & Rollback', 'value' => 'module.app-configs.publish'],
                 ]],
                 ['module' => 'Content', 'activities' => $crud('content-items', 'Content')],
+                ['module' => 'Masukan & Lapor Bug', 'activities' => [
+                    ['label' => 'Menu Masukan & Bug', 'value' => 'module.feedback.index'],
+                    ['label' => 'Ubah Status, Balas & Sembunyikan Masukan', 'value' => 'module.feedback.edit'],
+                    ['label' => 'Hapus Masukan', 'value' => 'module.feedback.delete'],
+                ]],
             ],
         ],
         [

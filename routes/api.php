@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AppConfigAndTelemetryController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\FeedbackController;
 use App\Http\Controllers\Api\V1\GooglePlayController;
 use App\Http\Controllers\Api\V1\MaterialSuggestionController;
 use App\Http\Controllers\Api\V1\PackageController;
@@ -48,6 +49,13 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/quick-calc', [ProjectSyncController::class, 'quickCalcIndex']);
         Route::post('/quick-calc/sync', [ProjectSyncController::class, 'syncQuickCalc']);
         Route::delete('/quick-calc/{clientUuid}', [ProjectSyncController::class, 'destroyQuickCalc']);
+
+        // Masukan & Lapor Bug (public board: list, submit, upvote, comment)
+        Route::get('/feedback', [FeedbackController::class, 'index']);
+        Route::post('/feedback', [FeedbackController::class, 'store'])->middleware('throttle:10,1');
+        Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])->whereNumber('feedback');
+        Route::match(['post', 'delete'], '/feedback/{feedback}/upvote', [FeedbackController::class, 'upvote'])->whereNumber('feedback')->middleware('throttle:60,1');
+        Route::post('/feedback/{feedback}/comments', [FeedbackController::class, 'comment'])->whereNumber('feedback')->middleware('throttle:20,1');
 
         // Material Saya: suggestions for review + approved community catalogue
         Route::post('/material-suggestions', [MaterialSuggestionController::class, 'store'])->middleware('throttle:60,1440');

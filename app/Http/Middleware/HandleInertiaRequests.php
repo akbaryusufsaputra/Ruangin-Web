@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Feedback;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -42,11 +43,16 @@ class HandleInertiaRequests extends Middleware
                 : [],
             /* Sidebar counters keyed by menu uniqid. */
             'menuBadges' => function () use ($request) {
-                if (! $request->user()?->hasAccess('module.transactions.index')) {
-                    return (object) [];
+                $user = $request->user();
+                $badges = [];
+                if ($user?->hasAccess('module.transactions.index')) {
+                    $badges['menuTransaction'] = Transaction::where('status', 'pending')->count();
+                }
+                if ($user?->hasAccess('module.feedback.index')) {
+                    $badges['menuFeedback'] = Feedback::where('status', 'new')->where('is_hidden', false)->count();
                 }
 
-                return ['menuTransaction' => Transaction::where('status', 'pending')->count()];
+                return $badges ?: (object) [];
             },
         ]);
     }

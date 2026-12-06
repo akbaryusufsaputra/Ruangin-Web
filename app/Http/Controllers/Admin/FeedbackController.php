@@ -1,0 +1,122 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\Feedback;
+use App\Models\FeedbackComment;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
+
+/** In-app "Masukan & Lapor Bug": triage status, reply as Tim Ruangin, hide spam. */
+class FeedbackController extends CrudController
+{
+    protected string $model = Feedback::class;
+
+    protected string $prefix = 'feedback';
+
+    protected string $page = 'Feedback';
+
+    protected string $section = 'App Management';
+
+    protected string $title = 'Masukan & Bug';
+
+    protected string $noun = 'Masukan';
+
+    protected function tableQuery(): Builder
+    {
+        return Feedback::with('user:id,name,email,deleted_at')
+            ->orderByRaw("status = 'new' desc")->latest()->latest('id');
+    }
+
+    public function index(): Response
+    {
+        $counts = Feedback::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+
+        return Inertia::render('Admin/Feedback/Index', [
+            'breadcrumbs' => $this->breadcrumbs(),
+            ...$this->formProps(),
+            'summary' => collect(Feedback::STATUSES)->map(fn ($label, $code) => [
+                'code' => $code, 'label' => $label, 'total' => (int) ($counts[$code] ?? 0),
+            ])->values(),
+        ]);
+    }
+
+    public function show(Feedback $feedback): Response
+    {
+        $feedback->load(['user:id,name,email,deleted_at', 'comments' => fn ($q) => $q->with('user:id,name,email,deleted_at')->oldest()->oldest('id')]);
+
+        return Inertia::render('Admin/Feedback/Show', [
+            'breadcrumbs' => $this->breadcrumbs(['Detail' => route('admin.feedback.show', $feedback)]),
+            'feedback' => $feedback,
+            'comments' => $feedback->comments->map(fn (FeedbackComment $c) => [
+                'id' => $c->id,
+                'body' => $c->body,
+                'is_staff' => $c->is_staff,
+                'is_hidden' => $c->is_hidden,
+                'author' => $c->authorName(),
+                'admin' => $c->is_staff ? $c->user?->name : null,
+                'email' => $c->is_staff ? null : $c->user?->email,
+                'created_at' => $c->created_at,
+            ]),
+            ...$this->formProps(),
+        ]);
+    }
+
+    public function updateStatus(Request $request, Feedback $feedback): RedirectResponse
+    {
+        $data = $request->validate(['status' => ['required', Rule::in(array_keys(Feedback::STATUSES))]]);
+        if ($data['status'] !== $feedback->status) {
+            $from = Feedback::STATUSES[$feedback->status] ?? $feedback->status;
+            $feedback->update(['status' => $data['status'], 'status_changed_at' => now()]);
+            log_activity("Ubah status masukan \"{$feedback->title}\": {$from} → ".Feedback::STATUSES[$data['status']], $feedback, action: 'feedback.status');
+        }
+
+        return $this->done('admin.feedback.show', 'Status masukan diperbarui.', [$feedback]);
+    }
+
+    public function toggleHidden(Feedback $feedback): RedirectResponse
+    {
+        $feedback->update(['is_hidden' => ! $feedback->is_hidden]);
+        $verb = $feedback->is_hidden ? 'Sembunyikan' : 'Tampilkan';
+        log_activity("{$verb} masukan \"{$feedback->title}\"", $feedback, action: 'feedback.visibility');
+
+        return $this->done('admin.feedback.show', $feedback->is_hidden ? 'Masukan disembunyikan dari aplikasi.' : 'Masukan kembali tampil di aplikasi.', [$feedback]);
+    }
+
+    public function storeComment(Request $request, Feedback $feedback): RedirectResponse
+    {
+        $data = $request->validate(['body' => ['required', 'string', 'max:1000']]);
+        $feedback->addComment($request->user(), trim($data['body']), staff: true);
+        log_activity("Balas masukan \"{$feedback->title}\"", $feedback, action: 'feedback.reply');
+
+        return $this->done('admin.feedback.show', 'Balasan terkirim sebagai '.FeedbackComment::STAFF_NAME.'.', [$feedback]);
+    }
+
+    public function toggleCommentHidden(Feedback $feedback, FeedbackComment $comment): RedirectResponse
+    {
+        abort_unless($comment->feedback_id === $feedback->id, 404);
+        $feedback->setCommentHidden($comment, ! $comment->is_hidden);
+        log_activity(($comment->is_hidden ? 'Sembunyikan' : 'Tampilkan')." komentar pada masukan \"{$feedback->title}\"", $feedback, action: 'feedback.comment-visibility');
+
+        return $this->done('admin.feedback.show', $comment->is_hidden ? 'Komentar disembunyikan.' : 'Komentar kembali tampil.', [$feedback]);
+    }
+
+    protected function formProps(): array
+    {
+        return [
+            'statuses' => self::options(Feedback::STATUSES),
+            'categories' => self::options(Feedback::CATEGORIES),
+            'reporterRoles' => self::options(Feedback::REPORTER_ROLES),
+        ];
+    }
+
+    protected function rules(?Model $record): array
+    {
+        return [];
+    }
+}

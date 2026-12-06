@@ -1,0 +1,108 @@
+<template>
+  <ResourceIndex
+    ref="index"
+    :breadcrumbs="breadcrumbs"
+    title="Masukan & Lapor Bug"
+    subtitle="Ide fitur, laporan bug, dan saran dari pengguna aplikasi mobile"
+    noun="Masukan"
+    permission="module.feedback"
+    :table-route="route('admin.feedback.table')"
+    :query="query"
+    :destroy-route="(row) => route('admin.feedback.destroy', { feedback: row.id })"
+    :columns="columns"
+  >
+    <template #before-table>
+      <div class="grid gap-4 grid-cols-2 lg:grid-cols-4 mb-5">
+        <button
+          v-for="s in summary"
+          :key="s.code"
+          type="button"
+          class="stat-card text-left transition"
+          :class="query['filters[status]'] === s.code ? 'ring-2 ring-primary' : ''"
+          @click="filterStatus(s.code)"
+        >
+          <span class="stat-card__label">{{ s.label }}</span>
+          <p class="stat-card__value">{{ s.total }}</p>
+          <p class="text-sm text-ink-muted">masukan</p>
+        </button>
+      </div>
+    </template>
+
+    <template #filters>
+      <select v-model="query['filters[status]']" class="admin-input w-auto" @change="index.reload(true)">
+        <option value="">Semua status</option>
+        <option v-for="s in statuses" :key="s.value" :value="s.value">{{ s.label }}</option>
+      </select>
+      <select v-model="query['filters[category]']" class="admin-input w-auto" @change="index.reload(true)">
+        <option value="">Semua topik</option>
+        <option v-for="c in categories" :key="c.value" :value="c.value">{{ c.label }}</option>
+      </select>
+      <select v-model="query['filters[is_hidden]']" class="admin-input w-auto" @change="index.reload(true)">
+        <option value="">Semua visibilitas</option>
+        <option value="0">Tampil di aplikasi</option>
+        <option value="1">Disembunyikan</option>
+      </select>
+    </template>
+
+    <template #cell.title="{ row }">
+      <div class="text-left min-w-[14rem] max-w-md">
+        <Link :href="route('admin.feedback.show', { feedback: row.id })" class="font-semibold text-ink-strong hover:text-primary">{{ row.title }}</Link>
+        <p class="text-xs text-ink-muted line-clamp-2">{{ row.description }}</p>
+        <div class="flex flex-wrap gap-1 mt-1">
+          <span class="badge badge-info">{{ label(categories, row.category) }}</span>
+          <span v-if="row.is_hidden" class="badge badge-neutral">Disembunyikan</span>
+        </div>
+      </div>
+    </template>
+    <template #cell.user="{ row }">
+      <div class="text-left">
+        <p class="font-semibold text-ink-strong">{{ row.user?.name ?? "-" }}</p>
+        <p class="text-xs text-ink-muted">{{ row.user?.email }}</p>
+        <p v-if="row.reporter_role" class="text-xs text-ink-muted">{{ label(reporterRoles, row.reporter_role) }}</p>
+      </div>
+    </template>
+    <template #cell.engagement="{ row }">
+      <div class="tnum whitespace-nowrap text-sm">
+        <span title="Upvote">▲ {{ row.upvotes_count }}</span>
+        <span class="ml-3" title="Komentar">💬 {{ row.comments_count }}</span>
+      </div>
+    </template>
+    <template #cell.status="{ value }">
+      <span class="badge" :class="STATUS_BADGE[value]">{{ label(statuses, value) }}</span>
+    </template>
+
+    <template #row-actions="{ row }">
+      <Link :href="route('admin.feedback.show', { feedback: row.id })" title="Detail & Balas" class="btn-icon text-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+      </Link>
+    </template>
+  </ResourceIndex>
+</template>
+
+<script setup>
+import { reactive, ref } from "vue";
+import { Link } from "@inertiajs/vue3";
+import ResourceIndex from "@/Components/Admin/ResourceIndex.vue";
+import { formatDateTime } from "@/mixins";
+
+defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, summary: Array });
+
+const STATUS_BADGE = { new: "badge-warning", reviewing: "badge-info", in_progress: "badge-indigo", done: "badge-success" };
+
+const index = ref(null);
+const query = reactive({ "filters[status]": "", "filters[category]": "", "filters[is_hidden]": "" });
+const label = (options, value) => options.find((o) => o.value === value)?.label ?? value ?? "-";
+
+function filterStatus(code) {
+  query["filters[status]"] = query["filters[status]"] === code ? "" : code;
+  index.value.reload(true);
+}
+
+const columns = [
+  { uniqid: "title", label: "Masukan", field: "title" },
+  { uniqid: "user", label: "Pengirim", field: "user" },
+  { uniqid: "engagement", label: "Up · Komentar", field: "upvotes_count" },
+  { uniqid: "status", label: "Status", field: "status" },
+  { uniqid: "created_at", label: "Dikirim", field: (row) => formatDateTime(row.created_at, true) },
+];
+</script>

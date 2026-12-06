@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AppConfigController;
 use App\Http\Controllers\Admin\ContentItemController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FeatureController;
+use App\Http\Controllers\Admin\FeedbackController;
 use App\Http\Controllers\Admin\InstallationController;
 use App\Http\Controllers\Admin\LogActivityController;
 use App\Http\Controllers\Admin\MobileUserController;
@@ -106,6 +107,14 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
             Route::post('/{appConfig}/rollback/{version}', 'rollback')->name('rollback');
         });
     $crud('content-items', ContentItemController::class, 'content-items', 'contentItem');
+    $crud('feedback', FeedbackController::class, 'feedback', 'feedback', ['index', 'delete']);
+    Route::controller(FeedbackController::class)->prefix('feedback')->name('feedback.')->group(function () {
+        Route::get('/{feedback}', 'show')->name('show')->middleware('has_access:module.feedback.index');
+        Route::put('/{feedback}/status', 'updateStatus')->name('status')->middleware('has_access:module.feedback.edit');
+        Route::post('/{feedback}/toggle-hidden', 'toggleHidden')->name('toggle-hidden')->middleware('has_access:module.feedback.edit');
+        Route::post('/{feedback}/comments', 'storeComment')->name('comments.store')->middleware('has_access:module.feedback.edit');
+        Route::post('/{feedback}/comments/{comment}/toggle-hidden', 'toggleCommentHidden')->name('comments.toggle-hidden')->middleware('has_access:module.feedback.edit');
+    });
 
     // Master Data
     $crud('projects', ProjectController::class, 'projects', 'project', ['index', 'delete']);

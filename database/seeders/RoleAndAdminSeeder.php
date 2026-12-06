@@ -28,6 +28,7 @@ class RoleAndAdminSeeder extends Seeder
                 'module.transactions.index',
                 ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
                 ...$crud('content-items'),
+                ...$crud('feedback', ['index', 'edit', 'delete']),
                 ...$crud('pricebook'),
                 ...$crud('material-suggestions', ['index', 'edit']),
                 'module.projects.index', 'module.projects.delete',
@@ -39,6 +40,7 @@ class RoleAndAdminSeeder extends Seeder
                 'module.transactions.index',
                 ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
                 ...$crud('content-items'), ...$crud('pricebook'), ...$crud('material-suggestions', ['index', 'edit']),
+                ...$crud('feedback', ['index', 'edit']),
                 'module.installations.index', 'module.analytics-events.index',
                 'module.whatsapp-settings.index', 'module.whatsapp-settings.edit',
             ]],
@@ -49,14 +51,16 @@ class RoleAndAdminSeeder extends Seeder
                 'module.log-activity.index', 'module.whatsapp-settings.index', 'module.whatsapp-settings.edit',
             ]],
             'marketing' => ['Marketing', [
-                ...$crud('content-items'), 'module.installations.index', 'module.analytics-events.index',
+                ...$crud('content-items'), 'module.installations.index', 'module.analytics-events.index', 'module.feedback.index',
                 'module.mobile-users.index', 'module.packages.index', 'module.features.index',
             ]],
             'customer-support' => ['Customer Support', [
+                ...$crud('feedback', ['index', 'edit']),
                 'module.mobile-users.index', 'module.installations.index', 'module.packages.index', 'module.features.index',
                 'module.projects.index', 'module.log-activity.index',
             ]],
             'analyst-viewer' => ['Analyst / Viewer', [
+                'module.feedback.index',
                 'module.installations.index', 'module.analytics-events.index', 'module.projects.index',
                 'module.packages.index', 'module.features.index', 'module.mobile-users.index',
             ]],

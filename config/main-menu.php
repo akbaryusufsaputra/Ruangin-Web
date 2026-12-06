@@ -41,6 +41,7 @@ return [
         $section('sectionAppManagement', 'App Management'),
         $item('menuAppConfig', 'App Configs', 'admin.app-configs.index', 'module.app-configs.index'),
         $item('menuContent', 'Content', 'admin.content-items.index', 'module.content-items.index'),
+        $item('menuFeedback', 'Masukan & Bug', 'admin.feedback.index', 'module.feedback.index'),
 
         $section('sectionMasterData', 'Master Data'),
         $item('menuProject', 'Projects', 'admin.projects.index', 'module.projects.index'),
