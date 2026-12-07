@@ -195,6 +195,108 @@ class GooglePlayBillingTest extends TestCase
         $this->buy('ruangin_pro_monthly', 'tok-any')->assertStatus(503);
     }
 
+    private function buyLifetime(string $token, string $orderId)
+    {
+        $this->playProduct($token, ['orderId' => $orderId, 'obfuscatedExternalAccountId' => $this->user->playAccountId()]);
+
+        return $this->buy('ruangin_pro_lifetime', $token);
+    }
+
+    public function test_catalog_reports_founder_slots_and_lifetime_founder_package(): void
+    {
+        $res = $this->getJson('/api/v1/packages')->assertOk()
+            ->assertJsonPath('founder', ['quota' => 250, 'sold' => 0, 'remaining' => 250, 'sold_out' => false])
+            ->assertJsonPath('support_whatsapp_number', '6289638345157');
+
+        $lifetime = collect($res->json('packages'))->firstWhere('code', 'ruangin_pro_lifetime');
+        $this->assertSame('Lifetime Founder', $lifetime['name']);
+        $this->assertSame(899000, $lifetime['price_idr']);
+        $this->assertSame('Rp899.000 (1× bayar)', $lifetime['price_label']);
+
+        // A paid purchase takes a slot; license-test purchases and admin grants do not.
+        $this->buyLifetime('tok-life', 'GPA.8001')->assertOk();
+        $other = User::factory()->create();
+        $other->assignPackageManually(Package::where('code', 'ruangin_pro_lifetime')->firstOrFail(), amountPaidIdr: 0, paymentMethod: 'promo_admin');
+
+        $this->getJson('/api/v1/packages')->assertJsonPath('founder', ['quota' => 250, 'sold' => 1, 'remaining' => 249, 'sold_out' => false]);
+    }
+
+    public function test_lifetime_disappears_from_catalog_when_founder_slots_are_sold_out(): void
+    {
+        \App\Models\AppSetting::setValue('founder_quota', '1');
+        $this->buyLifetime('tok-life', 'GPA.8002')->assertOk();
+
+        $res = $this->getJson('/api/v1/packages')->assertOk()
+            ->assertJsonPath('founder', ['quota' => 1, 'sold' => 1, 'remaining' => 0, 'sold_out' => true]);
+        $codes = collect($res->json('packages'))->pluck('code');
+        $this->assertNotContains('ruangin_pro_lifetime', $codes);
+        $this->assertContains('ruangin_pro_yearly', $codes);
+    }
+
+    public function test_redeem_refuses_new_lifetime_when_sold_out_but_accepts_the_same_token_again(): void
+    {
+        \App\Models\AppSetting::setValue('founder_quota', '1');
+        $this->buyLifetime('tok-life', 'GPA.8003')->assertOk();
+
+        // Restore of the token that took the slot still works.
+        $this->buy('ruangin_pro_lifetime', 'tok-life')->assertOk();
+        $this->assertSame(1, Transaction::where('purchase_token', 'tok-life')->count());
+
+        // A new Lifetime purchase is refused before it is granted or acknowledged.
+        $this->buyLifetime('tok-late', 'GPA.8004')
+            ->assertStatus(409)
+            ->assertJsonPath('message', 'Slot Founder sudah habis.');
+        $this->assertDatabaseMissing('transactions', ['purchase_token' => 'tok-late']);
+        $this->assertFalse($this->playCalled('/products/ruangin_pro_lifetime/tokens/tok-late:acknowledge'));
+
+        // Other packages are still on sale.
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.8005-0000', $this->user->playAccountId());
+        $this->buy('ruangin_pro_monthly', 'tok-sub')->assertOk();
+
+        // A refund frees the slot again.
+        $this->postJson('/api/v1/google-play/rtdn?token=rtdn-secret', $this->rtdn([
+            'voidedPurchaseNotification' => ['purchaseToken' => 'tok-life', 'orderId' => 'GPA.8003', 'productType' => 2],
+        ]))->assertNoContent();
+        $this->getJson('/api/v1/packages')->assertJsonPath('founder.remaining', 1);
+    }
+
+    public function test_priority_support_is_unlocked_by_lifetime_only(): void
+    {
+        $packages = collect($this->getJson('/api/v1/packages')->json('packages'))->keyBy('code');
+        $this->assertContains('priority_support', $packages['ruangin_pro_lifetime']['unlocked_features']);
+        foreach (['free', 'pro_pass_2d', 'quick_calc_unlock', 'ruangin_pro_monthly', 'ruangin_pro_yearly'] as $code) {
+            $this->assertNotContains('priority_support', $packages[$code]['unlocked_features'], $code);
+        }
+
+        $this->buyLifetime('tok-life', 'GPA.8006')->assertOk()
+            ->assertJsonPath('user.entitlement.package_code', 'ruangin_pro_lifetime')
+            ->assertJsonPath('user.entitlement.is_lifetime', true);
+        $this->assertContains('priority_support', $this->withToken($this->token)->getJson('/api/v1/auth/me')->json('user.entitlement.unlocked_features'));
+    }
+
+    public function test_admin_sets_founder_quota_and_filters_founder_feedback(): void
+    {
+        $this->buyLifetime('tok-life', 'GPA.8007')->assertOk();
+        $admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $this->actingAs($admin)->get('/backend/whatsapp-settings')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('settings.founder_quota', '250')
+                ->where('settings.admin_whatsapp_number', '6289638345157')
+                ->where('founder.remaining', 249));
+
+        $this->actingAs($admin)->put('/backend/whatsapp-settings', [
+            'admin_whatsapp_number' => '6289638345157', 'admin_notification_email' => 'admin@ruangin.local', 'founder_quota' => 10,
+        ])->assertRedirect();
+        $this->assertSame(10, \App\Services\FounderSlots::quota());
+
+        $founderFeedback = \App\Models\Feedback::create(['user_id' => $this->user->id, 'category' => 'feature_idea', 'title' => 'Dari Founder', 'description' => 'Ide dari pemilik Lifetime']);
+        \App\Models\Feedback::create(['user_id' => User::factory()->create()->id, 'category' => 'feature_idea', 'title' => 'Dari Free', 'description' => 'Ide dari pengguna gratis']);
+
+        $rows = $this->actingAs($admin)->getJson('/backend/feedback/table?founder=1')->assertOk()->json('data');
+        $this->assertSame([$founderFeedback->id], collect($rows)->pluck('id')->all());
+        $this->assertSame('ruangin_pro_lifetime', $rows[0]['user']['package']['code']);
+    }
+
     public function test_upgrade_request_endpoints_are_gone(): void
     {
         $this->withToken($this->token)->postJson('/api/v1/upgrade-requests', ['package_code' => 'ruangin_pro_monthly'])->assertNotFound();

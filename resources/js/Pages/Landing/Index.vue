@@ -778,7 +778,7 @@ const FALLBACK = [
   { code: "free", type: "free", name: "Gratis", price_idr: 0, description: "Untuk mencoba ukur ruangan, Quick Calc, dan scan laser meter.", features: ["2 proyek, 2 ruangan per proyek", "Bangunan 1 lantai", "Scan laser meter gratis"] },
   { code: "ruangin_pro_monthly", type: "subscription", name: "Pro Bulanan", price_idr: 39000, duration_days: 30, description: "Akses penuh seluruh fitur Pro selama 30 hari.", features: ["Proyek, ruangan & lantai tanpa batas", "Export Excel, PDF, DXF & OBJ", "White-label nama & logo usaha"] },
   { code: "ruangin_pro_yearly", type: "subscription", name: "Pro Tahunan", price_idr: 249000, duration_days: 365, description: "Pilihan paling hemat untuk kontraktor aktif sepanjang tahun.", features: ["Semua fitur Pro selama 365 hari", "Hemat lebih dari 45%", "Sinkronisasi proyek & pricebook"] },
-  { code: "ruangin_pro_lifetime", type: "lifetime", name: "Pro Lifetime", price_idr: 449000, description: "Sekali bayar, akses Pro selamanya.", features: ["Akses Pro selamanya", "Tanpa tagihan berulang", "Prioritas dukungan"] },
+  { code: "ruangin_pro_lifetime", type: "lifetime", name: "Lifetime Founder", price_idr: 899000, description: "Sekali bayar, Pro selamanya. Hanya 250 slot Founder.", features: ["Akses Pro selamanya", "Tanpa tagihan berulang", "Bantuan Prioritas via WhatsApp"] },
 ];
 
 const rupiah = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");

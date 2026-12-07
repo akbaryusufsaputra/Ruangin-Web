@@ -6,6 +6,7 @@ use App\Models\ActivityLog;
 use App\Models\Package;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Services\FounderSlots;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +33,12 @@ class PlayPurchaseService
         $owner = Transaction::where('purchase_token', $token)->value('user_id');
         if ($owner && $owner !== $user->id) {
             throw new PlayPurchaseException('Pembelian ini sudah terhubung ke akun Sketyuk lain.', 409);
+        }
+
+        // Lifetime Founder is closed once the slots are gone. A token we already know
+        // (restore, pending payment finishing) still goes through.
+        if ($package->code === FounderSlots::PACKAGE_CODE && $owner === null && FounderSlots::soldOut()) {
+            throw new PlayPurchaseException('Slot Founder sudah habis.', 409);
         }
 
         $purchase = $this->fetch($package, $productId, $token);

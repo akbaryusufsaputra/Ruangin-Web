@@ -30,15 +30,20 @@ class FeedbackController extends CrudController
 
     protected function tableQuery(): Builder
     {
-        return Feedback::with('user:id,name,email,deleted_at')
+        return Feedback::with(['user:id,name,email,package_id,deleted_at', 'user.package:id,code'])
             ->select('feedback.*')->withOpenReportsCount()
             ->orderByRaw("status = 'new' desc")->latest()->latest('id');
     }
 
-    /** Adds ?reported=1: only items with unresolved user reports (on the item or a comment). */
+    /**
+     * Adds ?reported=1: only items with unresolved user reports (on the item or a comment),
+     * and ?founder=1: only items from Lifetime Founder owners.
+     */
     public function table(Request $request): JsonResponse
     {
-        $query = $this->tableQuery()->when($request->boolean('reported'), fn ($q) => $q->hasOpenReports());
+        $query = $this->tableQuery()
+            ->when($request->boolean('reported'), fn ($q) => $q->hasOpenReports())
+            ->when($request->boolean('founder'), fn ($q) => $q->whereHas('user', fn ($u) => $u->founders()));
 
         return $this->datatable($query, $request);
     }
@@ -51,6 +56,7 @@ class FeedbackController extends CrudController
             'breadcrumbs' => $this->breadcrumbs(),
             ...$this->formProps(),
             'reportedCount' => Feedback::hasOpenReports()->count(),
+            'founderCount' => Feedback::whereHas('user', fn ($u) => $u->founders())->count(),
             'summary' => collect(Feedback::STATUSES)->map(fn ($label, $code) => [
                 'code' => $code, 'label' => $label, 'total' => (int) ($counts[$code] ?? 0),
             ])->values(),

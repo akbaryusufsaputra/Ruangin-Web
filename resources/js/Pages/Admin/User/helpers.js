@@ -7,6 +7,11 @@ export function waLink(user) {
   return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
 }
 
+/* Lifetime Founder owner (gets Bantuan Prioritas). */
+export function isFounder(user) {
+  return user?.package?.code === "ruangin_pro_lifetime";
+}
+
 export function packageBadge(user) {
   const expired = user.package_expires_at && new Date(user.package_expires_at) < new Date();
   if (expired && user.package) return { text: `${user.package.name} (Expired)`, cls: "badge-danger" };

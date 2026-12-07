@@ -5,26 +5,30 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\WelcomeRegisteredMail;
 use App\Models\AppSetting;
+use App\Models\TrialClaim;
+use App\Services\FounderSlots;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Support WhatsApp number (shown in the app) and the admin notification email. */
+/** Support WhatsApp number (shown in the app), the admin notification email and the Lifetime Founder quota. */
 class WhatsappSettingController extends Controller
 {
     private const DEFAULTS = [
-        'admin_whatsapp_number' => '6281200000001',
+        'admin_whatsapp_number' => AppSetting::DEFAULT_SUPPORT_WHATSAPP,
         'admin_notification_email' => 'admin@ruangin.local',
+        'founder_quota' => FounderSlots::DEFAULT_QUOTA,
     ];
 
     public function index(): Response
     {
         return Inertia::render('Admin/WhatsappSetting/Index', [
             'breadcrumbs' => $this->crumbs(['System' => route('admin.whatsapp-settings.index'), 'WhatsApp & Email' => route('admin.whatsapp-settings.index')]),
-            'settings' => collect(self::DEFAULTS)->map(fn ($default, $key) => AppSetting::getValue($key, $default)),
+            'settings' => collect(self::DEFAULTS)->map(fn ($default, $key) => AppSetting::getValue($key, (string) $default)),
             'mailDriver' => config('mail.default'),
+            'founder' => FounderSlots::status() + ['trials_granted' => TrialClaim::count()],
         ]);
     }
 
@@ -33,13 +37,14 @@ class WhatsappSettingController extends Controller
         $data = $request->validate([
             'admin_whatsapp_number' => ['required', 'string', 'max:30'],
             'admin_notification_email' => ['required', 'email', 'max:255'],
+            'founder_quota' => ['required', 'integer', 'min:0', 'max:100000'],
         ]);
 
         foreach ($data as $key => $value) {
             AppSetting::setValue($key, (string) $value);
         }
 
-        log_activity('Memperbarui nomor WhatsApp support & email notifikasi admin.', action: 'settings.whatsapp_updated');
+        log_activity("Memperbarui nomor WhatsApp support, email notifikasi admin & kuota Founder ({$data['founder_quota']}).", action: 'settings.whatsapp_updated');
 
         return $this->done('admin.whatsapp-settings.index', 'Pengaturan WhatsApp & Email berhasil disimpan.');
     }

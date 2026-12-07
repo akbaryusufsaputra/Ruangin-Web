@@ -54,6 +54,7 @@
     </template>
     <template #cell.package="{ row }">
       <span class="badge" :class="packageBadge(row).cls">{{ packageBadge(row).text }}</span>
+      <span v-if="isFounder(row)" class="badge badge-warning ml-1" title="Pemilik Lifetime Founder (Bantuan Prioritas)">Founder</span>
     </template>
     <template #cell.is_active="{ row }">
       <span class="badge" :class="row.is_active ? 'badge-state-on' : 'badge-state-off'">{{ row.is_active ? "Aktif" : "Nonaktif" }}</span>
@@ -112,7 +113,7 @@ import ResourceIndex from "@/Components/Admin/ResourceIndex.vue";
 import DialogModal from "@/Components/Modal/DialogModal.vue";
 import Field from "@/Components/Admin/Field.vue";
 import { formatDate, formatDateTime, hasAccess } from "@/mixins";
-import { waLink, packageBadge } from "@/Pages/Admin/User/helpers";
+import { waLink, packageBadge, isFounder } from "@/Pages/Admin/User/helpers";
 
 const props = defineProps({ breadcrumbs: Array, kind: Object, packages: Array });
 

@@ -30,10 +30,12 @@ class AppSetting extends Model
         );
     }
 
+    public const DEFAULT_SUPPORT_WHATSAPP = '6289638345157';
+
     public static function adminWhatsappNumber(): string
     {
-        $raw = static::getValue('admin_whatsapp_number', '6281200000001') ?? '6281200000001';
-        $digits = preg_replace('/\D+/', '', $raw) ?: '6281200000001';
+        $raw = static::getValue('admin_whatsapp_number') ?? self::DEFAULT_SUPPORT_WHATSAPP;
+        $digits = preg_replace('/\D+/', '', $raw) ?: self::DEFAULT_SUPPORT_WHATSAPP;
 
         if (str_starts_with($digits, '0')) {
             return '62' . substr($digits, 1);

@@ -39,7 +39,11 @@ class BrdMvpSeeder extends Seeder
             ['feature_code' => 'local_backup_restore', 'name' => 'Backup & Restore Lokal (.zip)', 'category' => 'branding', 'sort_order' => 20],
             ['feature_code' => 'custom_materials', 'name' => 'Material Saya (Material & Rumus Sendiri)', 'category' => 'contractor', 'sort_order' => 21],
             ['feature_code' => 'quick_calc_pro_modules', 'name' => 'Kalkulator Cepat Pro (Atap, Plumbing, Elektrikal)', 'category' => 'contractor', 'sort_order' => 22],
+            ['feature_code' => 'priority_support', 'name' => 'Bantuan Prioritas Founder', 'category' => 'support', 'sort_order' => 23],
         ];
+
+        // Lifetime Founder only, not the other Pro packages.
+        $lifetimeOnly = ['priority_support'];
 
         $featureIdsByCode = [];
         foreach ($features as $f) {
@@ -100,11 +104,12 @@ class BrdMvpSeeder extends Seeder
             ]
         );
 
-        // Map every feature to the full Pro packages
-        $allFeatureIds = array_values($featureIdsByCode);
-        foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly', 'ruangin_pro_lifetime'] as $proCode) {
-            Package::where('code', $proCode)->first()?->entitledFeatures()->sync($allFeatureIds);
+        // Map every feature to the full Pro packages; Lifetime also gets the Founder extras.
+        $proFeatureIds = array_values(array_diff_key($featureIdsByCode, array_flip($lifetimeOnly)));
+        foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly'] as $proCode) {
+            Package::where('code', $proCode)->first()?->entitledFeatures()->sync($proFeatureIds);
         }
+        Package::where('code', 'ruangin_pro_lifetime')->first()?->entitledFeatures()->sync(array_values($featureIdsByCode));
 
         // Map contractor specialist features to quick_calc_unlock
         $quickCalcUnlock->entitledFeatures()->sync([

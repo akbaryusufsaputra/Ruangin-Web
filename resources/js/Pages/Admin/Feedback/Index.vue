@@ -56,6 +56,10 @@
         <option value="">Semua laporan</option>
         <option value="1">Dilaporkan pengguna</option>
       </select>
+      <select v-model="query.founder" class="admin-input w-auto" @change="index.reload(true)">
+        <option value="">Semua pengirim</option>
+        <option value="1">Founder saja ({{ founderCount }})</option>
+      </select>
     </template>
 
     <template #cell.title="{ row }">
@@ -72,7 +76,10 @@
     </template>
     <template #cell.user="{ row }">
       <div class="text-left">
-        <p class="font-semibold text-ink-strong">{{ row.user?.name ?? "-" }}</p>
+        <p class="font-semibold text-ink-strong">
+          {{ row.user?.name ?? "-" }}
+          <span v-if="isFounder(row.user)" class="badge badge-warning ml-1" title="Pemilik Lifetime Founder (Bantuan Prioritas)">Founder</span>
+        </p>
         <p class="text-xs text-ink-muted">{{ row.user?.email }}</p>
         <p v-if="row.reporter_role" class="text-xs text-ink-muted">{{ label(reporterRoles, row.reporter_role) }}</p>
       </div>
@@ -100,13 +107,14 @@ import { reactive, ref } from "vue";
 import { Link } from "@inertiajs/vue3";
 import ResourceIndex from "@/Components/Admin/ResourceIndex.vue";
 import { formatDateTime } from "@/mixins";
+import { isFounder } from "@/Pages/Admin/User/helpers";
 
-defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, summary: Array, reportedCount: Number });
+defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, summary: Array, reportedCount: Number, founderCount: Number });
 
 const STATUS_BADGE = { new: "badge-warning", reviewing: "badge-info", in_progress: "badge-indigo", done: "badge-success" };
 
 const index = ref(null);
-const query = reactive({ "filters[status]": "", "filters[category]": "", "filters[is_hidden]": "", reported: "" });
+const query = reactive({ "filters[status]": "", "filters[category]": "", "filters[is_hidden]": "", reported: "", founder: "" });
 const label = (options, value) => options.find((o) => o.value === value)?.label ?? value ?? "-";
 
 function filterStatus(code) {

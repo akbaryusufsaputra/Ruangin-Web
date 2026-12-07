@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Mail\PackageExpiringSoonMail;
 use App\Models\ActivityLog;
+use App\Models\TrialClaim;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
@@ -28,6 +29,10 @@ class RemindExpiringPackagesCommand extends Command
             ->whereNull('package_expiry_reminded_at')
             ->whereBetween('package_expires_at', [$now, $threshold])
             ->whereHas('package', fn ($q) => $q->where('is_pro', true))
+            // The free sign-up trial lasts 2 days; a reminder right after sign-up is noise.
+            ->whereNot(fn ($q) => $q
+                ->whereHas('package', fn ($p) => $p->where('code', TrialClaim::PACKAGE_CODE))
+                ->whereIn('id', TrialClaim::query()->whereNotNull('user_id')->select('user_id')))
             ->get();
 
         $sentCount = 0;

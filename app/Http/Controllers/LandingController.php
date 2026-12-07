@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AppSetting;
 use App\Models\Package;
+use App\Services\FounderSlots;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,6 +18,7 @@ class LandingController extends Controller
     {
         $packages = Package::query()
             ->where('is_active', true)
+            ->when(FounderSlots::soldOut(), fn ($q) => $q->where('code', '!=', FounderSlots::PACKAGE_CODE))
             ->orderBy('sort_order')
             ->get(['code', 'product_type', 'name', 'price_idr', 'price_label', 'duration_days', 'is_pro', 'description', 'features'])
             ->map(fn (Package $p) => [

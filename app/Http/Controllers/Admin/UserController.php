@@ -61,7 +61,8 @@ class UserController extends Controller
 
     public function table(Request $request): JsonResponse
     {
-        $query = $this->query()->with(['package:id,name,is_pro', 'roles:id,name,slug'])->latest();
+        // package.code lets the list mark Lifetime Founder owners; the package filter finds them.
+        $query = $this->query()->with(['package:id,code,name,is_pro', 'roles:id,name,slug'])->latest();
 
         if (! $this->withRoles) {
             $query->withCount('projects');

@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Mail\PackageUpgradedMail;
+use App\Services\FounderSlots;
+use Illuminate\Database\Eloquent\Builder;
 use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
 use App\Models\Concerns\HasDatatable;
@@ -147,6 +149,12 @@ class User extends Authenticatable
         ]);
     }
 
+    /** Lifetime Founder owners (they get Bantuan Prioritas). */
+    public function scopeFounders(Builder $query): Builder
+    {
+        return $query->whereHas('package', fn ($q) => $q->where('code', FounderSlots::PACKAGE_CODE));
+    }
+
     public function package(): BelongsTo
     {
         return $this->belongsTo(Package::class);
@@ -218,7 +226,8 @@ class User extends Authenticatable
         ?int $amountPaidIdr = null,
         string $paymentMethod = 'manual_wa',
         ?string $notes = null,
-        ?CarbonInterface $customExpiresAt = null
+        ?CarbonInterface $customExpiresAt = null,
+        bool $sendMail = true,
     ): PackageHistory {
         $oldPackageId = $this->package_id;
         $startedAt = now();
@@ -264,14 +273,16 @@ class User extends Authenticatable
             ]
         );
 
-        // Send upgrade confirmation email to the user (only when not running CLI seeder)
-        if ($this->email && $newPackage->is_pro && ! app()->runningInConsole()) {
+        // Send upgrade confirmation email to the user (only when not running CLI seeder).
+        // $sendMail = false for the sign-up trial: the welcome email already covers it.
+        $mailable = $sendMail && $this->email && $newPackage->is_pro;
+        if ($mailable && ! app()->runningInConsole()) {
             try {
                 Mail::to($this->email)->send(new PackageUpgradedMail($this, $newPackage, $history));
             } catch (\Throwable $e) {
                 Log::warning('Gagal mengirim email konfirmasi upgrade paket: ' . $e->getMessage());
             }
-        } elseif ($this->email && $newPackage->is_pro && app()->runningUnitTests()) {
+        } elseif ($mailable && app()->runningUnitTests()) {
             Mail::to($this->email)->send(new PackageUpgradedMail($this, $newPackage, $history));
         }
 

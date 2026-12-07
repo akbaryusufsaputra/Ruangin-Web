@@ -6,14 +6,20 @@ use App\Models\AppSetting;
 use App\Models\Package;
 use App\Models\PricebookEntry;
 use App\Models\User;
+use App\Services\FounderSlots;
 use Illuminate\Database\Seeder;
 
 class MasterPackageAndPricebookSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Support WhatsApp number shown in the app (payments go through Google Play)
-        AppSetting::setValue('admin_whatsapp_number', '6281200000001');
+        // 1. Support WhatsApp number shown in the app (payments go through Google Play) and the
+        //    Lifetime Founder slot count. Values an admin already changed are kept.
+        foreach (['admin_whatsapp_number' => AppSetting::DEFAULT_SUPPORT_WHATSAPP, 'founder_quota' => (string) FounderSlots::DEFAULT_QUOTA] as $key => $default) {
+            if (AppSetting::getValue($key) === null) {
+                AppSetting::setValue($key, $default);
+            }
+        }
 
         // 2. Seed 4 Master Packages matching ruangin_app mobile plans
         $packages = [
@@ -81,20 +87,21 @@ class MasterPackageAndPricebookSeeder extends Seeder
             ],
             [
                 'code' => 'ruangin_pro_lifetime',
-                'name' => 'Pro Lifetime',
-                'price_idr' => 449000,
-                'price_label' => 'Rp449.000 (1× bayar)',
+                'name' => 'Lifetime Founder',
+                'price_idr' => 899000,
+                'price_label' => 'Rp899.000 (1× bayar)',
                 'duration_days' => null,
                 'is_pro' => true,
                 'max_projects' => null,
                 'max_rooms_per_project' => null,
                 'max_floors_per_project' => null,
                 'max_wa_shares_per_day' => null,
-                'description' => 'Sekali bayar untuk akses Sketyuk Pro selamanya tanpa biaya perpanjangan.',
+                'description' => 'Sekali bayar, Pro selamanya. Hanya 250 slot Founder, plus Bantuan Prioritas lewat WhatsApp.',
                 'features' => [
                     'Akses Penuh Sketyuk Pro Selamanya',
                     'Tanpa Tagihan Bulanan / Tahunan',
-                    'Prioritas Dukungan Tim Produksi',
+                    'Bantuan Prioritas Founder via WhatsApp',
+                    'Hanya 250 slot, setelah itu ditutup',
                 ],
                 'is_active' => true,
                 'sort_order' => 4,

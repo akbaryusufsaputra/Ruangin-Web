@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AppSetting;
 use App\Models\Package;
 use App\Models\Transaction;
+use App\Services\FounderSlots;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -13,9 +14,13 @@ class PackageController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        $founder = FounderSlots::status();
+
         $packages = Package::query()
             ->with('entitledFeatures')
             ->where('is_active', true)
+            // Lifetime Founder closes for good once its slots are sold.
+            ->when($founder['sold_out'], fn ($q) => $q->where('code', '!=', FounderSlots::PACKAGE_CODE))
             ->orderBy('sort_order')
             ->get()
             ->map(fn (Package $pkg): array => [
@@ -46,6 +51,7 @@ class PackageController extends Controller
 
         return response()->json([
             'packages' => $packages,
+            'founder' => $founder,
             'support_whatsapp_number' => AppSetting::adminWhatsappNumber(),
         ]);
     }

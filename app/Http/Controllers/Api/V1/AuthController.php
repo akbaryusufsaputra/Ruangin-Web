@@ -7,10 +7,13 @@ use App\Mail\WelcomeRegisteredMail;
 use App\Models\ActivityLog;
 use App\Models\Package;
 use App\Models\Role;
+use App\Models\TrialClaim;
 use App\Models\User;
 use App\Services\GoogleIdTokenVerifier;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -131,6 +134,8 @@ class AuthController extends Controller
         $validated = $request->validate([
             'id_token' => ['required', 'string', 'max:4096'],
             'device_name' => ['nullable', 'string', 'max:100'],
+            // Android ID; limits the sign-up trial to one per device.
+            'device_id' => ['nullable', 'string', 'max:128'],
         ]);
 
         $claims = $verifier->verify($validated['id_token']);
@@ -152,12 +157,14 @@ class AuthController extends Controller
         }
 
         $isNewUser = false;
+        $trialGranted = false;
         if ($user === null) {
             if ($closed = $this->mobileSignupClosedResponse()) {
                 return $closed;
             }
             $user = $this->registerFromGoogle($claims);
             $isNewUser = true;
+            $trialGranted = $this->grantSignupTrial($user, $claims['sub'], $validated['device_id'] ?? null);
         } else {
             if (! $user->is_active) {
                 return response()->json([
@@ -190,7 +197,8 @@ class AuthController extends Controller
             'token' => $token,
             'token_type' => 'Bearer',
             'is_new_user' => $isNewUser,
-            'user' => $this->formatUserPayload($user->fresh('package')),
+            'trial_granted' => $trialGranted,
+            'user' =>$this->formatUserPayload($user->fresh('package')),
         ]);
     }
 
@@ -255,6 +263,43 @@ class AuthController extends Controller
         }
 
         return $user;
+    }
+
+    /**
+     * New Google sign-ups get Pro Pass 2 Hari for free, once per Google account and once per
+     * device. The claim is recorded even for an account deleted later (see TrialClaim).
+     */
+    private function grantSignupTrial(User $user, string $googleSub, ?string $deviceId): bool
+    {
+        $trial = Package::query()->where('code', TrialClaim::PACKAGE_CODE)->first();
+        $deviceId = filled($deviceId) ? trim($deviceId) : null;
+        if ($trial === null || TrialClaim::alreadyClaimed($googleSub, $deviceId)) {
+            return false;
+        }
+
+        try {
+            DB::transaction(function () use ($user, $trial, $googleSub, $deviceId): void {
+                TrialClaim::create([
+                    'google_sub' => $googleSub,
+                    'device_id' => $deviceId,
+                    'user_id' => $user->id,
+                    'claimed_at' => now(),
+                ]);
+                $user->assignPackageManually(
+                    newPackage: $trial,
+                    admin: $user,
+                    amountPaidIdr: 0,
+                    paymentMethod: 'trial_google',
+                    notes: 'Pro gratis 2 hari (daftar dengan Google)',
+                    customExpiresAt: now()->addDays(TrialClaim::DAYS),
+                    sendMail: false,
+                );
+            });
+        } catch (UniqueConstraintViolationException) {
+            return false; // the same Google account signed up twice at once
+        }
+
+        return true;
     }
 
     public function me(Request $request): JsonResponse
