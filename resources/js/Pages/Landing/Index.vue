@@ -1,5 +1,5 @@
 <template>
-  <Head title="Ukur ruangan & hitung RAB langsung dari HP" />
+  <Head title="Hitung biaya renovasi rumah dari HP" />
 
   <div id="top" class="landing min-h-screen bg-white text-slate-900 text-[15px] leading-relaxed">
     <!-- ================= Navigation ================= -->
@@ -67,19 +67,19 @@
           <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 py-1 pl-1 pr-3 text-xs text-slate-600 shadow-sm">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2 py-0.5 font-medium text-teal-700">
               <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
-              Android
+              Gratis
             </span>
-            Untuk kontraktor &amp; tukang<span class="hidden sm:inline">, juga pemilik rumah</span>
+            Untuk siapa saja<span class="hidden sm:inline">, nggak perlu jago teknik</span>
           </div>
 
           <h1 class="mt-7 text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-6xl">
-            Ukur ruangan, hitung material,<br />
-            <span class="bg-gradient-to-r from-slate-500 to-slate-400 bg-clip-text text-transparent">penawaran jadi di lokasi.</span>
+            Mau renovasi rumah?<br />
+            <span class="bg-gradient-to-r from-slate-500 to-slate-400 bg-clip-text text-transparent">Hitung dulu biayanya dari HP.</span>
           </h1>
 
           <p class="mx-auto mt-6 max-w-2xl text-base text-slate-600 sm:text-lg">
-            Denah 2D &amp; 3D, scan angka laser meter, kebutuhan material dan upah tukang, sampai RAB Excel dan
-            penawaran PDF — semua dari HP, tetap jalan tanpa sinyal.
+            Ukur ruangan, langsung ketahuan butuh berapa keramik, cat, dan semen, plus kira-kira habis berapa.
+            Gampang dipakai, dan tetap jalan walau nggak ada sinyal.
           </p>
 
           <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -93,7 +93,7 @@
               <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowRight" /></svg>
             </a>
             <a href="#cara-kerja" class="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-slate-600 hover:text-slate-950">
-              Lihat cara kerja
+              Lihat caranya
               <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowDown" /></svg>
             </a>
           </div>
@@ -118,11 +118,11 @@
               <span class="h-px w-6 bg-teal-300/60"></span> Cara kerja
             </div>
             <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Dari meteran sampai penawaran,<br class="hidden sm:block" /> satu alur yang nyambung.
+              Cukup ukur,<br class="hidden sm:block" /> sisanya biar Sketyuk yang hitung.
             </h2>
             <p class="mt-4 text-slate-400">
-              Setiap ukuran yang diambil di lokasi langsung mengalir ke denah, volume pekerjaan, dan RAB. Tidak ada
-              salin ulang dari kertas ke Excel.
+              Nggak perlu rumus, nggak perlu gambar. Masukkan ukuran ruangan, dan kamu langsung tahu harus belanja
+              apa saja dan kira-kira habis berapa.
             </p>
           </div>
 
@@ -174,15 +174,15 @@
                   <div class="flex items-center justify-between border-b border-slate-100 px-4 pb-3 pt-2">
                     <div>
                       <div class="text-[10px] text-slate-400">Proyek</div>
-                      <div class="text-sm font-semibold">Rumah Bu Sari · Lt. 1</div>
+                      <div class="text-sm font-semibold">Renovasi Rumah Bu Sari</div>
                     </div>
-                    <span class="rounded-md bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-teal-700">PRO</span>
+                    <span class="rounded-md bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-teal-700">Lt. 1</span>
                   </div>
 
                   <div class="h-[360px] px-4 py-3">
                     <!-- 1. Ukur -->
                     <div v-if="active === 0" class="screen">
-                      <div class="text-[11px] font-medium text-slate-500">Scan layar laser meter</div>
+                      <div class="text-[11px] font-medium text-slate-500">Ukuran langsung tercatat</div>
                       <div class="relative mt-2 overflow-hidden rounded-xl bg-slate-900 p-4">
                         <div class="scanline absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-teal-400/30 to-transparent"></div>
                         <div class="rounded-lg border border-lime-300/30 bg-lime-200/90 px-3 py-2 text-right font-mono text-2xl font-semibold tracking-wider text-slate-900">
@@ -245,8 +245,8 @@
                     <!-- 3. Hitung -->
                     <div v-else-if="active === 2" class="screen">
                       <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-medium text-slate-500">Kebutuhan material</span>
-                        <span class="rounded-md bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-700">Standar</span>
+                        <span class="font-medium text-slate-500">Yang perlu dibeli</span>
+                        <span class="rounded-md bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-700">Kualitas standar</span>
                       </div>
                       <div class="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-100">
                         <div v-for="m in materials" :key="m.n" class="flex items-center justify-between px-3 py-2 text-xs">
@@ -258,14 +258,14 @@
                         </div>
                       </div>
                       <div class="mt-3 rounded-xl bg-slate-950 px-3 py-2.5 text-white">
-                        <div class="flex justify-between text-[10px] text-slate-400"><span>Material + upah (HOK)</span><span>+ margin 15%</span></div>
-                        <div class="mt-0.5 text-lg font-semibold tabular-nums">Rp 48.750.000</div>
+                        <div class="flex justify-between text-[10px] text-slate-400"><span>Perkiraan total</span><span>bahan + ongkos tukang</span></div>
+                        <div class="mt-0.5 text-lg font-semibold tabular-nums">Rp 27.500.000</div>
                       </div>
                     </div>
 
                     <!-- 4. Kirim -->
                     <div v-else class="screen">
-                      <div class="text-[11px] font-medium text-slate-500">Bagikan ke klien &amp; tim</div>
+                      <div class="text-[11px] font-medium text-slate-500">Bagikan ke tukang &amp; keluarga</div>
                       <div class="mt-2 space-y-2">
                         <div v-for="f in files" :key="f.n" class="flex items-center gap-3 rounded-xl border border-slate-100 px-3 py-2.5">
                           <span class="grid h-8 w-8 place-items-center rounded-lg text-[9px] font-bold" :class="f.c">{{ f.ext }}</span>
@@ -278,7 +278,7 @@
                       </div>
                       <div class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-semibold text-white">
                         <svg v-bind="svg" class="h-4 w-4"><path :d="icon.chat" /></svg>
-                        Kirim rekap via WhatsApp
+                        Kirim lewat WhatsApp
                       </div>
                     </div>
                   </div>
@@ -294,7 +294,7 @@
       <!-- ================= Fitur ================= -->
       <section id="fitur" class="scroll-mt-24 px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-6xl">
-          <SectionHead kicker="Fitur" title="Semua yang dibutuhkan di lokasi." text="Dirancang dari pekerjaan survei dan borongan sehari-hari, bukan dari template umum." />
+          <SectionHead kicker="Fitur" title="Renovasi jadi lebih tenang." text="Biar nggak kebanyakan beli, nggak kurang bahan, dan nggak kaget sama tagihan akhir." />
 
           <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
             <div v-for="f in features" :key="f.title" class="group bg-white p-7 transition hover:bg-slate-50">
@@ -314,14 +314,14 @@
       <!-- ================= Perbandingan ================= -->
       <section id="perbandingan" class="scroll-mt-24 border-y border-slate-200 bg-slate-50 px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-5xl">
-          <SectionHead kicker="Perbandingan" title="Bedanya dengan cara manual." />
+          <SectionHead kicker="Perbandingan" title="Cara lama vs pakai Sketyuk." />
 
           <div class="mt-12 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table class="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
-                  <th class="px-6 py-4 font-medium">Pekerjaan</th>
-                  <th class="px-6 py-4 font-medium">Meteran, kertas &amp; Excel</th>
+                  <th class="px-6 py-4 font-medium">Urusan</th>
+                  <th class="px-6 py-4 font-medium">Cara lama</th>
                   <th class="bg-teal-50/60 px-6 py-4 font-semibold text-teal-800">Sketyuk</th>
                 </tr>
               </thead>
@@ -345,7 +345,7 @@
       <!-- ================= Untuk siapa ================= -->
       <section class="px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-6xl">
-          <SectionHead kicker="Untuk siapa" title="Satu aplikasi, dari survei sampai belanja." />
+          <SectionHead kicker="Untuk siapa" title="Cocok buat siapa saja yang lagi ngurus rumah." />
 
           <div class="mt-12 grid gap-5 lg:grid-cols-3">
             <div v-for="p in personas" :key="p.title" class="rounded-2xl border border-slate-200 p-7">
@@ -365,13 +365,54 @@
         </div>
       </section>
 
+      <!-- ================= Versi Pro (dark) ================= -->
+      <section id="pro" class="scroll-mt-24 relative overflow-hidden bg-slate-950 text-white">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(45,212,191,0.18),transparent_55%)]"></div>
+        <div class="relative mx-auto max-w-6xl px-5 py-24 sm:py-28">
+          <div class="max-w-3xl">
+            <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-teal-300">
+              <span class="h-px w-6 bg-teal-300/60"></span> Untuk profesional
+            </div>
+            <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Perlu tools yang profesional?<br />
+              <span class="text-teal-300">Ini jauh lebih powerful daripada yang kamu bayangkan!</span>
+            </h2>
+            <p class="mt-5 text-slate-400">
+              Di balik tampilannya yang simpel, Sketyuk menyimpan perlengkapan lengkap untuk kontraktor, pemborong,
+              dan desainer: dari survei di lokasi sampai penawaran resmi ke klien.
+            </p>
+          </div>
+
+          <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+            <div v-for="f in proFeatures" :key="f.title" class="bg-slate-950 p-7 transition hover:bg-slate-900">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-teal-400/10 text-teal-300 ring-1 ring-teal-400/20">
+                <svg v-bind="svg" class="h-5 w-5"><path :d="icon[f.icon]" /></svg>
+              </span>
+              <h3 class="mt-5 font-semibold">{{ f.title }}</h3>
+              <p class="mt-2 text-sm text-slate-400">{{ f.text }}</p>
+            </div>
+          </div>
+
+          <div class="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#harga"
+              class="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
+            >
+              Lihat paket Pro
+              <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowDown" /></svg>
+            </a>
+            <span class="text-sm text-slate-500">Mulai dari gratis, upgrade kapan saja dari dalam aplikasi.</span>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= Harga ================= -->
       <section id="harga" class="scroll-mt-24 border-t border-slate-200 bg-slate-50 px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-6xl">
           <SectionHead
             kicker="Harga"
             title="Mulai gratis, upgrade saat proyek bertambah."
-            text="Pembayaran dan langganan dikelola lewat Google Play, langsung dari dalam aplikasi."
+            text="Fitur dasar gratis selamanya. Pembayaran Pro lewat Google Play, langsung dari dalam aplikasi."
           />
 
           <div class="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -427,12 +468,12 @@
         <div class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-16 text-center text-white sm:px-12">
           <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(45,212,191,0.25),transparent_60%)]"></div>
           <div class="relative">
-            <div class="text-xs font-medium uppercase tracking-widest text-teal-300">Mulai hari ini</div>
+            <div class="text-xs font-medium uppercase tracking-widest text-teal-300">Coba sekarang</div>
             <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Survei pagi,<br /> penawaran terkirim sore.
+              Sebelum keluar duit,<br /> hitung dulu pakai Sketyuk.
             </h2>
             <p class="mx-auto mt-4 max-w-xl text-slate-400">
-              Unduh gratis, buat proyek pertama, dan coba alurnya dengan ruangan di sekitar Anda.
+              Gratis diunduh. Coba ukur kamarmu sendiri, dan lihat hasilnya dalam beberapa menit.
             </p>
             <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
@@ -486,7 +527,7 @@
             <span class="font-semibold">Sketyuk</span>
           </div>
           <p class="mt-3 max-w-xs text-sm text-slate-500">
-            Aplikasi ukur ruangan, hitung material, dan susun RAB untuk kontraktor, tukang, dan pemilik rumah.
+            Ukur ruangan dan hitung biaya renovasi dari HP. Untuk pemilik rumah, tukang, sampai kontraktor.
           </p>
         </div>
         <div>
@@ -582,38 +623,38 @@ const icon = {
 const nav = [
   { href: "#cara-kerja", label: "Cara kerja" },
   { href: "#fitur", label: "Fitur" },
-  { href: "#perbandingan", label: "Perbandingan" },
+  { href: "#pro", label: "Versi Pro" },
   { href: "#harga", label: "Harga" },
   { href: "#tanya", label: "Tanya jawab" },
 ];
 
 const highlights = [
-  { title: "Jalan tanpa sinyal", text: "Ukur & hitung 100% offline" },
-  { title: "RAB Excel 4-sheet", text: "Siap diolah, bukan angka mati" },
-  { title: "Penawaran ber-logo", text: "PDF SPH atas nama usaha Anda" },
+  { title: "Nggak perlu jago gambar", text: "Denah jadi sendiri dari ukuranmu" },
+  { title: "Tahu belanjaan dulu", text: "Sebelum berangkat ke toko bangunan" },
+  { title: "Jalan tanpa sinyal", text: "Bisa dipakai di mana saja" },
 ];
 
 /* ---------- How it works: steps + auto-advancing phone screens ---------- */
 const steps = [
   {
-    title: "Ukur ruangan",
-    text: "Ketik manual, scan angka di layar laser meter, atau ukur pakai kamera HP.",
-    tags: ["Scan OCR laser meter", "Kamera ukur & kalibrasi", "AR floor trace"],
+    title: "Ukur ruangannya",
+    text: "Pakai meteran biasa lalu ketik angkanya, atau ukur langsung lewat kamera HP.",
+    tags: ["Meteran biasa", "Kamera HP"],
   },
   {
     title: "Denah jadi sendiri",
-    text: "Setiap sisi yang diukur membentuk denah 2D, lengkap luas lantai dan dinding.",
-    tags: ["Multi-lantai", "Tampilan 3D", "Tracing dari foto"],
+    text: "Dari ukuranmu, gambar ruangan langsung muncul lengkap dengan luas lantai dan dindingnya.",
+    tags: ["Gambar otomatis", "Bisa dilihat 3D"],
   },
   {
-    title: "Hitung material & upah",
-    text: "Pilih pekerjaan, kebutuhan material dan upah tukang terhitung dari pricebook Anda.",
-    tags: ["22 sub-pekerjaan", "Skenario ekonomis–premium", "Upah HOK"],
+    title: "Ketahuan belanja apa",
+    text: "Mau pasang keramik atau ngecat? Pilih saja, jumlah bahan dan perkiraan biayanya langsung keluar.",
+    tags: ["Keramik", "Cat", "Tembok", "Plafon"],
   },
   {
-    title: "Kirim penawaran",
-    text: "RAB Excel, penawaran PDF ber-logo, denah CAD, atau rekap singkat lewat WhatsApp.",
-    tags: ["Excel .xlsx", "PDF SPH", "AutoCAD .dxf", "3D .obj"],
+    title: "Kirim ke tukang",
+    text: "Bagikan hasilnya ke tukang, keluarga, atau toko bangunan lewat WhatsApp.",
+    tags: ["WhatsApp", "Daftar belanja"],
   },
 ];
 
@@ -647,76 +688,84 @@ const materials = [
 ];
 
 const files = [
-  { n: "RAB_Rumah_Bu_Sari.xlsx", d: "4 sheet · rumus aktif", ext: "XLS", c: "bg-emerald-50 text-emerald-700" },
-  { n: "Penawaran_SPH.pdf", d: "Logo & kop usaha Anda", ext: "PDF", c: "bg-rose-50 text-rose-700" },
-  { n: "Denah_Lt1.dxf", d: "Buka di AutoCAD", ext: "DXF", c: "bg-sky-50 text-sky-700" },
-  { n: "Model_3D.obj", d: "Buka di SketchUp", ext: "OBJ", c: "bg-violet-50 text-violet-700" },
+  { n: "Rincian_Biaya_Renovasi.xlsx", d: "Buka di Excel atau Google Sheets", ext: "XLS", c: "bg-emerald-50 text-emerald-700" },
+  { n: "Ringkasan_Renovasi.pdf", d: "Gampang dibaca di HP", ext: "PDF", c: "bg-rose-50 text-rose-700" },
+  { n: "Daftar belanja", d: "Centang saat sudah dibeli", ext: "✓", c: "bg-amber-50 text-amber-700" },
 ];
 
-/* ---------- Features, comparison, personas, FAQ ---------- */
+/* ---------- Features (everyday language), comparison, personas, FAQ ---------- */
 const features = [
-  { icon: "scan", title: "Scan laser meter", badge: "Gratis", text: "Arahkan kamera ke layar laser meter, angkanya langsung masuk ke sisi ruangan." },
-  { icon: "camera", title: "Kamera ukur & AR", text: "Ukur dari foto dengan kalibrasi skala, atau telusuri lantai langsung lewat kamera." },
-  { icon: "layers", title: "Denah multi-lantai & 3D", text: "Bangunan bertingkat dalam satu proyek, lihat hasilnya dalam tampilan 3D." },
-  { icon: "calculator", title: "Quick Calc 22 pekerjaan", text: "Dinding, plester, lantai, plafon, cat, dan lainnya dengan koefisien siap pakai." },
-  { icon: "tag", title: "Pricebook & skenario", text: "Simpan harga toko langganan, bandingkan opsi ekonomis, standar, dan premium." },
-  { icon: "hardhat", title: "Upah tukang & HOK", text: "Hitung hari orang kerja dan upah per pekerjaan, bukan kira-kira." },
-  { icon: "file", title: "Penawaran klien", text: "PDF SPH dengan nama dan logo usaha Anda, lengkap dengan margin keuntungan." },
-  { icon: "cube", title: "Export Excel, CAD & 3D", text: "RAB Excel 4-sheet, denah AutoCAD (.dxf), dan model SketchUp (.obj)." },
-  { icon: "checklist", title: "Belanja & kontrol budget", text: "Daftar belanja dari hasil hitung, centang saat beli, pantau sisa anggaran." },
+  { icon: "camera", title: "Ukur pakai HP", text: "Nggak punya meteran panjang? Ukur ruangan langsung lewat kamera HP." },
+  { icon: "pencil", title: "Denah jadi sendiri", text: "Nggak perlu bisa menggambar. Masukkan ukuran, gambar ruangannya muncul sendiri." },
+  { icon: "calculator", title: "Hitung bahan otomatis", text: "Butuh berapa dus keramik atau berapa kaleng cat? Langsung ketahuan, nggak perlu rumus." },
+  { icon: "tag", title: "Perkiraan biaya", text: "Lihat kira-kira habis berapa, termasuk ongkos tukang, sebelum mulai kerja." },
+  { icon: "checklist", title: "Daftar belanja", text: "Bawa daftarnya ke toko bangunan, centang satu per satu biar nggak ada yang kelewat." },
+  { icon: "chat", title: "Kirim lewat WhatsApp", text: "Bagikan hasil hitungan ke tukang atau keluarga cukup sekali tap." },
 ];
 
 const comparison = [
-  ["Mengukur ruangan", "Dicatat di kertas, rawan salah baca", "Angka laser meter langsung masuk"],
-  ["Gambar denah", "Sketsa tangan, digambar ulang di kantor", "Denah 2D jadi saat mengukur, bisa 3D"],
-  ["Hitung material", "Rumus sendiri tiap jenis pekerjaan", "22 sub-pekerjaan dengan koefisien siap pakai"],
-  ["Harga satuan", "Dicari ulang setiap proyek", "Pricebook tersimpan, sesuai harga toko Anda"],
-  ["Upah tukang", "Perkiraan kasar", "Kalkulator HOK per pekerjaan"],
-  ["Penawaran ke klien", "Diketik ulang di Word", "PDF ber-logo usaha, margin terhitung"],
-  ["Berbagi ke tim & klien", "Foto kertas lewat chat", "Rekap WhatsApp, Excel, DXF, dan OBJ"],
+  ["Mengukur ruangan", "Dicatat di kertas, sering hilang atau salah baca", "Tersimpan rapi di HP"],
+  ["Gambar ruangan", "Corat-coret di kertas", "Denah jadi sendiri, bisa dilihat 3D"],
+  ["Hitung bahan", "Tanya sana-sini atau kira-kira", "Jumlah bahan langsung keluar"],
+  ["Perkiraan biaya", "Baru ketahuan pas tagihan datang", "Sudah kebayang dari awal"],
+  ["Belanja ke toko", "Bolak-balik karena kurang", "Bawa daftar belanja yang pas"],
+  ["Ngobrol sama tukang", "Jelasin panjang lebar", "Kirim hasilnya lewat WhatsApp"],
 ];
 
 const personas = [
   {
-    icon: "briefcase",
-    title: "Kontraktor & pemborong",
-    text: "Penawaran lebih cepat dan lebih rapi dari pesaing.",
-    points: ["Penawaran PDF atas nama usaha", "Margin & skenario material", "Template dan duplikat proyek"],
+    icon: "home",
+    title: "Pemilik rumah",
+    text: "Mau renovasi atau bangun, tapi nggak mau kebobolan biaya.",
+    points: ["Tahu biaya sebelum mulai", "Bandingkan bahan murah vs bagus", "Pantau pengeluaran renovasi"],
   },
   {
     icon: "hardhat",
-    title: "Mandor & tukang",
-    text: "Tahu persis berapa yang harus dibeli sebelum ke toko.",
-    points: ["Kebutuhan material per pekerjaan", "Upah HOK yang masuk akal", "Checklist belanja di lokasi"],
+    title: "Tukang & mandor",
+    text: "Tahu pasti berapa yang harus dibeli sebelum ke toko.",
+    points: ["Jumlah bahan per pekerjaan", "Perkiraan ongkos kerja", "Daftar belanja di HP"],
   },
   {
-    icon: "home",
-    title: "Desainer & pemilik rumah",
-    text: "Rencanakan renovasi dengan angka, bukan tebakan.",
-    points: ["Denah dan tampilan 3D", "Bandingkan pilihan material", "Kontrol budget renovasi"],
+    icon: "briefcase",
+    title: "Kontraktor & pemborong",
+    text: "Bikin penawaran lebih cepat dan lebih rapi.",
+    points: ["Penawaran atas nama usaha sendiri", "Hitungan detail per pekerjaan", "Lihat juga fitur Pro di bawah"],
   },
+];
+
+/* ---------- Pro section: the technical depth, kept for those who need it ---------- */
+const proFeatures = [
+  { icon: "scan", title: "Scan angka laser meter", text: "Arahkan kamera ke layar laser meter, angkanya otomatis masuk. Gratis untuk semua." },
+  { icon: "camera", title: "Kamera ukur & AR", text: "Ukur dari foto dengan kalibrasi skala, atau telusuri lantai langsung lewat kamera AR." },
+  { icon: "layers", title: "Multi-lantai & 3D", text: "Bangunan bertingkat dalam satu proyek, lengkap dengan tampilan 3D." },
+  { icon: "calculator", title: "22 sub-pekerjaan", text: "Dinding, plester, acian, lantai, plafon, cat, dan lainnya dengan koefisien siap pakai." },
+  { icon: "tag", title: "Pricebook & skenario", text: "Simpan harga toko langgananmu, bandingkan opsi ekonomis, standar, dan premium." },
+  { icon: "hardhat", title: "Upah tukang (HOK)", text: "Hitung hari orang kerja dan upah per pekerjaan secara terukur." },
+  { icon: "file", title: "Penawaran (SPH) ber-logo", text: "PDF penawaran atas nama dan logo usahamu, margin keuntungan terhitung otomatis." },
+  { icon: "cube", title: "Export Excel, CAD & 3D", text: "RAB Excel 4-sheet dengan rumus aktif, denah AutoCAD (.dxf), dan model SketchUp (.obj)." },
+  { icon: "checklist", title: "Kontrol budget & sinkron", text: "Pantau sisa anggaran per proyek, data tersinkron aman ke cloud." },
 ];
 
 const faqs = [
   {
-    q: "Apakah Sketyuk bisa dipakai tanpa sinyal internet?",
-    a: "Bisa. Sketyuk dirancang offline-first: pengukuran, denah 2D/3D, dan perhitungan material berjalan sepenuhnya di HP. Internet hanya perlu untuk sinkronisasi dan pembelian paket.",
+    q: "Apakah bisa dipakai tanpa internet?",
+    a: "Bisa. Mengukur, menggambar denah, dan menghitung bahan semuanya jalan di HP tanpa sinyal. Internet cuma perlu untuk menyimpan ke cloud dan membeli paket Pro.",
   },
   {
-    q: "Apakah wajib punya laser meter?",
-    a: "Tidak. Ukuran bisa diketik manual atau diambil dengan kamera ukur. Kalau Anda punya laser meter, fitur scan angka di layarnya bisa dipakai gratis.",
+    q: "Saya bukan orang teknik, bisa pakai?",
+    a: "Bisa banget. Kamu cukup masukkan ukuran ruangan dan pilih pekerjaannya, misalnya pasang keramik atau ngecat. Sisanya dihitung otomatis.",
   },
   {
-    q: "Seberapa akurat hitungan materialnya?",
-    a: "Perhitungan memakai koefisien standar pekerjaan ditambah faktor sisa potong, dan semua koefisien serta harga bisa Anda sesuaikan. Hasilnya adalah estimasi, jadi tetap cek ulang untuk kondisi lapangan yang khusus.",
+    q: "Harus punya alat ukur khusus?",
+    a: "Nggak. Meteran biasa sudah cukup, atau ukur lewat kamera HP. Kalau punya laser meter, angkanya bisa di-scan langsung, gratis.",
   },
   {
-    q: "Bisakah penawaran memakai nama dan logo usaha saya?",
-    a: "Bisa, dengan paket Pro. Nama, logo, dan kop usaha Anda tampil di PDF penawaran dan dokumen yang diekspor.",
+    q: "Seberapa akurat hitungannya?",
+    a: "Hitungan memakai standar pekerjaan bangunan ditambah cadangan untuk sisa potongan. Hasilnya perkiraan, jadi tetap diskusikan dengan tukangmu untuk kondisi khusus di lapangan.",
   },
   {
-    q: "Bagaimana cara upgrade ke Pro?",
-    a: "Pilih paket di menu Upgrade dalam aplikasi. Pembayaran dan perpanjangan langganan diproses oleh Google Play, dan fitur Pro langsung aktif setelah pembayaran berhasil.",
+    q: "Apa bedanya versi gratis dan Pro?",
+    a: "Versi gratis cukup untuk mencoba dan proyek kecil. Pro membuka proyek tanpa batas, bangunan bertingkat, export Excel/PDF/CAD, dan penawaran atas nama usahamu. Pembayaran lewat Google Play dari dalam aplikasi.",
   },
   {
     q: "Apakah tersedia untuk iPhone?",
