@@ -33,7 +33,9 @@ Route::prefix('v1')->group(function (): void {
     // Authenticated & Active Mobile Endpoints
     Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::patch('/auth/profile', [AuthController::class, 'updateProfile'])->middleware('throttle:20,1');
         Route::post('/auth/logout', [AuthController::class, 'logout']);
+        Route::delete('/auth/account', [AuthController::class, 'deleteAccount'])->middleware('throttle:5,1');
 
         // Payments: Google Play Billing (purchase in-app, server verifies & activates)
         Route::post('/purchases/google-play', [GooglePlayController::class, 'redeem'])->middleware('throttle:30,1');
@@ -56,6 +58,8 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/feedback/{feedback}', [FeedbackController::class, 'show'])->whereNumber('feedback');
         Route::match(['post', 'delete'], '/feedback/{feedback}/upvote', [FeedbackController::class, 'upvote'])->whereNumber('feedback')->middleware('throttle:60,1');
         Route::post('/feedback/{feedback}/comments', [FeedbackController::class, 'comment'])->whereNumber('feedback')->middleware('throttle:20,1');
+        Route::post('/feedback/{feedback}/report', [FeedbackController::class, 'report'])->whereNumber('feedback')->middleware('throttle:20,1');
+        Route::post('/feedback/{feedback}/comments/{comment}/report', [FeedbackController::class, 'reportComment'])->whereNumber(['feedback', 'comment'])->middleware('throttle:20,1');
 
         // Material Saya: suggestions for review + approved community catalogue
         Route::post('/material-suggestions', [MaterialSuggestionController::class, 'store'])->middleware('throttle:60,1440');

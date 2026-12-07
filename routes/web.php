@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsappSettingController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LegalController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 use Laravel\Fortify\Http\Controllers\NewPasswordController;
@@ -44,6 +45,9 @@ Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name(
  * Public landing page; the admin panel lives under /backend.
  */
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy');
+Route::get('/hapus-akun', [LegalController::class, 'deleteAccountPage'])->name('account-deletion');
+Route::post('/hapus-akun', [LegalController::class, 'deleteAccount'])->name('account-deletion.store')->middleware('throttle:5,1');
 
 /*
  * Standard med-expo resource block: index/table/create/store/edit/update/destroy,
@@ -112,6 +116,7 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
         Route::get('/{feedback}', 'show')->name('show')->middleware('has_access:module.feedback.index');
         Route::put('/{feedback}/status', 'updateStatus')->name('status')->middleware('has_access:module.feedback.edit');
         Route::post('/{feedback}/toggle-hidden', 'toggleHidden')->name('toggle-hidden')->middleware('has_access:module.feedback.edit');
+        Route::post('/{feedback}/reports/resolve', 'resolveReports')->name('reports.resolve')->middleware('has_access:module.feedback.edit');
         Route::post('/{feedback}/comments', 'storeComment')->name('comments.store')->middleware('has_access:module.feedback.edit');
         Route::post('/{feedback}/comments/{comment}/toggle-hidden', 'toggleCommentHidden')->name('comments.toggle-hidden')->middleware('has_access:module.feedback.edit');
     });

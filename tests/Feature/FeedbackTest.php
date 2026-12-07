@@ -91,7 +91,7 @@ class FeedbackTest extends TestCase
     public function test_board_lists_everyone_sorted_by_upvotes_with_filters(): void
     {
         $idea = $this->submit($this->rina);
-        $bug = $this->submit($this->budi, ['category' => 'bug_report', 'title' => 'Tombol simpan tidak merespons']);
+        $bug = $this->submit($this->budi, ['category' => 'ui_ux', 'title' => 'Tombol simpan kurang terlihat']);
         $this->as($this->rina)->postJson("/api/v1/feedback/{$bug}/upvote")->assertOk();
 
         $res = $this->as($this->rina)->getJson('/api/v1/feedback')->assertOk()
@@ -111,6 +111,92 @@ class FeedbackTest extends TestCase
         $this->as($this->rina)->getJson('/api/v1/feedback?category=nope')->assertUnprocessable();
         $this->app['auth']->forgetGuards();
         $this->getJson('/api/v1/feedback')->assertUnauthorized();
+    }
+
+    public function test_bug_reports_are_private_and_notify_the_admin(): void
+    {
+        \App\Models\AppSetting::setValue('admin_notification_email', 'tim@example.test');
+
+        $bug = $this->submit($this->budi, ['category' => 'bug_report', 'title' => 'Tombol simpan tidak merespons']);
+        $this->submit($this->budi);
+
+        Mail::assertSent(\App\Mail\FeedbackBugReportedMail::class, fn ($m) => $m->hasTo('tim@example.test') && $m->feedback->id === $bug);
+        Mail::assertSent(\App\Mail\FeedbackBugReportedMail::class, 1);
+
+        // Others see only the public idea; the author sees both, flagged private.
+        $this->as($this->rina)->getJson('/api/v1/feedback')->assertJsonPath('meta.total', 1);
+        $this->as($this->rina)->getJson("/api/v1/feedback/{$bug}")->assertNotFound();
+        $this->as($this->rina)->postJson("/api/v1/feedback/{$bug}/upvote")->assertNotFound();
+        $this->as($this->rina)->postJson("/api/v1/feedback/{$bug}/comments", ['body' => 'sama'])->assertNotFound();
+
+        $this->as($this->budi)->getJson('/api/v1/feedback')->assertJsonPath('meta.total', 2);
+        $this->as($this->budi)->getJson("/api/v1/feedback/{$bug}")->assertOk()->assertJsonPath('feedback.is_private', true);
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$bug}/comments", ['body' => 'Terjadi di Android 15'])->assertCreated();
+    }
+
+    public function test_offline_resend_with_same_client_uuid_creates_one_item(): void
+    {
+        $data = ['client_uuid' => 'c0ffee-1'];
+        $first = $this->submit($this->rina, $data);
+
+        $this->as($this->rina)->postJson('/api/v1/feedback', $data + [
+            'category' => 'feature_idea', 'title' => 'Katalog Furnitur & Sanitari 3D', 'description' => 'Tambahkan objek kloset di Canvas 2D.',
+        ])->assertOk()->assertJsonPath('feedback.id', $first);
+
+        // Another user may reuse the same uuid string: separate item.
+        $this->assertNotSame($first, $this->submit($this->budi, $data));
+        $this->assertSame(2, Feedback::count());
+    }
+
+    public function test_screenshots_are_stored_and_returned(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $file = fn ($n) => \Illuminate\Http\UploadedFile::fake()->image("shot{$n}.jpg", 720, 1280);
+
+        $this->as($this->rina)->post('/api/v1/feedback', [
+            'category' => 'bug_report', 'title' => 'Crash saat ekspor', 'description' => 'Aplikasi tertutup saat ekspor PDF.',
+            'screenshots' => [$file(1), $file(2), $file(3), $file(4)],
+        ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('screenshots');
+
+        $res = $this->as($this->rina)->post('/api/v1/feedback', [
+            'category' => 'bug_report', 'title' => 'Crash saat ekspor', 'description' => 'Aplikasi tertutup saat ekspor PDF.',
+            'screenshots' => [$file(1), $file(2)],
+        ], ['Accept' => 'application/json'])->assertCreated();
+
+        $this->assertCount(2, $res->json('feedback.attachments'));
+        $item = Feedback::findOrFail($res->json('feedback.id'));
+        foreach ($item->attachments as $path) {
+            \Illuminate\Support\Facades\Storage::disk('public')->assertExists($path);
+        }
+
+        $this->asAdmin()->get(route('admin.feedback.show', $item))->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->has('attachments', 2));
+    }
+
+    public function test_users_report_feedback_and_comments_and_admin_reviews(): void
+    {
+        $id = $this->submit($this->rina);
+        $commentId = $this->as($this->rina)->postJson("/api/v1/feedback/{$id}/comments", ['body' => 'Promo jualan, klik link ini'])
+            ->json('comment.id');
+
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/report", ['reason' => 'nope'])->assertUnprocessable();
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/report", ['reason' => 'spam'])->assertCreated();
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/report", ['reason' => 'abusive', 'note' => 'kasar'])->assertCreated();
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/comments/{$commentId}/report", ['reason' => 'spam'])->assertCreated();
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/comments/999999/report", ['reason' => 'spam'])->assertNotFound();
+        $this->assertSame(2, \App\Models\ContentReport::count());
+
+        $this->asAdmin()->get(route('admin.feedback.index'))->assertInertia(fn (Assert $page) => $page->where('reportedCount', 1));
+        $this->asAdmin()->getJson(route('admin.feedback.table', ['reported' => 1]))->assertOk()
+            ->assertJsonPath('data.0.id', $id)
+            ->assertJsonPath('data.0.open_reports_count', 2);
+        $this->asAdmin()->get(route('admin.feedback.show', $id))->assertInertia(fn (Assert $page) => $page
+            ->where('reports.0.reason', 'Kasar / menyinggung')
+            ->where('comments.0.reports.0.reason', 'Spam / iklan'));
+
+        $this->asAdmin()->post(route('admin.feedback.reports.resolve', $id))->assertRedirect();
+        $this->assertSame(0, \App\Models\ContentReport::whereNull('resolved_at')->count());
+        $this->asAdmin()->getJson(route('admin.feedback.table', ['reported' => 1]))->assertJsonPath('total', 0);
     }
 
     public function test_upvote_is_idempotent_and_removable(): void

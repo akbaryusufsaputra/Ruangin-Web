@@ -94,4 +94,27 @@ class BrdMvpAlignmentTest extends TestCase
 
         $this->assertDatabaseCount('analytics_events', 2);
     }
+
+    public function test_resent_telemetry_batch_is_not_counted_twice(): void
+    {
+        $batch = [
+            'install_uuid' => 'inst-android-002',
+            'events' => [
+                ['event_uuid' => 'e-1', 'event_name' => 'app_open'],
+                ['event_uuid' => 'e-2', 'event_name' => 'purchase_started'],
+                ['event_name' => 'legacy_without_uuid'],
+            ],
+        ];
+
+        $this->postJson('/api/v1/telemetry/events', $batch)->assertCreated()->assertJsonPath('ingested_count', 3);
+        $this->postJson('/api/v1/telemetry/events', $batch)->assertCreated()->assertJsonPath('ingested_count', 1);
+
+        // Duplicate uuid inside one batch is stored once too.
+        $this->postJson('/api/v1/telemetry/events', [
+            'install_uuid' => 'inst-android-002',
+            'events' => [['event_uuid' => 'e-3', 'event_name' => 'a'], ['event_uuid' => 'e-3', 'event_name' => 'a']],
+        ])->assertJsonPath('ingested_count', 1);
+
+        $this->assertDatabaseCount('analytics_events', 5);
+    }
 }

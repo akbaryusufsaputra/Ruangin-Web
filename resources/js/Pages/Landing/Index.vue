@@ -500,6 +500,8 @@
           <ul class="mt-4 space-y-2.5 text-sm">
             <li><a :href="playStoreUrl" target="_blank" rel="noopener" class="text-slate-600 hover:text-slate-950">Google Play</a></li>
             <li><a :href="whatsappUrl" target="_blank" rel="noopener" class="text-slate-600 hover:text-slate-950">WhatsApp dukungan</a></li>
+            <li><Link :href="route('privacy')" class="text-slate-600 hover:text-slate-950">Kebijakan Privasi</Link></li>
+            <li><Link :href="route('account-deletion')" class="text-slate-600 hover:text-slate-950">Hapus akun</Link></li>
             <li><Link :href="route('login')" class="text-slate-600 hover:text-slate-950">Panel admin</Link></li>
           </ul>
         </div>

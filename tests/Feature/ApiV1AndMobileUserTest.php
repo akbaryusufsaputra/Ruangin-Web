@@ -92,6 +92,67 @@ class ApiV1AndMobileUserTest extends TestCase
             ->assertUnauthorized();
     }
 
+    public function test_role_allow_mobile_login_gates_app_login_and_signup(): void
+    {
+        // Panel roles are seeded with allow_mobile_login = false.
+        $this->postJson('/api/v1/auth/login', ['email' => 'admin@ruangin.local', 'password' => 'password123'])
+            ->assertForbidden();
+
+        \App\Models\Role::where('slug', 'staff')->update(['allow_mobile_login' => false]);
+
+        $this->postJson('/api/v1/auth/login', ['email' => 'staff@ruangin.local', 'password' => 'password123'])
+            ->assertForbidden();
+        $this->postJson('/api/v1/auth/register', [
+            'name' => 'Baru', 'email' => 'baru@example.test', 'password' => 'password123',
+        ])->assertForbidden();
+        $this->assertDatabaseMissing('users', ['email' => 'baru@example.test']);
+
+        \App\Models\Role::where('slug', 'staff')->update(['allow_mobile_login' => true]);
+
+        $this->postJson('/api/v1/auth/login', ['email' => 'staff@ruangin.local', 'password' => 'password123'])
+            ->assertOk();
+    }
+
+    public function test_mobile_user_can_update_own_profile_but_not_email(): void
+    {
+        $token = $this->postJson('/api/v1/auth/login', [
+            'email' => 'staff@ruangin.local',
+            'password' => 'password123',
+        ])->json('token');
+
+        $this->withToken($token)
+            ->patchJson('/api/v1/auth/profile', [
+                'name' => 'Nama Baru',
+                'phone' => '08123456789',
+                'address' => 'Jl. Merdeka 1, Bandung',
+                'profession' => 'Kontraktor',
+                'business_name' => 'CV Bangun Jaya',
+                'email' => 'hacker@example.com',
+            ])
+            ->assertOk()
+            ->assertJsonPath('user.name', 'Nama Baru')
+            ->assertJsonPath('user.phone', '08123456789')
+            ->assertJsonPath('user.address', 'Jl. Merdeka 1, Bandung')
+            ->assertJsonPath('user.profession', 'Kontraktor')
+            ->assertJsonPath('user.business_name', 'CV Bangun Jaya')
+            ->assertJsonPath('user.email', 'staff@ruangin.local');
+
+        // Older app builds: "role" is the profession, "" clears a field.
+        $this->withToken($token)
+            ->patchJson('/api/v1/auth/profile', ['role' => 'Arsitek / Desainer', 'business_name' => ''])
+            ->assertOk()
+            ->assertJsonPath('user.profession', 'Arsitek / Desainer')
+            ->assertJsonPath('user.business_name', null)
+            ->assertJsonPath('user.name', 'Nama Baru');
+
+        $this->withToken($token)
+            ->patchJson('/api/v1/auth/profile', ['name' => ''])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('name');
+
+        $this->assertDatabaseHas('users', ['email' => 'staff@ruangin.local', 'name' => 'Nama Baru']);
+    }
+
     public function test_mobile_pricebook_and_project_quickcalc_sync(): void
     {
         $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();

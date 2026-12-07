@@ -3,13 +3,21 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Mail\FeedbackBugReportedMail;
+use App\Models\AppSetting;
+use App\Models\ContentReport;
 use App\Models\Feedback;
+use App\Models\FeedbackComment;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
-/** In-app "Masukan & Lapor Bug" board: list, submit, detail, upvote, comment. */
+/** In-app "Masukan & Lapor Bug" board: list, submit, detail, upvote, comment, report. */
 class FeedbackController extends Controller
 {
     public function index(Request $request): JsonResponse
@@ -58,14 +66,57 @@ class FeedbackController extends Controller
             'app_version' => ['nullable', 'string', 'max:32'],
             'platform' => ['nullable', 'string', 'max:32'],
             'device_model' => ['nullable', 'string', 'max:120'],
+            'client_uuid' => ['nullable', 'string', 'max:64'],
+            'screenshots' => ['nullable', 'array', 'max:'.Feedback::MAX_ATTACHMENTS],
+            'screenshots.*' => ['image', 'max:2048'],
         ]);
+        $user = $request->user();
 
-        $feedback = Feedback::create([...$data, 'user_id' => $request->user()->id])->load('user:id,name,deleted_at');
+        // The app's offline outbox may resend the same submission: answer with the first copy.
+        if (! empty($data['client_uuid'])) {
+            $existing = Feedback::with('user:id,name,deleted_at')
+                ->where('user_id', $user->id)->where('client_uuid', $data['client_uuid'])->first();
+            if ($existing) {
+                return response()->json([
+                    'message' => 'Masukan ini sudah diterima sebelumnya.',
+                    'feedback' => $existing->toApiArray($user),
+                ]);
+            }
+        }
+
+        $feedback = Feedback::create([...Arr::except($data, 'screenshots'), 'user_id' => $user->id]);
+
+        $paths = array_map(
+            fn (UploadedFile $file) => $file->store("feedback/{$feedback->id}", 'public'),
+            $request->file('screenshots', [])
+        );
+        if ($paths) {
+            $feedback->update(['attachments' => $paths]);
+        }
+        $feedback->load('user:id,name,deleted_at');
+
+        if ($feedback->category === 'bug_report') {
+            $this->notifyAdmin($feedback);
+        }
 
         return response()->json([
             'message' => 'Terima kasih! Masukan kamu sudah masuk ke tim pengembang.',
-            'feedback' => $feedback->toApiArray($request->user(), false),
+            'feedback' => $feedback->toApiArray($user, false),
         ], 201);
+    }
+
+    private function notifyAdmin(Feedback $feedback): void
+    {
+        $to = AppSetting::getValue('admin_notification_email');
+        if (! $to) {
+            return;
+        }
+
+        try {
+            Mail::to($to)->send(new FeedbackBugReportedMail($feedback));
+        } catch (\Throwable $e) {
+            Log::warning("Gagal mengirim email laporan bug #{$feedback->id} ke {$to}: {$e->getMessage()}");
+        }
     }
 
     public function show(Request $request, int $feedback): JsonResponse
@@ -104,11 +155,48 @@ class FeedbackController extends Controller
         ], 201);
     }
 
-    /** Hidden items stay readable by their author, but nobody can vote or comment on them. */
+    /** "Laporkan" on a feedback item. Reporting the same item twice just updates the reason. */
+    public function report(Request $request, int $feedback): JsonResponse
+    {
+        $item = $this->find($request, $feedback, visibleOnly: true);
+
+        return $this->storeReport($request, $item);
+    }
+
+    /** "Laporkan" on a comment of a feedback item the user can see. */
+    public function reportComment(Request $request, int $feedback, int $comment): JsonResponse
+    {
+        $item = $this->find($request, $feedback, visibleOnly: true);
+        $target = $item->comments()->where('is_hidden', false)->findOrFail($comment);
+
+        return $this->storeReport($request, $target);
+    }
+
+    private function storeReport(Request $request, Feedback|FeedbackComment $target): JsonResponse
+    {
+        $data = $request->validate([
+            'reason' => ['required', Rule::in(array_keys(ContentReport::REASONS))],
+            'note' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $target->reports()->updateOrCreate(
+            ['user_id' => $request->user()->id],
+            [...$data, 'resolved_at' => null],
+        );
+
+        return response()->json([
+            'message' => 'Terima kasih, laporan kamu akan ditinjau Admin.',
+        ], 201);
+    }
+
+    /**
+     * Hidden items stay readable by their author, but nobody can vote or comment on them.
+     * Bug reports are readable and commentable only by their author.
+     */
     private function find(Request $request, int $id, bool $visibleOnly = false): Feedback
     {
         $query = Feedback::with('user:id,name,deleted_at');
 
-        return ($visibleOnly ? $query->where('is_hidden', false) : $query->visibleTo($request->user()))->findOrFail($id);
+        return ($visibleOnly ? $query->interactableBy($request->user()) : $query->visibleTo($request->user()))->findOrFail($id);
     }
 }

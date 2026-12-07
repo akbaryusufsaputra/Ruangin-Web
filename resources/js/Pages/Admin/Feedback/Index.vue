@@ -12,7 +12,7 @@
     :columns="columns"
   >
     <template #before-table>
-      <div class="grid gap-4 grid-cols-2 lg:grid-cols-4 mb-5">
+      <div class="grid gap-4 grid-cols-2 lg:grid-cols-5 mb-5">
         <button
           v-for="s in summary"
           :key="s.code"
@@ -24,6 +24,16 @@
           <span class="stat-card__label">{{ s.label }}</span>
           <p class="stat-card__value">{{ s.total }}</p>
           <p class="text-sm text-ink-muted">masukan</p>
+        </button>
+        <button
+          type="button"
+          class="stat-card text-left transition"
+          :class="query.reported ? 'ring-2 ring-primary' : ''"
+          @click="toggleReported"
+        >
+          <span class="stat-card__label">Dilaporkan</span>
+          <p class="stat-card__value" :class="reportedCount ? 'text-danger' : ''">{{ reportedCount }}</p>
+          <p class="text-sm text-ink-muted">perlu ditinjau</p>
         </button>
       </div>
     </template>
@@ -42,6 +52,10 @@
         <option value="0">Tampil di aplikasi</option>
         <option value="1">Disembunyikan</option>
       </select>
+      <select v-model="query.reported" class="admin-input w-auto" @change="index.reload(true)">
+        <option value="">Semua laporan</option>
+        <option value="1">Dilaporkan pengguna</option>
+      </select>
     </template>
 
     <template #cell.title="{ row }">
@@ -51,6 +65,8 @@
         <div class="flex flex-wrap gap-1 mt-1">
           <span class="badge badge-info">{{ label(categories, row.category) }}</span>
           <span v-if="row.is_hidden" class="badge badge-neutral">Disembunyikan</span>
+          <span v-if="row.open_reports_count" class="badge badge-danger">{{ row.open_reports_count }} laporan</span>
+          <span v-if="row.attachments?.length" class="badge badge-neutral">{{ row.attachments.length }} screenshot</span>
         </div>
       </div>
     </template>
@@ -85,16 +101,21 @@ import { Link } from "@inertiajs/vue3";
 import ResourceIndex from "@/Components/Admin/ResourceIndex.vue";
 import { formatDateTime } from "@/mixins";
 
-defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, summary: Array });
+defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, summary: Array, reportedCount: Number });
 
 const STATUS_BADGE = { new: "badge-warning", reviewing: "badge-info", in_progress: "badge-indigo", done: "badge-success" };
 
 const index = ref(null);
-const query = reactive({ "filters[status]": "", "filters[category]": "", "filters[is_hidden]": "" });
+const query = reactive({ "filters[status]": "", "filters[category]": "", "filters[is_hidden]": "", reported: "" });
 const label = (options, value) => options.find((o) => o.value === value)?.label ?? value ?? "-";
 
 function filterStatus(code) {
   query["filters[status]"] = query["filters[status]"] === code ? "" : code;
+  index.value.reload(true);
+}
+
+function toggleReported() {
+  query.reported = query.reported ? "" : "1";
   index.value.reload(true);
 }
 

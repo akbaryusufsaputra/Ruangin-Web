@@ -29,6 +29,10 @@ class AuthController extends Controller
             'device_name' => ['nullable', 'string', 'max:100'],
         ]);
 
+        if ($closed = $this->mobileSignupClosedResponse()) {
+            return $closed;
+        }
+
         $freePackage = Package::query()->where('code', 'free')->first();
 
         $user = User::create([
@@ -94,6 +98,10 @@ class AuthController extends Controller
             ], 403);
         }
 
+        if (! $user->canUseMobileApp()) {
+            return $this->mobileLoginNotAllowedResponse();
+        }
+
         $user->forceFill(['last_login_at' => now()])->saveQuietly();
 
         ActivityLog::record(
@@ -145,6 +153,9 @@ class AuthController extends Controller
 
         $isNewUser = false;
         if ($user === null) {
+            if ($closed = $this->mobileSignupClosedResponse()) {
+                return $closed;
+            }
             $user = $this->registerFromGoogle($claims);
             $isNewUser = true;
         } else {
@@ -152,6 +163,9 @@ class AuthController extends Controller
                 return response()->json([
                     'message' => 'Akun Anda sedang dinonaktifkan oleh Admin. Hubungi Admin via WhatsApp.',
                 ], 403);
+            }
+            if (! $user->canUseMobileApp()) {
+                return $this->mobileLoginNotAllowedResponse();
             }
             // Link an email/password account to Google on its first Google login.
             // Safe: Google verified that this person owns the email.
@@ -178,6 +192,26 @@ class AuthController extends Controller
             'is_new_user' => $isNewUser,
             'user' => $this->formatUserPayload($user->fresh('package')),
         ]);
+    }
+
+    private function mobileLoginNotAllowedResponse(): JsonResponse
+    {
+        return response()->json([
+            'message' => 'Akun ini tidak diizinkan masuk lewat aplikasi Mobile. Gunakan panel web atau hubungi Admin.',
+        ], 403);
+    }
+
+    /** New app sign-ups get the "staff" role; refuse them up front when that role may not use the app. */
+    private function mobileSignupClosedResponse(): ?JsonResponse
+    {
+        $staff = Role::where('slug', 'staff')->first();
+        if ($staff === null || $staff->allow_mobile_login) {
+            return null;
+        }
+
+        return response()->json([
+            'message' => 'Pendaftaran lewat aplikasi Mobile sedang ditutup. Hubungi Admin via WhatsApp.',
+        ], 403);
     }
 
     /** @param array{sub: string, email: string, name: ?string} $claims */
@@ -234,6 +268,71 @@ class AuthController extends Controller
         ]);
     }
 
+    public function updateProfile(Request $request): JsonResponse
+    {
+        // Older app builds send the profession as "role".
+        if (! $request->has('profession') && $request->has('role')) {
+            $request->merge(['profession' => $request->input('role')]);
+        }
+
+        // Email stays read-only: it is the login and Google-link key.
+        $validated = $request->validate([
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'phone' => ['sometimes', 'nullable', 'string', 'max:30'],
+            'address' => ['sometimes', 'nullable', 'string', 'max:500'],
+            'profession' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'business_name' => ['sometimes', 'nullable', 'string', 'max:255'],
+        ]);
+
+        /** @var User $user */
+        $user = $request->user();
+        $user->update($validated);
+
+        ActivityLog::record(
+            action: 'auth.update_profile_mobile',
+            description: "{$user->name} memperbarui profil melalui aplikasi Mobile.",
+            actor: $user,
+            subject: $user,
+            properties: ['fields' => array_keys($validated)],
+        );
+
+        return response()->json([
+            'message' => 'Profil berhasil diperbarui.',
+            'user' => $this->formatUserPayload($user->fresh('package')),
+        ]);
+    }
+
+    /**
+     * Play-required self-service deletion. Confirmed with the account password, or for a
+     * Google account with a fresh Google ID token for the same Google user.
+     */
+    public function deleteAccount(Request $request, GoogleIdTokenVerifier $verifier): JsonResponse
+    {
+        $validated = $request->validate([
+            'password' => ['nullable', 'string', 'required_without:id_token'],
+            'id_token' => ['nullable', 'string', 'max:4096'],
+        ]);
+
+        /** @var User $user */
+        $user = $request->user();
+
+        $confirmed = (! empty($validated['password']) && Hash::check($validated['password'], $user->password))
+            || (! empty($validated['id_token']) && $user->google_id !== null
+                && ($verifier->verify($validated['id_token'])['sub'] ?? null) === $user->google_id);
+
+        if (! $confirmed) {
+            throw ValidationException::withMessages([
+                'password' => ['Konfirmasi tidak cocok. Akun tidak dihapus.'],
+            ]);
+        }
+
+        $user->deleteAccount('mobile');
+
+        return response()->json([
+            'message' => 'Akun berhasil dihapus.',
+        ]);
+    }
+
     public function logout(Request $request): JsonResponse
     {
         $request->user()?->currentAccessToken()?->delete();
@@ -254,6 +353,9 @@ class AuthController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'phone' => $user->phone,
+            'address' => $user->address,
+            'profession' => $user->profession,
+            'business_name' => $user->business_name,
             'user_type' => $user->user_type,
             'is_active' => (bool) $user->is_active,
             // Pass to BillingFlowParams.setObfuscatedAccountId() so the purchase is bound to this account.

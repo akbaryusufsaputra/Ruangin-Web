@@ -6,6 +6,7 @@ use App\Models\Feedback;
 use App\Models\FeedbackComment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -30,7 +31,16 @@ class FeedbackController extends CrudController
     protected function tableQuery(): Builder
     {
         return Feedback::with('user:id,name,email,deleted_at')
+            ->select('feedback.*')->withOpenReportsCount()
             ->orderByRaw("status = 'new' desc")->latest()->latest('id');
+    }
+
+    /** Adds ?reported=1: only items with unresolved user reports (on the item or a comment). */
+    public function table(Request $request): JsonResponse
+    {
+        $query = $this->tableQuery()->when($request->boolean('reported'), fn ($q) => $q->hasOpenReports());
+
+        return $this->datatable($query, $request);
     }
 
     public function index(): Response
@@ -40,6 +50,7 @@ class FeedbackController extends CrudController
         return Inertia::render('Admin/Feedback/Index', [
             'breadcrumbs' => $this->breadcrumbs(),
             ...$this->formProps(),
+            'reportedCount' => Feedback::hasOpenReports()->count(),
             'summary' => collect(Feedback::STATUSES)->map(fn ($label, $code) => [
                 'code' => $code, 'label' => $label, 'total' => (int) ($counts[$code] ?? 0),
             ])->values(),
@@ -48,11 +59,18 @@ class FeedbackController extends CrudController
 
     public function show(Feedback $feedback): Response
     {
-        $feedback->load(['user:id,name,email,deleted_at', 'comments' => fn ($q) => $q->with('user:id,name,email,deleted_at')->oldest()->oldest('id')]);
+        $reports = fn ($q) => $q->with('user:id,name,email,deleted_at')->latest();
+        $feedback->load([
+            'user:id,name,email,deleted_at',
+            'reports' => $reports,
+            'comments' => fn ($q) => $q->with(['user:id,name,email,deleted_at', 'reports' => $reports])->oldest()->oldest('id'),
+        ]);
 
         return Inertia::render('Admin/Feedback/Show', [
             'breadcrumbs' => $this->breadcrumbs(['Detail' => route('admin.feedback.show', $feedback)]),
-            'feedback' => $feedback,
+            'feedback' => $feedback->makeHidden('reports'),
+            'attachments' => $feedback->attachmentUrls(),
+            'reports' => $feedback->reports->map->toAdminArray(),
             'comments' => $feedback->comments->map(fn (FeedbackComment $c) => [
                 'id' => $c->id,
                 'body' => $c->body,
@@ -62,9 +80,18 @@ class FeedbackController extends CrudController
                 'admin' => $c->is_staff ? $c->user?->name : null,
                 'email' => $c->is_staff ? null : $c->user?->email,
                 'created_at' => $c->created_at,
+                'reports' => $c->reports->map->toAdminArray(),
             ]),
             ...$this->formProps(),
         ]);
+    }
+
+    public function resolveReports(Feedback $feedback): RedirectResponse
+    {
+        $count = $feedback->resolveReports();
+        log_activity("Tandai {$count} laporan pada masukan \"{$feedback->title}\" sudah ditinjau", $feedback, action: 'feedback.reports_resolved');
+
+        return $this->done('admin.feedback.show', 'Laporan ditandai sudah ditinjau.', [$feedback]);
     }
 
     public function updateStatus(Request $request, Feedback $feedback): RedirectResponse

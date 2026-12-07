@@ -16,6 +16,7 @@ class AnalyticsEvent extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'event_uuid',
         'installation_id',
         'user_id',
         'event_name',

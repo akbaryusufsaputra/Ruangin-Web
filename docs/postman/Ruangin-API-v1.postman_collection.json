@@ -39,6 +39,21 @@
     {
       "key": "rtdn_token",
       "value": ""
+    },
+    {
+      "key": "comment_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "google_id_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "install_uuid",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -267,7 +282,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Kirim batch event analytics (1\u2013100 event). Token opsional \u2014 jika ada, event dikaitkan ke user."
+            "description": "Kirim batch event analytics (1\u2013100 event). Token opsional \u2014 jika ada, event dikaitkan ke user.\n\n`events.*.event_uuid` (opsional, maks 64): id unik per event dari antrean offline. Event dengan uuid yang sudah tersimpan dilewati, jadi batch boleh dikirim ulang."
           },
           "response": [
             {
@@ -411,7 +426,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Daftar user mobile baru (otomatis paket Free). Token tersimpan ke `{{token}}`."
+            "description": "Daftar user mobile baru (otomatis paket Free). Token tersimpan ke `{{token}}`.\n\n403 juga dikirim kalau role akun tidak diizinkan login di app (setelan role `allow_mobile_login`), atau pendaftaran lewat app sedang ditutup."
           },
           "response": [
             {
@@ -564,7 +579,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Login user mobile. Token tersimpan ke `{{token}}`."
+            "description": "Login user mobile. Token tersimpan ke `{{token}}`.\n\n403 juga dikirim kalau role akun tidak diizinkan login di app (setelan role `allow_mobile_login`), atau pendaftaran lewat app sedang ditutup."
           },
           "response": [
             {
@@ -780,6 +795,41 @@
           ]
         },
         {
+          "name": "Login with Google",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/auth/google",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "auth",
+                "google"
+              ]
+            },
+            "description": "\"Masuk dengan Google\". Server memverifikasi Google ID token, lalu login, menautkan akun email yang sudah ada, atau mendaftarkan akun baru (paket Free).\n\nResponse sama dengan Login, plus `is_new_user`.\n\n| Status | Arti |\n|---|---|\n| 200 | Berhasil |\n| 401 | Token Google tidak valid |\n| 403 | Akun dihapus / dinonaktifkan / role tidak boleh login di app / pendaftaran ditutup |\n| 503 | `GOOGLE_CLIENT_ID` belum diisi di server |",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_token\": \"{{google_id_token}}\",\n  \"device_name\": \"Pixel 8\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Me (Profile & Entitlement)",
           "request": {
             "method": "GET",
@@ -874,6 +924,38 @@
           ]
         },
         {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/auth/profile",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "auth",
+                "profile"
+              ]
+            },
+            "description": "Ubah profil sendiri. Semua field opsional; kirim yang berubah saja. `\"\"` atau `null` mengosongkan field.\n\n- `name`: wajib diisi kalau dikirim, maks 255\n- `phone` (maks 30), `address` (maks 500), `profession` (maks 100, label bebas mis. \"Kontraktor\"), `business_name` (maks 255)\n- `role` diterima sebagai alias `profession` (app versi lama)\n\n`email` tidak bisa diubah (diabaikan). Response: `message` + `user` (format sama dengan `GET /auth/me`, sekarang juga memuat `address`, `profession`, `business_name`).\n\n| Status | Arti |\n|---|---|\n| 200 | Tersimpan |\n| 401 | Token tidak valid |\n| 422 | Validasi gagal |",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Demo\",\n  \"phone\": \"081234567890\",\n  \"address\": \"Jl. Merdeka 1, Bandung\",\n  \"profession\": \"Kontraktor\",\n  \"business_name\": \"CV Bangun Jaya\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Logout",
           "request": {
             "method": "POST",
@@ -930,6 +1012,38 @@
               "body": "{\n  \"message\": \"Logout berhasil.\"\n}"
             }
           ]
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/auth/account",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "auth",
+                "account"
+              ]
+            },
+            "description": "Hapus akun sendiri (syarat Google Play). Konfirmasi dengan salah satu:\n\n- `password`: password akun\n- `id_token`: Google ID token baru untuk akun Google yang sama (untuk akun yang daftar lewat Google)\n\nEfek: nama/HP/alamat/profesi/nama usaha dikosongkan, tautan Google dilepas, proyek & Quick Calc di-soft-delete, akun di-soft-delete, semua token dicabut, email dilepas (bisa daftar lagi). Transaksi tetap disimpan.\n\nVersi web: `https://sketyuk.my.id/hapus-akun`.\n\n| Status | Arti |\n|---|---|\n| 200 | Akun dihapus |\n| 422 | Konfirmasi tidak cocok / tidak dikirim |\n| 429 | Terlalu sering (maks 5/menit) |",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"password123\"\n}"
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1676,7 +1790,7 @@
                 }
               }
             },
-            "description": "Tab **Kirim Masukan**.\n\n- `category` (wajib): topik masukan\n- `reporter_role` (opsional): `contractor` | `foreman` | `architect` | `homeowner`\n- `title` (5-120 karakter), `description` (10-2000)\n- `app_version`, `platform`, `device_model` (opsional, isi otomatis dari aplikasi; membantu tim saat lapor bug)\n\nStatus awal `new` (Baru). Rate limit 10/menit."
+            "description": "Tab **Kirim Masukan**.\n\n- `category` (wajib): topik masukan\n- `reporter_role` (opsional): `contractor` | `foreman` | `architect` | `homeowner`\n- `title` (5-120 karakter), `description` (10-2000)\n- `app_version`, `platform`, `device_model` (opsional, isi otomatis dari aplikasi; membantu tim saat lapor bug)\n\nStatus awal `new` (Baru). Rate limit 10/menit.\n\n**Tambahan Fase 0:**\n- `client_uuid` (opsional, maks 64): id dari antrean offline app. Kirim ulang dengan uuid yang sama \u2192 200 + item yang sudah ada, tidak dobel.\n- `screenshots[]` (opsional, multipart): maks 3 gambar, maks 2 MB per file. URL-nya muncul di `feedback.attachments`.\n- Kategori `bug_report` bersifat privat: hanya pengirim dan admin yang bisa melihat (`feedback.is_private = true`). Admin menerima email di `admin_notification_email`."
           },
           "response": [
             {
@@ -2114,6 +2228,74 @@
               "body": "{\n  \"message\": \"The body field is required.\",\n  \"errors\": {\n    \"body\": [\n      \"The body field is required.\"\n    ]\n  }\n}"
             }
           ]
+        },
+        {
+          "name": "Report Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/report",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "feedback",
+                "{{feedback_id}}",
+                "report"
+              ]
+            },
+            "description": "Tombol \"Laporkan\" pada item masukan. `reason`: `spam`, `abusive`, `personal_info`, `other`. `note` opsional (maks 500). Melapor ulang item yang sama hanya memperbarui alasannya.\n\n| Status | Arti |\n|---|---|\n| 201 | Laporan diterima |\n| 404 | Item tidak ada / tersembunyi / bug milik orang lain |\n| 422 | Alasan tidak valid |",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"spam\",\n  \"note\": \"Isinya iklan\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Report Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/comments/{{comment_id}}/report",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "feedback",
+                "{{feedback_id}}",
+                "comments",
+                "{{comment_id}}",
+                "report"
+              ]
+            },
+            "description": "Tombol \"Laporkan\" pada komentar. Aturan sama dengan Report Feedback.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"abusive\"\n}"
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -2482,7 +2664,7 @@
                 }
               }
             },
-            "description": "Upsert batch proyek (maks 100) berdasarkan `client_uuid`.\n\nProyek yang sudah dihapus di server **tidak dihidupkan lagi** oleh perangkat lain, kecuali `client_updated_at` lebih baru dari waktu hapus. UUID yang diabaikan dikembalikan di `deleted_uuids`; hapus dari perangkat."
+            "description": "Upsert batch proyek (maks 100) berdasarkan `client_uuid`.\n\nProyek yang sudah dihapus di server **tidak dihidupkan lagi** oleh perangkat lain, kecuali `client_updated_at` lebih baru dari waktu hapus. UUID yang diabaikan dikembalikan di `deleted_uuids`; hapus dari perangkat.\n\n**Batas paket:** proyek baru (atau yang dihidupkan lagi dari terhapus) ditolak kalau jumlah proyek aktif sudah mencapai `max_projects` paket. Request tetap 200; proyek yang ditolak ada di `rejected: [{client_uuid, reason: \"project_limit\"}]`, dan batasnya di `limits.max_projects` (null = tanpa batas). Proyek yang sudah ada di server selalu tersinkron. Simpan proyek yang ditolak di HP dan jangan kirim ulang sampai paket berubah."
           },
           "response": [
             {
@@ -2867,6 +3049,72 @@
               "body": "{\n  \"message\": \"Quick Calc berhasil dihapus dari server.\",\n  \"deleted_at\": \"2026-12-04T19:45:52+00:00\"\n}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Material Saya",
+      "item": [
+        {
+          "name": "Suggest Material",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/material-suggestions",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "material-suggestions"
+              ]
+            },
+            "description": "Kirim usulan material custom untuk direview admin (dibatasi 60 per hari). `suggestion_id` + `version` membuat request idempoten: versi yang sama dikirim ulang tidak membuat revisi baru. Response `{status: \"queued\"}`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suggestion_id\": \"8f14e45f-ceea-4e7a-9c1b-6d2a3b4c5d6e\",\n  \"version\": 1,\n  \"install_uuid\": \"{{install_uuid}}\",\n  \"app_version\": \"1.0.0\",\n  \"material\": {\n    \"id\": \"mat-bata-ringan\",\n    \"version\": 1,\n    \"name\": \"Bata ringan 60x20x10\",\n    \"basis\": \"wall_area\",\n    \"waste_pct\": 5,\n    \"items\": [\n      {\n        \"id\": \"bata\",\n        \"name\": \"Bata ringan\",\n        \"unit\": \"buah\",\n        \"per_basis\": 8.33,\n        \"pack_size\": 1,\n        \"price_idr\": 9500\n      }\n    ]\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Global Materials",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ruangin_api_url}}/materials/global?updated_since=",
+              "host": [
+                "{{ruangin_api_url}}"
+              ],
+              "path": [
+                "materials",
+                "global"
+              ],
+              "query": [
+                {
+                  "key": "updated_since",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Katalog material komunitas yang sudah disetujui admin. Tanpa `updated_since`: semua yang aktif. Dengan `updated_since`: semua yang berubah sejak waktu itu, termasuk yang dinonaktifkan."
+          },
+          "response": []
         }
       ]
     }

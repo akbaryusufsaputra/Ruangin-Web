@@ -175,6 +175,41 @@ class GoogleAuthTest extends TestCase
         ])->assertStatus(403);
     }
 
+    public function test_google_login_respects_role_allow_mobile_login(): void
+    {
+        \App\Models\Role::where('slug', 'staff')->update(['allow_mobile_login' => false]);
+
+        // New account: refused before anything is created.
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->assertForbidden();
+        $this->assertDatabaseMissing('users', ['email' => 'sari@gmail.com']);
+
+        // Existing panel account linked by email: refused too.
+        $this->postJson('/api/v1/auth/google', [
+            'id_token' => $this->idToken(['sub' => '999', 'email' => 'admin@ruangin.local']),
+        ])->assertForbidden();
+    }
+
+    public function test_google_account_is_deleted_with_a_matching_google_id_token(): void
+    {
+        $token = $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->json('token');
+
+        // A token for another Google user does not confirm.
+        $this->withToken($token)->deleteJson('/api/v1/auth/account', ['id_token' => $this->idToken(['sub' => '999'])])
+            ->assertUnprocessable();
+
+        $this->withToken($token)->deleteJson('/api/v1/auth/account', ['id_token' => $this->idToken()])->assertOk();
+
+        $user = User::withTrashed()->where('email', 'like', 'deleted+%sari@gmail.com')->sole();
+        $this->assertTrue($user->trashed());
+        $this->assertNull($user->google_id);
+
+        // Same Google account can sign up again as a fresh user.
+        $this->app['auth']->forgetGuards();
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])
+            ->assertOk()
+            ->assertJsonPath('is_new_user', true);
+    }
+
     public function test_refuses_everything_when_client_id_is_not_configured(): void
     {
         config(['services.google.client_id' => null]);

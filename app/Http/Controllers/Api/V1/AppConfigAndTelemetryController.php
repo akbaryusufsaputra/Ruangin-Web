@@ -60,6 +60,7 @@ class AppConfigAndTelemetryController extends Controller
             'app_version' => ['nullable', 'string', 'max:30'],
             'device_model' => ['nullable', 'string', 'max:120'],
             'events' => ['required', 'array', 'min:1', 'max:100'],
+            'events.*.event_uuid' => ['nullable', 'string', 'max:64'],
             'events.*.event_name' => ['required', 'string', 'max:100'],
             'events.*.channel' => ['nullable', 'string', 'max:50'],
             'events.*.properties' => ['nullable', 'array'],
@@ -80,9 +81,22 @@ class AppConfigAndTelemetryController extends Controller
             ]
         );
 
+        // A resent batch (offline outbox) carries the same event_uuids: skip what is already stored.
+        $seen = AnalyticsEvent::whereIn('event_uuid', array_filter(array_column($validated['events'], 'event_uuid')))
+            ->pluck('event_uuid')->flip();
+
         $inserted = 0;
         foreach ($validated['events'] as $ev) {
+            $uuid = $ev['event_uuid'] ?? null;
+            if ($uuid !== null && $seen->has($uuid)) {
+                continue;
+            }
+            if ($uuid !== null) {
+                $seen[$uuid] = true;
+            }
+
             AnalyticsEvent::create([
+                'event_uuid' => $uuid,
                 'installation_id' => $installation->id,
                 'user_id' => $user?->id ?? $installation->user_id,
                 'event_name' => $ev['event_name'],

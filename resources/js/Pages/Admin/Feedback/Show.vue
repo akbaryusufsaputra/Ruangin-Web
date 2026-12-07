@@ -31,6 +31,19 @@
               <dd class="text-ink-strong break-all">{{ item.value || "-" }}</dd>
             </div>
           </dl>
+          <div v-if="attachments.length" class="pt-4 border-t border-hairline">
+            <p class="admin-label mb-2">Screenshot ({{ attachments.length }})</p>
+            <div class="flex flex-wrap gap-3">
+              <a v-for="(url, i) in attachments" :key="url" :href="url" target="_blank" rel="noopener" class="block">
+                <img :src="url" :alt="`Screenshot ${i + 1}`" class="h-40 w-auto rounded-lg border border-hairline object-cover" loading="lazy" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section v-if="reports.length" class="admin-card space-y-3">
+          <h2 class="font-semibold text-ink-strong">Laporan pengguna atas masukan ini ({{ reports.length }})</h2>
+          <ReportList :reports="reports" />
         </section>
 
         <section class="admin-card space-y-4">
@@ -60,6 +73,10 @@
               </button>
             </div>
             <p class="mt-2 whitespace-pre-line text-sm text-ink-strong">{{ c.body }}</p>
+            <div v-if="c.reports.length" class="mt-3 border-t border-hairline pt-2">
+              <p class="text-xs font-semibold text-danger mb-1">{{ c.reports.length }} laporan pengguna</p>
+              <ReportList :reports="c.reports" />
+            </div>
           </article>
 
           <form v-if="canEdit" class="space-y-2 pt-4 border-t border-hairline" @submit.prevent="reply">
@@ -96,6 +113,10 @@
             {{ feedback.is_hidden ? "Tampilkan lagi di aplikasi" : "Sembunyikan dari aplikasi" }}
           </button>
           <p class="text-xs text-ink-muted">Masukan yang disembunyikan tidak terlihat oleh pengguna lain, tetapi pengirimnya masih bisa melihatnya.</p>
+          <template v-if="canEdit && openReports">
+            <button type="button" class="btn-secondary w-full" @click="resolveReports">Tandai {{ openReports }} laporan sudah ditinjau</button>
+            <p class="text-xs text-ink-muted">Sembunyikan masukan atau komentar yang melanggar dulu, lalu tandai laporannya sudah ditinjau.</p>
+          </template>
           <button v-if="canDelete" type="button" class="btn-danger w-full" @click="destroy">Hapus Masukan</button>
         </section>
 
@@ -106,6 +127,7 @@
 </template>
 
 <script setup>
+import { defineComponent, h } from "vue";
 import { Head, Link, router, useForm, usePage } from "@inertiajs/vue3";
 import AdminLayout from "@/Layouts/AdminLayout.vue";
 import Breadcrumb from "@/Layouts/Breadcrumb.vue";
@@ -114,11 +136,38 @@ import { formatDateTime, hasAccess } from "@/mixins";
 const props = defineProps({
   breadcrumbs: Array,
   feedback: Object,
+  attachments: { type: Array, default: () => [] },
+  reports: { type: Array, default: () => [] },
   comments: Array,
   statuses: Array,
   categories: Array,
   reporterRoles: Array,
 });
+
+// One line per user report: reason, note, who, when; resolved ones are greyed out.
+const ReportList = defineComponent({
+  props: { reports: Array },
+  setup: (p) => () =>
+    h(
+      "ul",
+      { class: "space-y-1.5 text-sm" },
+      p.reports.map((r) =>
+        h("li", { key: r.id, class: r.resolved_at ? "text-ink-muted line-through" : "text-ink-strong" }, [
+          h("span", { class: "font-semibold" }, r.reason),
+          r.note ? ` — ${r.note}` : "",
+          h("span", { class: "text-xs text-ink-muted" }, ` · ${r.reporter ?? "Pengguna terhapus"} · ${formatDateTime(r.created_at, true)}`),
+        ]),
+      ),
+    ),
+});
+
+const openReports =
+  props.reports.filter((r) => !r.resolved_at).length +
+  props.comments.reduce((n, c) => n + c.reports.filter((r) => !r.resolved_at).length, 0);
+
+function resolveReports() {
+  router.post(route("admin.feedback.reports.resolve", { feedback: props.feedback.id }), {}, { preserveScroll: true });
+}
 
 const STATUS_BADGE = { new: "badge-warning", reviewing: "badge-info", in_progress: "badge-indigo", done: "badge-success" };
 const label = (options, value) => options.find((o) => o.value === value)?.label ?? value ?? "-";

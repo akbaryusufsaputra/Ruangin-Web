@@ -8,12 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 /**
- * One item on the in-app "Masukan & Lapor Bug" board. The board is public: every
- * mobile user sees items that are not hidden, can upvote and comment on them.
+ * One item on the in-app "Masukan & Lapor Bug" board. Ideas and suggestions are public:
+ * every mobile user sees items that are not hidden, can upvote and comment on them.
+ * Bug reports are private to their author (and the admins).
  * upvotes_count / comments_count are counter caches kept by the methods below.
  */
 class Feedback extends Model
@@ -47,8 +50,14 @@ class Feedback extends Model
 
     public array $filterable = ['status', 'category', 'is_hidden'];
 
+    public const PRIVATE_CATEGORIES = ['bug_report'];
+
+    public const MAX_ATTACHMENTS = 3;
+
     protected $fillable = [
         'user_id',
+        'client_uuid',
+        'attachments',
         'category',
         'reporter_role',
         'title',
@@ -72,6 +81,7 @@ class Feedback extends Model
     {
         return [
             'is_hidden' => 'boolean',
+            'attachments' => 'array',
             'upvotes_count' => 'integer',
             'comments_count' => 'integer',
             'status_changed_at' => 'datetime',
@@ -88,15 +98,75 @@ class Feedback extends Model
         return $this->hasMany(FeedbackComment::class);
     }
 
+    public function reports(): MorphMany
+    {
+        return $this->morphMany(ContentReport::class, 'reportable');
+    }
+
     public function voters(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'feedback_votes')->withPivot('created_at');
     }
 
-    /** Items a mobile user may see: everything not hidden, plus their own hidden ones. */
+    /** Items a mobile user may see: public items not hidden, plus all of their own. */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
-        return $query->where(fn ($q) => $q->where('is_hidden', false)->orWhere('user_id', $user->id));
+        return $query->where(fn ($q) => $q
+            ->where(fn ($q) => $q->where('is_hidden', false)->whereNotIn('category', self::PRIVATE_CATEGORIES))
+            ->orWhere('user_id', $user->id));
+    }
+
+    /** Items a user may vote or comment on: not hidden, and public or their own. */
+    public function scopeInteractableBy(Builder $query, User $user): Builder
+    {
+        return $query->where('is_hidden', false)
+            ->where(fn ($q) => $q->whereNotIn('category', self::PRIVATE_CATEGORIES)->orWhere('user_id', $user->id));
+    }
+
+    /** Adds open_reports_count: unresolved reports on the item plus on its comments. */
+    public function scopeWithOpenReportsCount(Builder $query): Builder
+    {
+        return $query->addSelect(['open_reports_count' => ContentReport::query()
+            ->selectRaw('count(*)')
+            ->whereNull('resolved_at')
+            ->where(fn ($q) => $q
+                ->where(fn ($q) => $q->where('reportable_type', self::class)->whereColumn('reportable_id', 'feedback.id'))
+                ->orWhere(fn ($q) => $q->where('reportable_type', FeedbackComment::class)->whereIn(
+                    'reportable_id',
+                    FeedbackComment::withTrashed()->select('id')->whereColumn('feedback_comments.feedback_id', 'feedback.id')
+                ))),
+        ]);
+    }
+
+    public function scopeHasOpenReports(Builder $query): Builder
+    {
+        $open = fn ($q) => $q->whereNull('resolved_at');
+
+        return $query->where(fn ($q) => $q
+            ->whereHas('reports', $open)
+            ->orWhereHas('comments', fn ($c) => $c->whereHas('reports', $open)));
+    }
+
+    /** Admin reviewed the reports on this item and its comments. */
+    public function resolveReports(): int
+    {
+        return ContentReport::whereNull('resolved_at')
+            ->where(fn ($q) => $q
+                ->where(fn ($q) => $q->where('reportable_type', self::class)->where('reportable_id', $this->id))
+                ->orWhere(fn ($q) => $q->where('reportable_type', FeedbackComment::class)
+                    ->whereIn('reportable_id', $this->comments()->withTrashed()->select('id'))))
+            ->update(['resolved_at' => now()]);
+    }
+
+    public function isPrivate(): bool
+    {
+        return in_array($this->category, self::PRIVATE_CATEGORIES, true);
+    }
+
+    /** @return list<string> public URLs of the attached screenshots */
+    public function attachmentUrls(): array
+    {
+        return array_map(fn (string $path) => Storage::disk('public')->url($path), $this->attachments ?? []);
     }
 
     public function upvote(User $user): void
@@ -188,6 +258,8 @@ class Feedback extends Model
             'has_upvoted' => $upvoted ?? $this->hasUpvoteFrom($viewer),
             'is_mine' => $mine,
             'is_hidden' => $mine ? $this->is_hidden : false,
+            'is_private' => $this->isPrivate(),
+            'attachments' => $this->attachmentUrls(),
             'author' => ['name' => $this->user?->trashed() ? 'Pengguna Ruangin' : ($this->user?->name ?? 'Pengguna Ruangin')],
             'status_changed_at' => $this->status_changed_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),

@@ -32,6 +32,9 @@ class User extends Authenticatable
         'email',
         'google_id',
         'phone',
+        'address',
+        'profession',
+        'business_name',
         'user_type',
         'last_active_role_id',
         'is_active',
@@ -273,6 +276,49 @@ class User extends Authenticatable
         }
 
         return $history;
+    }
+
+    /**
+     * Whether a role setting lets this account sign in to the mobile app. Accounts with no
+     * role at all (legacy rows) are let through rather than locked out.
+     */
+    public function canUseMobileApp(): bool
+    {
+        return $this->roles()->where('allow_mobile_login', true)->exists()
+            || $this->roles()->doesntExist();
+    }
+
+    /**
+     * Self-service account deletion (app or the public /hapus-akun page). Personal data is
+     * wiped, projects and quick calc go with a soft delete, and the soft delete of the user
+     * itself (see booted()) revokes every token and frees the email. Transactions and package
+     * histories stay as financial records, tied to the anonymised row.
+     */
+    public function deleteAccount(string $channel): void
+    {
+        DB::transaction(function () use ($channel) {
+            $this->projects()->delete();
+            $this->quickCalcItems()->delete();
+
+            $this->forceFill([
+                'name' => 'Akun dihapus',
+                'phone' => null,
+                'address' => null,
+                'profession' => null,
+                'business_name' => null,
+                'google_id' => null,
+            ])->saveQuietly();
+
+            $this->delete();
+
+            ActivityLog::record(
+                action: 'auth.account_deleted',
+                description: "User #{$this->id} menghapus akunnya sendiri ({$channel}).",
+                actor: null,
+                subject: $this,
+                properties: ['channel' => $channel],
+            );
+        });
     }
 
     private ?Role $activeRoleMemo = null;

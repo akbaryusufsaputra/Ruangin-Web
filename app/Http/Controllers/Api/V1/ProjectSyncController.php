@@ -70,6 +70,13 @@ class ProjectSyncController extends Controller
         $now = now();
         $synced = [];
         $deleted = [];
+        $rejected = [];
+
+        // Package limit: projects already live on the server always sync; only a project that
+        // would become a new live one (new, or revived from a delete) counts against max_projects.
+        // Rejections ride on a 200 so the app does not treat them as a failed batch and retry forever.
+        $maxProjects = $user->effectivePackage()?->max_projects;
+        $liveCount = Project::where('user_id', $user->id)->count();
 
         foreach ($validated['projects'] as $item) {
             $clientTime = ! empty($item['client_updated_at']) ? Carbon::parse($item['client_updated_at']) : $now;
@@ -79,6 +86,16 @@ class ProjectSyncController extends Controller
                 $deleted[] = $item['client_uuid'];
 
                 continue;
+            }
+
+            $becomesLive = ! $project->exists || $project->trashed();
+            if ($becomesLive && $maxProjects !== null && $liveCount >= $maxProjects) {
+                $rejected[] = ['client_uuid' => $item['client_uuid'], 'reason' => 'project_limit'];
+
+                continue;
+            }
+            if ($becomesLive) {
+                $liveCount++;
             }
 
             $project->fill([
@@ -104,7 +121,7 @@ class ProjectSyncController extends Controller
             action: 'project.synced',
             description: "{$user->name} menyinkronkan ".count($synced).' proyek dari aplikasi Mobile.',
             actor: $user,
-            properties: ['synced_count' => count($synced), 'skipped_deleted' => count($deleted)],
+            properties: ['synced_count' => count($synced), 'skipped_deleted' => count($deleted), 'rejected_limit' => count($rejected)],
         );
 
         return response()->json([
@@ -112,6 +129,8 @@ class ProjectSyncController extends Controller
             'synced_count' => count($synced),
             'synced_uuids' => $synced,
             'deleted_uuids' => $deleted,
+            'rejected' => $rejected,
+            'limits' => ['max_projects' => $maxProjects],
             'synced_at' => $now->toIso8601String(),
         ]);
     }

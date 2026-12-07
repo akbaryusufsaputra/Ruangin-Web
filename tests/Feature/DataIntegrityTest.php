@@ -124,6 +124,87 @@ class DataIntegrityTest extends TestCase
         Carbon::setTestNow();
     }
 
+    public function test_user_can_delete_own_account_from_the_app(): void
+    {
+        [$user, $token] = $this->mobile();
+        $user->update(['phone' => '0811', 'address' => 'Jl. A', 'profession' => 'Kontraktor', 'business_name' => 'CV A']);
+        $user->assignPackageManually(Package::where('code', 'ruangin_pro_monthly')->firstOrFail(), $this->admin, 39000, 'transfer_bank');
+        $this->withToken($token)->postJson('/api/v1/projects/sync', ['projects' => [['client_uuid' => 'p-1', 'name' => 'Rumah']]])->assertOk();
+
+        $this->withToken($token)->deleteJson('/api/v1/auth/account', [])->assertUnprocessable();
+        $this->withToken($token)->deleteJson('/api/v1/auth/account', ['password' => 'salah'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('password');
+        $this->assertNotSoftDeleted('users', ['id' => $user->id]);
+
+        $this->withToken($token)->deleteJson('/api/v1/auth/account', ['password' => 'password123'])->assertOk();
+
+        $this->assertSoftDeleted('users', ['id' => $user->id]);
+        $row = User::withTrashed()->findOrFail($user->id);
+        $this->assertSame('Akun dihapus', $row->name);
+        $this->assertNull($row->phone);
+        $this->assertNull($row->address);
+        $this->assertNull($row->profession);
+        $this->assertNull($row->business_name);
+        $this->assertSoftDeleted('projects', ['client_uuid' => 'p-1']);
+        $this->assertDatabaseHas('package_histories', ['user_id' => $user->id]);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($token)->getJson('/api/v1/auth/me')->assertUnauthorized();
+        $this->postJson('/api/v1/auth/login', ['email' => 'sari@example.test', 'password' => 'password123'])->assertUnprocessable();
+    }
+
+    public function test_public_privacy_and_account_deletion_pages(): void
+    {
+        [$user] = $this->mobile();
+
+        $this->get('/privacy')->assertOk()->assertInertia(fn ($page) => $page->component('Legal/Privacy')->has('whatsappNumber'));
+        $this->get('/hapus-akun')->assertOk()->assertInertia(fn ($page) => $page->component('Legal/DeleteAccount')->where('deleted', false));
+
+        $this->post('/hapus-akun', ['email' => 'sari@example.test', 'password' => 'salah', 'confirm' => '1'])
+            ->assertSessionHasErrors('email');
+        $this->post('/hapus-akun', ['email' => 'sari@example.test', 'password' => 'password123'])
+            ->assertSessionHasErrors('confirm');
+        $this->assertNotSoftDeleted('users', ['id' => $user->id]);
+
+        $this->post('/hapus-akun', ['email' => 'SARI@example.test', 'password' => 'password123', 'confirm' => '1'])
+            ->assertRedirect('/hapus-akun');
+        $this->assertSoftDeleted('users', ['id' => $user->id]);
+        $this->get('/hapus-akun')->assertInertia(fn ($page) => $page->where('deleted', true));
+    }
+
+    public function test_free_user_cannot_sync_more_live_projects_than_the_package_allows(): void
+    {
+        [$user, $token] = $this->mobile();
+        $push = fn (array $uuids) => $this->withToken($token)->postJson('/api/v1/projects/sync', [
+            'projects' => array_map(fn ($u) => ['client_uuid' => $u, 'name' => "Proyek {$u}"], $uuids),
+        ]);
+
+        // Free = 2 projects: the third in the same batch is refused, the batch itself succeeds.
+        $push(['p-1', 'p-2', 'p-3'])
+            ->assertOk()
+            ->assertJsonPath('synced_uuids', ['p-1', 'p-2'])
+            ->assertJsonPath('rejected', [['client_uuid' => 'p-3', 'reason' => 'project_limit']])
+            ->assertJsonPath('limits.max_projects', 2);
+        $this->assertDatabaseMissing('projects', ['client_uuid' => 'p-3']);
+
+        // Projects already on the server keep syncing while at the limit.
+        $push(['p-1', 'p-2', 'p-3'])
+            ->assertJsonPath('synced_uuids', ['p-1', 'p-2'])
+            ->assertJsonPath('rejected.0.client_uuid', 'p-3');
+
+        // Deleting one frees a slot.
+        $this->withToken($token)->deleteJson('/api/v1/projects/p-2')->assertOk();
+        $push(['p-3'])->assertJsonPath('synced_uuids', ['p-3'])->assertJsonPath('rejected', []);
+
+        // Pro has no limit.
+        $user->assignPackageManually(Package::where('code', 'ruangin_pro_monthly')->firstOrFail(), $this->admin);
+        auth()->forgetGuards();
+        $push(['p-4', 'p-5'])
+            ->assertJsonPath('synced_uuids', ['p-4', 'p-5'])
+            ->assertJsonPath('limits.max_projects', null);
+    }
+
     public function test_quick_calc_can_be_pulled_and_deleted_with_tombstones(): void
     {
         [, $token] = $this->mobile();
