@@ -30,6 +30,8 @@ class AuthController extends Controller
             'phone' => ['nullable', 'string', 'max:30'],
             'password' => ['required', 'string', 'min:8'],
             'device_name' => ['nullable', 'string', 'max:100'],
+            // Android ID; the sign-up trial needs it (one per device).
+            'device_id' => ['nullable', 'string', 'max:128'],
         ]);
 
         if ($closed = $this->mobileSignupClosedResponse()) {
@@ -67,12 +69,15 @@ class AuthController extends Controller
             Log::warning("Gagal mengirim email selamat datang mobile ke {$user->email}: {$e->getMessage()}");
         }
 
+        $trialGranted = $this->grantSignupTrial($user, null, $validated['device_id'] ?? null);
+
         $token = $user->createToken($validated['device_name'] ?? 'ruangin-mobile')->plainTextToken;
 
         return response()->json([
             'message' => 'Pendaftaran berhasil.',
             'token' => $token,
             'token_type' => 'Bearer',
+            'trial_granted' => $trialGranted,
             'user' => $this->formatUserPayload($user->fresh('package')),
         ], 201);
     }
@@ -266,14 +271,16 @@ class AuthController extends Controller
     }
 
     /**
-     * New Google sign-ups get Pro Pass 2 Hari for free, once per Google account and once per
-     * device. The claim is recorded even for an account deleted later (see TrialClaim).
+     * New sign-ups get Pro Pass 2 Hari for free, once per device, and for Google also once per
+     * Google account. An email sign-up must send device_id: without it there is no limit on
+     * throwaway accounts, so it gets no trial. The claim is kept after the account is deleted
+     * (see TrialClaim).
      */
-    private function grantSignupTrial(User $user, string $googleSub, ?string $deviceId): bool
+    private function grantSignupTrial(User $user, ?string $googleSub, ?string $deviceId): bool
     {
         $trial = Package::query()->where('code', TrialClaim::PACKAGE_CODE)->first();
         $deviceId = filled($deviceId) ? trim($deviceId) : null;
-        if ($trial === null || TrialClaim::alreadyClaimed($googleSub, $deviceId)) {
+        if ($trial === null || ($googleSub === null && $deviceId === null) || TrialClaim::alreadyClaimed($googleSub, $deviceId)) {
             return false;
         }
 
@@ -289,8 +296,8 @@ class AuthController extends Controller
                     newPackage: $trial,
                     admin: $user,
                     amountPaidIdr: 0,
-                    paymentMethod: 'trial_google',
-                    notes: 'Pro gratis 2 hari (daftar dengan Google)',
+                    paymentMethod: $googleSub === null ? 'trial_email' : 'trial_google',
+                    notes: 'Pro gratis 2 hari (daftar dengan '.($googleSub === null ? 'email' : 'Google').')',
                     customExpiresAt: now()->addDays(TrialClaim::DAYS),
                     sendMail: false,
                 );

@@ -259,7 +259,7 @@ class GoogleAuthTest extends TestCase
             ->assertJsonPath('trial_granted', false);
     }
 
-    public function test_existing_accounts_and_email_signups_get_no_trial(): void
+    public function test_existing_accounts_and_email_signups_without_device_get_no_trial(): void
     {
         // Linking an existing email account is not a new sign-up.
         $this->postJson('/api/v1/auth/google', [
@@ -267,11 +267,58 @@ class GoogleAuthTest extends TestCase
             'device_id' => 'android-id-9',
         ])->assertJsonPath('is_new_user', false)->assertJsonPath('trial_granted', false);
 
+        // Email sign-up without device_id: no way to limit throwaway accounts, so no trial.
         $this->postJson('/api/v1/auth/register', [
             'name' => 'Email User', 'email' => 'email@example.test', 'password' => 'password123',
-        ])->assertCreated()->assertJsonPath('user.entitlement.package_code', 'free');
+        ])->assertCreated()
+            ->assertJsonPath('trial_granted', false)
+            ->assertJsonPath('user.entitlement.package_code', 'free');
 
         $this->assertDatabaseCount('trial_claims', 0);
+    }
+
+    public function test_email_signup_with_device_gets_the_trial_once_per_device(): void
+    {
+        $this->postJson('/api/v1/auth/register', [
+            'name' => 'Email User', 'email' => 'email@example.test', 'password' => 'password123', 'device_id' => 'android-id-5',
+        ])->assertCreated()
+            ->assertJsonPath('trial_granted', true)
+            ->assertJsonPath('user.entitlement.package_code', 'pro_pass_2d')
+            ->assertJsonPath('user.entitlement.is_pro', true);
+
+        $user = User::where('email', 'email@example.test')->firstOrFail();
+        $this->assertEqualsWithDelta(now()->addDays(2)->timestamp, $user->package_expires_at->timestamp, 60);
+        $this->assertDatabaseHas('trial_claims', ['google_sub' => null, 'device_id' => 'android-id-5', 'user_id' => $user->id]);
+        $this->assertDatabaseHas('package_histories', ['user_id' => $user->id, 'payment_method' => 'trial_email', 'amount_paid_idr' => 0]);
+        Mail::assertNotSent(PackageUpgradedMail::class);
+
+        // Same phone, second email account: free.
+        $this->postJson('/api/v1/auth/register', [
+            'name' => 'Akun Kedua', 'email' => 'kedua@example.test', 'password' => 'password123', 'device_id' => 'android-id-5',
+        ])->assertCreated()->assertJsonPath('trial_granted', false)->assertJsonPath('user.entitlement.package_code', 'free');
+
+        // Same phone, then Google: the device already used its trial.
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken(), 'device_id' => 'android-id-5'])
+            ->assertJsonPath('is_new_user', true)->assertJsonPath('trial_granted', false);
+
+        $this->postJson('/api/v1/auth/register', [
+            'name' => 'Akun Ketiga', 'email' => 'ketiga@example.test', 'password' => 'password123', 'device_id' => str_repeat('a', 129),
+        ])->assertStatus(422)->assertJsonValidationErrors('device_id');
+    }
+
+    public function test_device_used_for_a_google_trial_gives_no_email_trial(): void
+    {
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken(), 'device_id' => 'android-id-6'])
+            ->assertJsonPath('trial_granted', true);
+
+        $this->postJson('/api/v1/auth/register', [
+            'name' => 'Email User', 'email' => 'email@example.test', 'password' => 'password123', 'device_id' => 'android-id-6',
+        ])->assertCreated()->assertJsonPath('trial_granted', false);
+
+        // A different phone still gets one.
+        $this->postJson('/api/v1/auth/register', [
+            'name' => 'Lain HP', 'email' => 'lain@example.test', 'password' => 'password123', 'device_id' => 'android-id-7',
+        ])->assertCreated()->assertJsonPath('trial_granted', true);
     }
 
     public function test_trial_expires_to_free_without_a_reminder_email(): void

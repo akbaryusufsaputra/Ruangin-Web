@@ -24,7 +24,7 @@
         <p class="text-sm text-ink-muted">{{ founder.sold_out ? "Lifetime ditutup" : "masih dijual" }}</p>
       </div>
       <div class="stat-card">
-        <span class="stat-card__label">Trial Google diberikan</span>
+        <span class="stat-card__label">Trial 2 hari diberikan</span>
         <p class="stat-card__value">{{ founder.trials_granted }}</p>
         <p class="text-sm text-ink-muted">Pro gratis 2 hari</p>
       </div>
