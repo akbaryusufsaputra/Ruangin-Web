@@ -7,13 +7,14 @@ use App\Models\AnalyticsEvent;
 use App\Models\AppConfig;
 use App\Models\ContentItem;
 use App\Models\Installation;
+use App\Services\AppVersionPolicy;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class AppConfigAndTelemetryController extends Controller
 {
-    public function config(): JsonResponse
+    public function config(AppVersionPolicy $appVersions): JsonResponse
     {
         $configs = AppConfig::query()
             ->where('is_public', true)
@@ -48,6 +49,7 @@ class AppConfigAndTelemetryController extends Controller
             'config_versions' => $versions,
             'parameters' => $parameters,
             'content' => $content,
+            'app' => $appVersions->configPayload(),
             'server_time' => now()->toIso8601String(),
         ]);
     }

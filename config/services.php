@@ -35,6 +35,14 @@ return [
         'client_id' => env('GOOGLE_CLIENT_ID'),
     ],
 
+    // Minimum app version ("wajib update"), compared by build number (versionCode).
+    // Defaults only: the admin panel (Versi Aplikasi) overrides them.
+    'mobile_app' => [
+        'min_build' => (int) env('APP_MIN_BUILD', 0),
+        'latest_build' => (int) env('APP_LATEST_BUILD', 0),
+        'sync_block' => (bool) env('APP_SYNC_BLOCK', false),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

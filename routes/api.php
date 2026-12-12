@@ -46,10 +46,10 @@ Route::prefix('v1')->group(function (): void {
 
         // Projects & Quick Calc Sync
         Route::get('/projects', [ProjectSyncController::class, 'index']);
-        Route::post('/projects/sync', [ProjectSyncController::class, 'syncProjects']);
+        Route::post('/projects/sync', [ProjectSyncController::class, 'syncProjects'])->middleware('app.build');
         Route::delete('/projects/{clientUuid}', [ProjectSyncController::class, 'destroyProject']);
         Route::get('/quick-calc', [ProjectSyncController::class, 'quickCalcIndex']);
-        Route::post('/quick-calc/sync', [ProjectSyncController::class, 'syncQuickCalc']);
+        Route::post('/quick-calc/sync', [ProjectSyncController::class, 'syncQuickCalc'])->middleware('app.build');
         Route::delete('/quick-calc/{clientUuid}', [ProjectSyncController::class, 'destroyQuickCalc']);
 
         // Masukan & Lapor Bug (public board: list, submit, upvote, comment)

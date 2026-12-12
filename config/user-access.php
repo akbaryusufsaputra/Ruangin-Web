@@ -55,6 +55,10 @@ return [
                     ...$crud('app-configs', 'App Config'),
                     ['label' => 'Publish Versi & Rollback', 'value' => 'module.app-configs.publish'],
                 ]],
+                ['module' => 'Versi Aplikasi', 'activities' => [
+                    ['label' => 'Menu Versi Aplikasi', 'value' => 'module.app-version.index'],
+                    ['label' => 'Ubah Build Minimum & Tolak Sinkron', 'value' => 'module.app-version.edit'],
+                ]],
                 ['module' => 'Content', 'activities' => $crud('content-items', 'Content')],
                 ['module' => 'Masukan & Lapor Bug', 'activities' => [
                     ['label' => 'Menu Masukan & Bug', 'value' => 'module.feedback.index'],

@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "6f1c2b7e-3d4a-4b8e-9a21-5c7d8e9f0a1b",
     "name": "Ruangin API v1",
-    "description": "REST API untuk aplikasi mobile Ruangin.\n\n**Setup:** set `ruangin_api_url` (default `http://ruangin-web.test/api/v1`). Jalankan **Register** atau **Login** dulu \u2014 token otomatis tersimpan ke variable `token`, lalu dipakai semua endpoint di folder yang butuh auth (Bearer).\n\n**Pembayaran:** lewat Google Play Billing. Aplikasi membeli via BillingClient lalu kirim token ke **Redeem Google Play Purchase**; paket aktif otomatis tanpa approval admin. Endpoint upgrade-request (WhatsApp) sudah dihapus.\n\n**Rate limit:** register 10/menit, login 5/menit, purchase 30/menit, kirim masukan 10/menit, komentar 20/menit, telemetry 60/menit.\n\nContoh response diambil dari hasil eksekusi asli ke server lokal (data seeder), token & email disamarkan.",
+    "description": "REST API untuk aplikasi mobile Ruangin.\n\n**Setup:** set `ruangin_api_url` (default `http://ruangin-web.test/api/v1`). Jalankan **Register** atau **Login** dulu — token otomatis tersimpan ke variable `token`, lalu dipakai semua endpoint di folder yang butuh auth (Bearer).\n\n**Pembayaran:** lewat Google Play Billing. Aplikasi membeli via BillingClient lalu kirim token ke **Redeem Google Play Purchase**; paket aktif otomatis tanpa approval admin. Endpoint upgrade-request (WhatsApp) sudah dihapus.\n\n**Rate limit:** register 10/menit, login 5/menit, purchase 30/menit, kirim masukan 10/menit, komentar 20/menit, telemetry 60/menit.\n\nContoh response diambil dari hasil eksekusi asli ke server lokal (data seeder), token & email disamarkan.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -54,6 +54,10 @@
       "key": "install_uuid",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "app_build",
+      "value": "31"
     }
   ],
   "item": [
@@ -144,7 +148,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Remote config publik (`is_public`) + konten published (FAQ, banner, dsb)."
+            "description": "Remote config publik (`is_public`) + konten published (FAQ, banner, dsb).\n\n**`app`** (wajib update, dibandingkan lewat build number / versionCode, diatur di panel admin > Versi Aplikasi):\n- `min_build`: build di bawah ini **wajib update**: tampilkan layar Wajib Update dan tahan sinkron.\n- `latest_build`: build di bawah ini hanya diberi saran update yang boleh ditutup.\n- `update_url`: link Play Store.\n- `message`: teks layar Wajib Update.\n\nSimpan offline supaya pengecekan tetap jalan tanpa sinyal. `parameters.min_app_version` / `latest_app_version` (version name) adalah remote config lama; pakai `app.*`."
           },
           "response": [
             {
@@ -180,7 +184,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"config_versions\": {\n    \"latest_app_version\": 1,\n    \"maintenance_mode\": 1,\n    \"min_app_version\": 1,\n    \"paywall_enabled\": 1,\n    \"telemetry_enabled\": 1\n  },\n  \"parameters\": {\n    \"latest_app_version\": \"1.0.0\",\n    \"maintenance_mode\": false,\n    \"min_app_version\": \"1.0.0\",\n    \"paywall_enabled\": true,\n    \"telemetry_enabled\": true\n  },\n  \"content\": [\n    {\n      \"id\": 1,\n      \"type\": \"faq\",\n      \"title\": \"Apakah Ruangin bisa dipakai tanpa sinyal internet?\",\n      \"body\": \"Ya! Ruangin dirancang offline-first. Seluruh pengukuran ruangan, sketsa 2D/3D, dan kalkulasi kebutuhan material berjalan 100% di HP Anda tanpa internet.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"release_note\",\n      \"title\": \"Ruangin v1.0.0 \u2014 Rilis Perdana\",\n      \"body\": \"Rilis perdana aplikasi Ruangin: Sketsa 2D/3D, Quick Calc 22 sub-pekerjaan, Scan OCR Laser Meter gratis, serta sinkronisasi paket & Master Pricebook.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"faq\",\n      \"title\": \"Bagaimana cara upgrade ke Ruangin Pro?\",\n      \"body\": \"Pilih paket yang diinginkan di menu Upgrade aplikasi, lalu klik tombol Request via WhatsApp Admin. Setelah konfirmasi pembayaran diterima, Admin akan langsung mengaktifkan paket Pro Anda.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
+              "body": "{\n  \"config_versions\": {\n    \"latest_app_version\": 1,\n    \"maintenance_mode\": 1,\n    \"min_app_version\": 1,\n    \"paywall_enabled\": 1,\n    \"telemetry_enabled\": 1\n  },\n  \"parameters\": {\n    \"latest_app_version\": \"1.0.0\",\n    \"maintenance_mode\": false,\n    \"min_app_version\": \"1.0.0\",\n    \"paywall_enabled\": true,\n    \"telemetry_enabled\": true\n  },\n  \"content\": [\n    {\n      \"id\": 1,\n      \"type\": \"faq\",\n      \"title\": \"Apakah Ruangin bisa dipakai tanpa sinyal internet?\",\n      \"body\": \"Ya! Ruangin dirancang offline-first. Seluruh pengukuran ruangan, sketsa 2D/3D, dan kalkulasi kebutuhan material berjalan 100% di HP Anda tanpa internet.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"release_note\",\n      \"title\": \"Ruangin v1.0.0 — Rilis Perdana\",\n      \"body\": \"Rilis perdana aplikasi Ruangin: Sketsa 2D/3D, Quick Calc 22 sub-pekerjaan, Scan OCR Laser Meter gratis, serta sinkronisasi paket & Master Pricebook.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"faq\",\n      \"title\": \"Bagaimana cara upgrade ke Ruangin Pro?\",\n      \"body\": \"Pilih paket yang diinginkan di menu Upgrade aplikasi, lalu klik tombol Request via WhatsApp Admin. Setelah konfirmasi pembayaran diterima, Admin akan langsung mengaktifkan paket Pro Anda.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"app\": {\n    \"min_build\": 12,\n    \"latest_build\": 14,\n    \"update_url\": \"https://play.google.com/store/apps/details?id=id.sketyuk.app\",\n    \"message\": \"Versi aplikasi ini sudah terlalu lama. Update dulu supaya data proyekmu tidak hilang.\"\n  },\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
             }
           ]
         },
@@ -242,7 +246,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"packages\": [\n    {\n      \"id\": 1,\n      \"code\": \"free\",\n      \"product_type\": \"free\",\n      \"store_product_id\": null,\n      \"name\": \"Ruangin Gratis (Free)\",\n      \"price_idr\": 0,\n      \"price_label\": \"Gratis (Rp0)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Paket dasar gratis untuk coba ukur ruangan, Quick Calc, dan Scan OCR tanpa batas.\",\n      \"features\": [\n        \"Maksimal 2 Proyek & 2 Ruangan/Proyek\",\n        \"Bangunan 1 Lantai\",\n        \"Kuota Share WhatsApp 1x/hari\",\n        \"Scan OCR Laser Meter 100% Gratis\"\n      ],\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": false\n    },\n    {\n      \"id\": 5,\n      \"code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"store_product_id\": \"ruangin_pro_pass_2d\",\n      \"name\": \"Pro Pass 2 Hari\",\n      \"price_idr\": 15000,\n      \"price_label\": \"Rp15.000 / 2 hari\",\n      \"duration_days\": 2,\n      \"duration_label\": \"2 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses cepat seluruh fitur Pro selama 48 jam untuk survei proyek mendadak.\",\n      \"features\": [\n        \"Buka seluruh 20 fitur Pro selama 2 hari\",\n        \"Cocok untuk kebutuhan survei & export kilat\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 6,\n      \"code\": \"quick_calc_unlock\",\n      \"product_type\": \"one_time_unlock\",\n      \"store_product_id\": \"ruangin_quick_calc_unlock\",\n      \"name\": \"Quick Calc Spesialis Unlock\",\n      \"price_idr\": 49000,\n      \"price_label\": \"Rp49.000 (1\u00d7 bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Buka fitur kalkulator kontraktor spesialis & HOK selamanya tanpa langganan bulanan.\",\n      \"features\": [\n        \"Kalkulator HOK & Upah Tukang\",\n        \"Skenario Material & Kontrol Budget\",\n        \"Pricebook Permanen & Penawaran Klien\"\n      ],\n      \"unlocked_features\": [\n        \"whatsapp_share_unlimited\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\"\n      ],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"ruangin_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_monthly\",\n      \"name\": \"Pro Bulanan\",\n      \"price_idr\": 39000,\n      \"price_label\": \"Rp39.000/bulan\",\n      \"duration_days\": 30,\n      \"duration_label\": \"30 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses penuh seluruh fitur Ruangin Pro selama 30 hari untuk kebutuhan proyek bulanan.\",\n      \"features\": [\n        \"Unlimited Proyek, Ruangan & Multi-Lantai\",\n        \"Export Excel RAB, PDF SPH, AutoCAD (.dxf) & 3D (.obj)\",\n        \"AR / Live Camera Floor Trace & White-Label Usaha\",\n        \"Kalkulator Upah HOK & Kontrol Budget Belanja\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"ruangin_pro_yearly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_yearly\",\n      \"name\": \"Pro Tahunan\",\n      \"price_idr\": 249000,\n      \"price_label\": \"Rp249.000/tahun\",\n      \"duration_days\": 365,\n      \"duration_label\": \"365 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Pilihan paling hemat untuk kontraktor & tim produksi aktif sepanjang tahun.\",\n      \"features\": [\n        \"Semua Fitur Pro Bulanan selama 365 Hari\",\n        \"Hemat lebih dari 45% dibanding bulanan\",\n        \"Sinkronisasi Proyek & Pricebook Tim\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 4,\n      \"code\": \"ruangin_pro_lifetime\",\n      \"product_type\": \"lifetime\",\n      \"store_product_id\": \"ruangin_pro_lifetime\",\n      \"name\": \"Lifetime Founder\",\n      \"price_idr\": 899000,\n      \"price_label\": \"Rp899.000 (1\u00d7 bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Lifetime (Selamanya)\",\n      \"is_pro\": true,\n      \"description\": \"Sekali bayar, Pro selamanya. Hanya 250 slot Founder, plus Bantuan Prioritas lewat WhatsApp.\",\n      \"features\": [\n        \"Akses Penuh Ruangin Pro Selamanya\",\n        \"Tanpa Tagihan Bulanan / Tahunan\",\n        \"Bantuan Prioritas Founder via WhatsApp\",\n        \"Hanya 250 slot, setelah itu ditutup\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\",\n        \"priority_support\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    }\n  ],\n  \"founder\": {\n    \"quota\": 250,\n    \"sold\": 12,\n    \"remaining\": 238,\n    \"sold_out\": false\n  },\n  \"support_whatsapp_number\": \"6289638345157\"\n}"
+              "body": "{\n  \"packages\": [\n    {\n      \"id\": 1,\n      \"code\": \"free\",\n      \"product_type\": \"free\",\n      \"store_product_id\": null,\n      \"name\": \"Ruangin Gratis (Free)\",\n      \"price_idr\": 0,\n      \"price_label\": \"Gratis (Rp0)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Paket dasar gratis untuk coba ukur ruangan, Quick Calc, dan Scan OCR tanpa batas.\",\n      \"features\": [\n        \"Maksimal 2 Proyek & 2 Ruangan/Proyek\",\n        \"Bangunan 1 Lantai\",\n        \"Kuota Share WhatsApp 1x/hari\",\n        \"Scan OCR Laser Meter 100% Gratis\"\n      ],\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": false\n    },\n    {\n      \"id\": 5,\n      \"code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"store_product_id\": \"ruangin_pro_pass_2d\",\n      \"name\": \"Pro Pass 2 Hari\",\n      \"price_idr\": 15000,\n      \"price_label\": \"Rp15.000 / 2 hari\",\n      \"duration_days\": 2,\n      \"duration_label\": \"2 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses cepat seluruh fitur Pro selama 48 jam untuk survei proyek mendadak.\",\n      \"features\": [\n        \"Buka seluruh 20 fitur Pro selama 2 hari\",\n        \"Cocok untuk kebutuhan survei & export kilat\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 6,\n      \"code\": \"quick_calc_unlock\",\n      \"product_type\": \"one_time_unlock\",\n      \"store_product_id\": \"ruangin_quick_calc_unlock\",\n      \"name\": \"Quick Calc Spesialis Unlock\",\n      \"price_idr\": 49000,\n      \"price_label\": \"Rp49.000 (1× bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Buka fitur kalkulator kontraktor spesialis & HOK selamanya tanpa langganan bulanan.\",\n      \"features\": [\n        \"Kalkulator HOK & Upah Tukang\",\n        \"Skenario Material & Kontrol Budget\",\n        \"Pricebook Permanen & Penawaran Klien\"\n      ],\n      \"unlocked_features\": [\n        \"whatsapp_share_unlimited\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\"\n      ],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"ruangin_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_monthly\",\n      \"name\": \"Pro Bulanan\",\n      \"price_idr\": 39000,\n      \"price_label\": \"Rp39.000/bulan\",\n      \"duration_days\": 30,\n      \"duration_label\": \"30 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses penuh seluruh fitur Ruangin Pro selama 30 hari untuk kebutuhan proyek bulanan.\",\n      \"features\": [\n        \"Unlimited Proyek, Ruangan & Multi-Lantai\",\n        \"Export Excel RAB, PDF SPH, AutoCAD (.dxf) & 3D (.obj)\",\n        \"AR / Live Camera Floor Trace & White-Label Usaha\",\n        \"Kalkulator Upah HOK & Kontrol Budget Belanja\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"ruangin_pro_yearly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_yearly\",\n      \"name\": \"Pro Tahunan\",\n      \"price_idr\": 249000,\n      \"price_label\": \"Rp249.000/tahun\",\n      \"duration_days\": 365,\n      \"duration_label\": \"365 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Pilihan paling hemat untuk kontraktor & tim produksi aktif sepanjang tahun.\",\n      \"features\": [\n        \"Semua Fitur Pro Bulanan selama 365 Hari\",\n        \"Hemat lebih dari 45% dibanding bulanan\",\n        \"Sinkronisasi Proyek & Pricebook Tim\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 4,\n      \"code\": \"ruangin_pro_lifetime\",\n      \"product_type\": \"lifetime\",\n      \"store_product_id\": \"ruangin_pro_lifetime\",\n      \"name\": \"Lifetime Founder\",\n      \"price_idr\": 899000,\n      \"price_label\": \"Rp899.000 (1× bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Lifetime (Selamanya)\",\n      \"is_pro\": true,\n      \"description\": \"Sekali bayar, Pro selamanya. Hanya 250 slot Founder, plus Bantuan Prioritas lewat WhatsApp.\",\n      \"features\": [\n        \"Akses Penuh Ruangin Pro Selamanya\",\n        \"Tanpa Tagihan Bulanan / Tahunan\",\n        \"Bantuan Prioritas Founder via WhatsApp\",\n        \"Hanya 250 slot, setelah itu ditutup\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\",\n        \"priority_support\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    }\n  ],\n  \"founder\": {\n    \"quota\": 250,\n    \"sold\": 12,\n    \"remaining\": 238,\n    \"sold_out\": false\n  },\n  \"support_whatsapp_number\": \"6289638345157\"\n}"
             }
           ]
         },
@@ -282,7 +286,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Kirim batch event analytics (1\u2013100 event). Token opsional \u2014 jika ada, event dikaitkan ke user.\n\n`events.*.event_uuid` (opsional, maks 64): id unik per event dari antrean offline. Event dengan uuid yang sudah tersimpan dilewati, jadi batch boleh dikirim ulang."
+            "description": "Kirim batch event analytics (1–100 event). Token opsional — jika ada, event dikaitkan ke user.\n\n`events.*.event_uuid` (opsional, maks 64): id unik per event dari antrean offline. Event dengan uuid yang sudah tersimpan dilewati, jadi batch boleh dikirim ulang."
           },
           "response": [
             {
@@ -1790,7 +1794,7 @@
                 }
               }
             },
-            "description": "Tab **Kirim Masukan**.\n\n- `category` (wajib): topik masukan\n- `reporter_role` (opsional): `contractor` | `foreman` | `architect` | `homeowner`\n- `title` (5-120 karakter), `description` (10-2000)\n- `app_version`, `platform`, `device_model` (opsional, isi otomatis dari aplikasi; membantu tim saat lapor bug)\n\nStatus awal `new` (Baru). Rate limit 10/menit.\n\n**Tambahan Fase 0:**\n- `client_uuid` (opsional, maks 64): id dari antrean offline app. Kirim ulang dengan uuid yang sama \u2192 200 + item yang sudah ada, tidak dobel.\n- `screenshots[]` (opsional, multipart): maks 3 gambar, maks 2 MB per file. URL-nya muncul di `feedback.attachments`.\n- Kategori `bug_report` bersifat privat: hanya pengirim dan admin yang bisa melihat (`feedback.is_private = true`). Admin menerima email di `admin_notification_email`."
+            "description": "Tab **Kirim Masukan**.\n\n- `category` (wajib): topik masukan\n- `reporter_role` (opsional): `contractor` | `foreman` | `architect` | `homeowner`\n- `title` (5-120 karakter), `description` (10-2000)\n- `app_version`, `platform`, `device_model` (opsional, isi otomatis dari aplikasi; membantu tim saat lapor bug)\n\nStatus awal `new` (Baru). Rate limit 10/menit.\n\n**Tambahan Fase 0:**\n- `client_uuid` (opsional, maks 64): id dari antrean offline app. Kirim ulang dengan uuid yang sama → 200 + item yang sudah ada, tidak dobel.\n- `screenshots[]` (opsional, multipart): maks 3 gambar, maks 2 MB per file. URL-nya muncul di `feedback.attachments`.\n- Kategori `bug_report` bersifat privat: hanya pengirim dan admin yang bisa melihat (`feedback.is_private = true`). Admin menerima email di `admin_notification_email`."
           },
           "response": [
             {
@@ -2354,7 +2358,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"entries\": [\n    {\n      \"key\": \"hollow_2x4_4m\",\n      \"category\": \"ceiling\",\n      \"label\": \"Hollow Galvalum 2x4 cm (4m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 18500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hollow_4x4_4m\",\n      \"category\": \"ceiling\",\n      \"label\": \"Hollow Galvalum 4x4 cm (4m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 24000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kompon_sekrup_20kg\",\n      \"category\": \"ceiling\",\n      \"label\": \"Kompon Gypsum 20 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 72000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"sekrup_gypsum_kotak\",\n      \"category\": \"ceiling\",\n      \"label\": \"Sekrup Gypsum Hitam\",\n      \"unit\": \"kotak\",\n      \"price_idr\": 35000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kabel_nym_2x15_50m\",\n      \"category\": \"electrical\",\n      \"label\": \"Kabel NYM 2x1.5 mm (Roll 50m)\",\n      \"unit\": \"roll\",\n      \"price_idr\": 435000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kabel_nym_3x25_50m\",\n      \"category\": \"electrical\",\n      \"label\": \"Kabel NYM 3x2.5 mm (Roll 50m)\",\n      \"unit\": \"roll\",\n      \"price_idr\": 785000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"saklar_dinding\",\n      \"category\": \"electrical\",\n      \"label\": \"Saklar Dinding Standar SNI\",\n      \"unit\": \"buah\",\n      \"price_idr\": 22000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"stop_kontak_dinding\",\n      \"category\": \"electrical\",\n      \"label\": \"Stop Kontak Arde Standar SNI\",\n      \"unit\": \"buah\",\n      \"price_idr\": 25000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"paint_sealer_2_5l\",\n      \"category\": \"paint\",\n      \"label\": \"Cat Dasar Alkali Sealer 2.5L\",\n      \"unit\": \"galon\",\n      \"price_idr\": 145000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"plamir_tembok_5kg\",\n      \"category\": \"paint\",\n      \"label\": \"Plamir Tembok Jadi 5 kg\",\n      \"unit\": \"pail\",\n      \"price_idr\": 65000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"baja_ringan_c75_6m\",\n      \"category\": \"roof\",\n      \"label\": \"Kanal C75 Baja Ringan 0.75mm (6m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 92000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"reng_baja_ringan_6m\",\n      \"category\": \"roof\",\n      \"label\": \"Reng Baja Ringan 0.45mm (6m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 42000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"sekrup_roofing_kotak\",\n      \"category\": \"roof\",\n      \"label\": \"Sekrup Baja Ringan / Roofing\",\n      \"unit\": \"kotak\",\n      \"price_idr\": 65000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batu_split\",\n      \"category\": \"tile\",\n      \"label\": \"Batu Split Cor 1/2\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 340000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"granit_60x60_dus\",\n      \"category\": \"tile\",\n      \"label\": \"Granit Lantai 60x60 cm (1.44 m\u00b2)\",\n      \"unit\": \"dus\",\n      \"price_idr\": 165000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_beton\",\n      \"category\": \"tile\",\n      \"label\": \"Pasir Beton Cor\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 330000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"nat_keramik_1kg\",\n      \"category\": \"tile\",\n      \"label\": \"Pengisi Nat Keramik 1 kg\",\n      \"unit\": \"bungkus\",\n      \"price_idr\": 16000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_perekat_keramik_40kg\",\n      \"category\": \"tile\",\n      \"label\": \"Semen Perekat Keramik 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 115000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"bata_merah\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Merah Standar\",\n      \"unit\": \"buah\",\n      \"price_idr\": 950,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hebel_10_pcs\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Ringan / Hebel 10 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 8500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batako\",\n      \"category\": \"wall\",\n      \"label\": \"Batako Press 40x20 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 3800,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_pasang\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Pasang\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 285000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_plester_halus\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Plester Halus / Ayak\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 310000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"mortar_hebel_40kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen Mortar Perekat Hebel 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 85000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_pc_50kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen PC 50 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 68000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"count\": 25,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
+              "body": "{\n  \"entries\": [\n    {\n      \"key\": \"hollow_2x4_4m\",\n      \"category\": \"ceiling\",\n      \"label\": \"Hollow Galvalum 2x4 cm (4m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 18500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hollow_4x4_4m\",\n      \"category\": \"ceiling\",\n      \"label\": \"Hollow Galvalum 4x4 cm (4m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 24000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kompon_sekrup_20kg\",\n      \"category\": \"ceiling\",\n      \"label\": \"Kompon Gypsum 20 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 72000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"sekrup_gypsum_kotak\",\n      \"category\": \"ceiling\",\n      \"label\": \"Sekrup Gypsum Hitam\",\n      \"unit\": \"kotak\",\n      \"price_idr\": 35000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kabel_nym_2x15_50m\",\n      \"category\": \"electrical\",\n      \"label\": \"Kabel NYM 2x1.5 mm (Roll 50m)\",\n      \"unit\": \"roll\",\n      \"price_idr\": 435000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"kabel_nym_3x25_50m\",\n      \"category\": \"electrical\",\n      \"label\": \"Kabel NYM 3x2.5 mm (Roll 50m)\",\n      \"unit\": \"roll\",\n      \"price_idr\": 785000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"saklar_dinding\",\n      \"category\": \"electrical\",\n      \"label\": \"Saklar Dinding Standar SNI\",\n      \"unit\": \"buah\",\n      \"price_idr\": 22000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"stop_kontak_dinding\",\n      \"category\": \"electrical\",\n      \"label\": \"Stop Kontak Arde Standar SNI\",\n      \"unit\": \"buah\",\n      \"price_idr\": 25000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"paint_sealer_2_5l\",\n      \"category\": \"paint\",\n      \"label\": \"Cat Dasar Alkali Sealer 2.5L\",\n      \"unit\": \"galon\",\n      \"price_idr\": 145000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"plamir_tembok_5kg\",\n      \"category\": \"paint\",\n      \"label\": \"Plamir Tembok Jadi 5 kg\",\n      \"unit\": \"pail\",\n      \"price_idr\": 65000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"baja_ringan_c75_6m\",\n      \"category\": \"roof\",\n      \"label\": \"Kanal C75 Baja Ringan 0.75mm (6m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 92000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"reng_baja_ringan_6m\",\n      \"category\": \"roof\",\n      \"label\": \"Reng Baja Ringan 0.45mm (6m)\",\n      \"unit\": \"batang\",\n      \"price_idr\": 42000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"sekrup_roofing_kotak\",\n      \"category\": \"roof\",\n      \"label\": \"Sekrup Baja Ringan / Roofing\",\n      \"unit\": \"kotak\",\n      \"price_idr\": 65000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batu_split\",\n      \"category\": \"tile\",\n      \"label\": \"Batu Split Cor 1/2\",\n      \"unit\": \"m³\",\n      \"price_idr\": 340000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"granit_60x60_dus\",\n      \"category\": \"tile\",\n      \"label\": \"Granit Lantai 60x60 cm (1.44 m²)\",\n      \"unit\": \"dus\",\n      \"price_idr\": 165000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_beton\",\n      \"category\": \"tile\",\n      \"label\": \"Pasir Beton Cor\",\n      \"unit\": \"m³\",\n      \"price_idr\": 330000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"nat_keramik_1kg\",\n      \"category\": \"tile\",\n      \"label\": \"Pengisi Nat Keramik 1 kg\",\n      \"unit\": \"bungkus\",\n      \"price_idr\": 16000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_perekat_keramik_40kg\",\n      \"category\": \"tile\",\n      \"label\": \"Semen Perekat Keramik 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 115000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"bata_merah\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Merah Standar\",\n      \"unit\": \"buah\",\n      \"price_idr\": 950,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hebel_10_pcs\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Ringan / Hebel 10 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 8500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batako\",\n      \"category\": \"wall\",\n      \"label\": \"Batako Press 40x20 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 3800,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_pasang\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Pasang\",\n      \"unit\": \"m³\",\n      \"price_idr\": 285000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_plester_halus\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Plester Halus / Ayak\",\n      \"unit\": \"m³\",\n      \"price_idr\": 310000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"mortar_hebel_40kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen Mortar Perekat Hebel 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 85000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_pc_50kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen PC 50 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 68000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"count\": 25,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
             }
           ]
         },
@@ -2422,7 +2426,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"entries\": [\n    {\n      \"key\": \"bata_merah\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Merah Standar\",\n      \"unit\": \"buah\",\n      \"price_idr\": 950,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hebel_10_pcs\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Ringan / Hebel 10 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 8500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batako\",\n      \"category\": \"wall\",\n      \"label\": \"Batako Press 40x20 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 3800,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_pasang\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Pasang\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 285000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_plester_halus\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Plester Halus / Ayak\",\n      \"unit\": \"m\u00b3\",\n      \"price_idr\": 310000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"mortar_hebel_40kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen Mortar Perekat Hebel 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 85000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_pc_50kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen PC 50 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 68000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"count\": 7,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
+              "body": "{\n  \"entries\": [\n    {\n      \"key\": \"bata_merah\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Merah Standar\",\n      \"unit\": \"buah\",\n      \"price_idr\": 950,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"hebel_10_pcs\",\n      \"category\": \"wall\",\n      \"label\": \"Bata Ringan / Hebel 10 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 8500,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"batako\",\n      \"category\": \"wall\",\n      \"label\": \"Batako Press 40x20 cm\",\n      \"unit\": \"buah\",\n      \"price_idr\": 3800,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_pasang\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Pasang\",\n      \"unit\": \"m³\",\n      \"price_idr\": 285000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"pasir_plester_halus\",\n      \"category\": \"wall\",\n      \"label\": \"Pasir Plester Halus / Ayak\",\n      \"unit\": \"m³\",\n      \"price_idr\": 310000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"mortar_hebel_40kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen Mortar Perekat Hebel 40 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 85000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"key\": \"semen_pc_50kg\",\n      \"category\": \"wall\",\n      \"label\": \"Semen PC 50 kg\",\n      \"unit\": \"sak\",\n      \"price_idr\": 68000,\n      \"is_active\": true,\n      \"updated_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"count\": 7,\n  \"synced_at\": \"2026-12-04T19:45:49+00:00\"\n}"
             }
           ]
         },
@@ -2643,6 +2647,16 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-App-Build",
+                "value": "{{app_build}}",
+                "description": "Build number app (versionCode). Kirim di semua request."
+              },
+              {
+                "key": "X-App-Platform",
+                "value": "android",
+                "description": "android | ios | web"
               }
             ],
             "url": {
@@ -2664,7 +2678,7 @@
                 }
               }
             },
-            "description": "Upsert batch proyek (maks 100) berdasarkan `client_uuid`.\n\nProyek yang sudah dihapus di server **tidak dihidupkan lagi** oleh perangkat lain, kecuali `client_updated_at` lebih baru dari waktu hapus. UUID yang diabaikan dikembalikan di `deleted_uuids`; hapus dari perangkat.\n\n**Batas paket:** proyek baru (atau yang dihidupkan lagi dari terhapus) ditolak kalau jumlah proyek aktif sudah mencapai `max_projects` paket. Request tetap 200; proyek yang ditolak ada di `rejected: [{client_uuid, reason: \"project_limit\"}]`, dan batasnya di `limits.max_projects` (null = tanpa batas). Proyek yang sudah ada di server selalu tersinkron. Simpan proyek yang ditolak di HP dan jangan kirim ulang sampai paket berubah."
+            "description": "Upsert batch proyek (maks 100) berdasarkan `client_uuid`.\n\nProyek yang sudah dihapus di server **tidak dihidupkan lagi** oleh perangkat lain, kecuali `client_updated_at` lebih baru dari waktu hapus. UUID yang diabaikan dikembalikan di `deleted_uuids`; hapus dari perangkat.\n\n**Batas paket:** proyek baru (atau yang dihidupkan lagi dari terhapus) ditolak kalau jumlah proyek aktif sudah mencapai `max_projects` paket. Request tetap 200; proyek yang ditolak ada di `rejected: [{client_uuid, reason: \"project_limit\"}]`, dan batasnya di `limits.max_projects` (null = tanpa batas). Proyek yang sudah ada di server selalu tersinkron. Simpan proyek yang ditolak di HP dan jangan kirim ulang sampai paket berubah.\n\n**Versi app:** kirim header `X-App-Build` (build number) dan `X-App-Platform`. Kalau admin menyalakan \"Tolak sinkron\" dan build < `min_build`, server menjawab **426** `app_update_required`: tampilkan layar Wajib Update dan jangan kirim ulang. Request tanpa `X-App-Build` (app versi lama) tetap diterima. Untuk request tanpa header itu, server mempertahankan `notesJson`, serta `info` dan `areaId` per area di `floorMaterialConfigJson`, yang tidak dikenal app lama (per id ruangan dan kunci area)."
           },
           "response": [
             {
@@ -2679,6 +2693,16 @@
                   {
                     "key": "Content-Type",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "X-App-Build",
+                    "value": "{{app_build}}",
+                    "description": "Build number app (versionCode). Kirim di semua request."
+                  },
+                  {
+                    "key": "X-App-Platform",
+                    "value": "android",
+                    "description": "android | ios | web"
                   }
                 ],
                 "url": {
@@ -2725,6 +2749,16 @@
                   {
                     "key": "Content-Type",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "X-App-Build",
+                    "value": "{{app_build}}",
+                    "description": "Build number app (versionCode). Kirim di semua request."
+                  },
+                  {
+                    "key": "X-App-Platform",
+                    "value": "android",
+                    "description": "android | ios | web"
                   }
                 ],
                 "url": {
@@ -2758,6 +2792,62 @@
                 }
               ],
               "body": "{\n  \"message\": \"Sinkronisasi proyek berhasil.\",\n  \"synced_count\": 0,\n  \"synced_uuids\": [],\n  \"deleted_uuids\": [\n    \"proj-7f3a9c2e\"\n  ],\n  \"synced_at\": \"2026-12-04T19:45:53+00:00\"\n}"
+            },
+            {
+              "name": "426 Upgrade Required - build di bawah min_build",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-App-Build",
+                    "value": "11",
+                    "description": "Build number app (versionCode). Kirim di semua request."
+                  },
+                  {
+                    "key": "X-App-Platform",
+                    "value": "android",
+                    "description": "android | ios | web"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/projects/sync",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "projects",
+                    "sync"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projects\": [\n    {\n      \"client_uuid\": \"proj-7f3a9c2e\",\n      \"name\": \"Renovasi Kamar Tidur\",\n      \"project_type\": \"singleRoom\",\n      \"default_unit\": \"m\",\n      \"default_height_m\": 3,\n      \"floors_count\": 1,\n      \"rooms_count\": 2,\n      \"total_area_m2\": 24.5,\n      \"estimated_budget_idr\": 15000000,\n      \"payload_json\": \"{\\\"rooms\\\":[{\\\"name\\\":\\\"Kamar 1\\\",\\\"length\\\":4,\\\"width\\\":3.5}]}\",\n      \"client_updated_at\": \"2026-12-04T19:45:50.986Z\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Upgrade Required",
+              "code": 426,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Versi aplikasi ini sudah terlalu lama. Update dulu supaya data proyekmu tidak hilang.\",\n  \"code\": \"app_update_required\",\n  \"min_build\": 12,\n  \"your_build\": 11,\n  \"update_url\": \"https://play.google.com/store/apps/details?id=id.sketyuk.app\"\n}"
             }
           ]
         },
@@ -2920,6 +3010,16 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-App-Build",
+                "value": "{{app_build}}",
+                "description": "Build number app (versionCode). Kirim di semua request."
+              },
+              {
+                "key": "X-App-Platform",
+                "value": "android",
+                "description": "android | ios | web"
               }
             ],
             "url": {
@@ -2941,7 +3041,7 @@
                 }
               }
             },
-            "description": "Upsert batch item Quick Calc (maks 200) berdasarkan `client_uuid`. Opsional `client_updated_at` per item; aturan tombstone sama dengan proyek."
+            "description": "Upsert batch item Quick Calc (maks 200) berdasarkan `client_uuid`. Opsional `client_updated_at` per item; aturan tombstone sama dengan proyek.\n\n**Versi app:** kirim header `X-App-Build` (build number) dan `X-App-Platform`. Kalau admin menyalakan \"Tolak sinkron\" dan build < `min_build`, server menjawab **426** `app_update_required`: tampilkan layar Wajib Update dan jangan kirim ulang. Request tanpa `X-App-Build` (app versi lama) tetap diterima."
           },
           "response": [
             {
@@ -2956,6 +3056,16 @@
                   {
                     "key": "Content-Type",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "X-App-Build",
+                    "value": "{{app_build}}",
+                    "description": "Build number app (versionCode). Kirim di semua request."
+                  },
+                  {
+                    "key": "X-App-Platform",
+                    "value": "android",
+                    "description": "android | ios | web"
                   }
                 ],
                 "url": {
@@ -2989,6 +3099,62 @@
                 }
               ],
               "body": "{\n  \"message\": \"Sinkronisasi Quick Calc berhasil.\",\n  \"synced_count\": 1,\n  \"deleted_uuids\": [],\n  \"synced_at\": \"2026-12-04T19:45:51+00:00\"\n}"
+            },
+            {
+              "name": "426 Upgrade Required - build di bawah min_build",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-App-Build",
+                    "value": "11",
+                    "description": "Build number app (versionCode). Kirim di semua request."
+                  },
+                  {
+                    "key": "X-App-Platform",
+                    "value": "android",
+                    "description": "android | ios | web"
+                  }
+                ],
+                "url": {
+                  "raw": "{{ruangin_api_url}}/quick-calc/sync",
+                  "host": [
+                    "{{ruangin_api_url}}"
+                  ],
+                  "path": [
+                    "quick-calc",
+                    "sync"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"client_uuid\": \"qc-51b8d0aa\",\n      \"client_project_uuid\": \"proj-7f3a9c2e\",\n      \"category\": \"cat_dinding\",\n      \"label\": \"Cat dinding kamar\",\n      \"input_mode\": \"dimensions\",\n      \"area_m2\": 42,\n      \"total_estimated_idr\": 1250000,\n      \"config_json\": \"{\\\"layers\\\":2}\",\n      \"summary_json\": \"{\\\"liters\\\":10.5}\",\n      \"client_created_at\": \"2026-12-04T19:45:51.592Z\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Upgrade Required",
+              "code": 426,
+              "_postman_previewlanguage": "json",
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Versi aplikasi ini sudah terlalu lama. Update dulu supaya data proyekmu tidak hilang.\",\n  \"code\": \"app_update_required\",\n  \"min_build\": 12,\n  \"your_build\": 11,\n  \"update_url\": \"https://play.google.com/store/apps/details?id=id.sketyuk.app\"\n}"
             }
           ]
         },

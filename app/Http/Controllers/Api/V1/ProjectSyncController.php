@@ -7,6 +7,8 @@ use App\Models\ActivityLog;
 use App\Models\Project;
 use App\Models\QuickCalcItem;
 use App\Models\User;
+use App\Services\AppVersionPolicy;
+use App\Services\ProjectPayloadGuard;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +21,10 @@ use Illuminate\Http\Request;
  * Deletes are soft (a tombstone with deleted_at). Delta pulls (?updated_after=...) return
  * tombstones too, so every device learns about a delete. A push of a record that was
  * deleted on the server is ignored unless the device edited it after the delete.
+ *
+ * Both sync writes sit behind the `app.build` middleware (426 for builds below
+ * min_build). Project pushes without X-App-Build come from apps that predate
+ * Kartu Ruangan and canvas notes, so ProjectPayloadGuard keeps those fields.
  */
 class ProjectSyncController extends Controller
 {
@@ -77,6 +83,8 @@ class ProjectSyncController extends Controller
         // Rejections ride on a 200 so the app does not treat them as a failed batch and retry forever.
         $maxProjects = $user->effectivePackage()?->max_projects;
         $liveCount = Project::where('user_id', $user->id)->count();
+        $appBuild = AppVersionPolicy::buildFrom($request);
+        $restored = 0;
 
         foreach ($validated['projects'] as $item) {
             $clientTime = ! empty($item['client_updated_at']) ? Carbon::parse($item['client_updated_at']) : $now;
@@ -98,6 +106,13 @@ class ProjectSyncController extends Controller
                 $liveCount++;
             }
 
+            $payload = $item['payload_json'] ?? null;
+            if ($appBuild === null && $project->exists) {
+                $kept = ProjectPayloadGuard::keepNewRoomData($project->payload_json, $payload);
+                $restored += $kept !== $payload ? 1 : 0;
+                $payload = $kept;
+            }
+
             $project->fill([
                 'name' => $item['name'],
                 'project_type' => $item['project_type'] ?? 'singleRoom',
@@ -107,7 +122,7 @@ class ProjectSyncController extends Controller
                 'rooms_count' => $item['rooms_count'] ?? 0,
                 'total_area_m2' => $item['total_area_m2'] ?? 0,
                 'estimated_budget_idr' => $item['estimated_budget_idr'] ?? 0,
-                'payload_json' => $item['payload_json'] ?? null,
+                'payload_json' => $payload,
                 'client_updated_at' => $clientTime,
                 'synced_at' => $now,
             ]);
@@ -121,7 +136,10 @@ class ProjectSyncController extends Controller
             action: 'project.synced',
             description: "{$user->name} menyinkronkan ".count($synced).' proyek dari aplikasi Mobile.',
             actor: $user,
-            properties: ['synced_count' => count($synced), 'skipped_deleted' => count($deleted), 'rejected_limit' => count($rejected)],
+            properties: [
+                'synced_count' => count($synced), 'skipped_deleted' => count($deleted), 'rejected_limit' => count($rejected),
+                'app_build' => $appBuild, 'room_data_restored' => $restored,
+            ],
         );
 
         return response()->json([

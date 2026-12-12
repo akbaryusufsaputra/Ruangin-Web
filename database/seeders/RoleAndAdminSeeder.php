@@ -26,7 +26,7 @@ class RoleAndAdminSeeder extends Seeder
                 ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
                 ...$crud('features'),
                 'module.transactions.index',
-                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
+                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish', 'module.app-version.index', 'module.app-version.edit',
                 ...$crud('content-items'),
                 ...$crud('feedback', ['index', 'edit', 'delete']),
                 ...$crud('pricebook'),
@@ -38,7 +38,7 @@ class RoleAndAdminSeeder extends Seeder
             'product-manager' => ['Product Manager', [
                 ...$crud('features'), ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
                 'module.transactions.index',
-                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish',
+                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish', 'module.app-version.index', 'module.app-version.edit',
                 ...$crud('content-items'), ...$crud('pricebook'), ...$crud('material-suggestions', ['index', 'edit']),
                 ...$crud('feedback', ['index', 'edit']),
                 'module.installations.index', 'module.analytics-events.index',

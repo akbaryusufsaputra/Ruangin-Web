@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AnalyticsEventController;
 use App\Http\Controllers\Admin\AppConfigController;
+use App\Http\Controllers\Admin\AppVersionController;
 use App\Http\Controllers\Admin\ContentItemController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FeatureController;
@@ -149,6 +150,10 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
             Route::get('/table', 'table')->name('table');
             Route::get('/{activityLog}', 'detail')->name('detail');
         });
+    Route::controller(AppVersionController::class)->prefix('app-version')->name('app-version.')->group(function () {
+        Route::get('/', 'index')->name('index')->middleware('has_access:module.app-version.index');
+        Route::put('/', 'update')->name('update')->middleware('has_access:module.app-version.edit');
+    });
     Route::controller(WhatsappSettingController::class)->prefix('whatsapp-settings')->name('whatsapp-settings.')->group(function () {
         Route::get('/', 'index')->name('index')->middleware('has_access:module.whatsapp-settings.index');
         Route::put('/', 'update')->name('update')->middleware('has_access:module.whatsapp-settings.edit');

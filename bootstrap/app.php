@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureAppBuildSupported;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\HasAccess;
 use Illuminate\Foundation\Application;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'active' => \App\Http\Middleware\EnsureUserIsActive::class,
             'has_access' => HasAccess::class,
+            'app.build' => EnsureAppBuildSupported::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
