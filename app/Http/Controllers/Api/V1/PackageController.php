@@ -19,6 +19,7 @@ class PackageController extends Controller
         $packages = Package::query()
             ->with('entitledFeatures')
             ->where('is_active', true)
+            ->listedForSale()
             // Lifetime Founder closes for good once its slots are sold.
             ->when($founder['sold_out'], fn ($q) => $q->where('code', '!=', FounderSlots::PACKAGE_CODE))
             ->orderBy('sort_order')

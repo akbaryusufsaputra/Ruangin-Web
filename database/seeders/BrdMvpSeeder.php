@@ -104,12 +104,32 @@ class BrdMvpSeeder extends Seeder
             ]
         );
 
-        // Map every feature to the full Pro packages; Lifetime also gets the Founder extras.
+        // Closed-beta testers: lifetime Pro given by an admin, never sold.
+        Package::updateOrCreate(
+            ['code' => Package::SAHABAT_SKET_CODE],
+            [
+                'product_type' => Package::ADMIN_GIFT_TYPE,
+                'store_product_id' => null,
+                'name' => 'Sahabat Sket',
+                'price_idr' => 0,
+                'price_label' => 'Hadiah (tidak dijual)',
+                'duration_days' => null,
+                'is_pro' => true,
+                'description' => 'Untuk tester Closed Beta: Pro selamanya plus Bantuan Prioritas lewat WhatsApp. Hanya diberikan admin.',
+                'features' => ['Akses Penuh Sketyuk Pro Selamanya', 'Bantuan Prioritas via WhatsApp'],
+                'is_active' => true,
+                'sort_order' => 7,
+            ]
+        );
+
+        // Map every feature to the full Pro packages; the lifetime ones also get the priority extras.
         $proFeatureIds = array_values(array_diff_key($featureIdsByCode, array_flip($lifetimeOnly)));
         foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly'] as $proCode) {
             Package::where('code', $proCode)->first()?->entitledFeatures()->sync($proFeatureIds);
         }
-        Package::where('code', 'ruangin_pro_lifetime')->first()?->entitledFeatures()->sync(array_values($featureIdsByCode));
+        foreach (['ruangin_pro_lifetime', Package::SAHABAT_SKET_CODE] as $lifetimeCode) {
+            Package::where('code', $lifetimeCode)->first()?->entitledFeatures()->sync(array_values($featureIdsByCode));
+        }
 
         // Map contractor specialist features to quick_calc_unlock
         $quickCalcUnlock->entitledFeatures()->sync([

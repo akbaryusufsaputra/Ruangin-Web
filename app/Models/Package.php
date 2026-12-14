@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasDatatable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -77,7 +78,20 @@ class Package extends Model
             'one_time_unlock' => 'One-Time Unlock (Fitur Khusus)',
             'subscription' => 'Langganan (Bulanan / Tahunan)',
             'lifetime' => 'Lifetime (Sekali Bayar)',
+            self::ADMIN_GIFT_TYPE => 'Hadiah Admin (Tidak Dijual)',
         ];
+    }
+
+    /** Given only by an admin (Users → Ubah Paket), never sold or listed publicly. */
+    public const ADMIN_GIFT_TYPE = 'admin_gift';
+
+    /** "Sahabat Sket": lifetime Pro + Bantuan Prioritas for the closed-beta testers. */
+    public const SAHABAT_SKET_CODE = 'sahabat_sket';
+
+    /** Packages shown in the app catalog and on the landing page. */
+    public function scopeListedForSale(Builder $query): Builder
+    {
+        return $query->where('product_type', '!=', self::ADMIN_GIFT_TYPE);
     }
 
     public function isLifetime(): bool

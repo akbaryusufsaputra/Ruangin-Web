@@ -18,6 +18,7 @@ class LandingController extends Controller
     {
         $packages = Package::query()
             ->where('is_active', true)
+            ->listedForSale()
             ->when(FounderSlots::soldOut(), fn ($q) => $q->where('code', '!=', FounderSlots::PACKAGE_CODE))
             ->orderBy('sort_order')
             ->get(['code', 'product_type', 'name', 'price_idr', 'price_label', 'duration_days', 'is_pro', 'description', 'features'])

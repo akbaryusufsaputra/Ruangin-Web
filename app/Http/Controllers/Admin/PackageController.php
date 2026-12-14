@@ -17,7 +17,7 @@ use Inertia\Response;
 class PackageController extends Controller
 {
     /** Codes the mobile app depends on: never renamed or deleted. */
-    public const CORE_CODES = ['free', 'pro_pass_2d', 'quick_calc_unlock', 'ruangin_pro_monthly', 'ruangin_pro_yearly', 'ruangin_pro_lifetime'];
+    public const CORE_CODES = ['free', 'pro_pass_2d', 'quick_calc_unlock', 'ruangin_pro_monthly', 'ruangin_pro_yearly', 'ruangin_pro_lifetime', Package::SAHABAT_SKET_CODE];
 
     private function breadcrumbs(array $extra = []): array
     {
