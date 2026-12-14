@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AhspController;
 use App\Http\Controllers\Api\V1\AppConfigAndTelemetryController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\FeedbackController;
@@ -43,6 +44,11 @@ Route::prefix('v1')->group(function (): void {
 
         // Master Pricebook Sync
         Route::get('/pricebook', [PricebookController::class, 'index']);
+
+        // AHSP per daerah: regions, published AHSP libraries, published HSPK price lists
+        Route::get('/regions', [AhspController::class, 'regions']);
+        Route::get('/ahsp', [AhspController::class, 'libraries']);
+        Route::get('/price-lists', [AhspController::class, 'priceLists']);
 
         // Projects & Quick Calc Sync
         Route::get('/projects', [ProjectSyncController::class, 'index']);

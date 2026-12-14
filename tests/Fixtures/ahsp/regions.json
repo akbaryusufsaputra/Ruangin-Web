@@ -1,0 +1,8 @@
+{
+  "regions": [
+    {"code": "32", "name": "Jawa Barat", "level": "province", "parent_code": null},
+    {"code": "32.73", "name": "Kota Bandung", "level": "city", "parent_code": "32"},
+    {"code": "32.04", "name": "Kabupaten Bandung", "level": "city", "parent_code": "32"},
+    {"code": "", "name": "Tanpa kode", "level": "city", "parent_code": "32"}
+  ]
+}

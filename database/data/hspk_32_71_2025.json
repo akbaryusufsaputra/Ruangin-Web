@@ -1,0 +1,64 @@
+{
+ "name": "HSPK Kota Bogor 2025 (upah saja)",
+ "region_code": "32.71",
+ "year": 2025,
+ "source": "Keputusan Wali Kota Bogor Nomor 900.1/Kep.213-BKAD/2024 (26 Juli 2024) tentang Standar Harga Satuan Jasa Pemerintah Daerah Kota Bogor Tahun Anggaran 2025, Lampiran 1.14.5 Upah Harian Tenaga Kerja Konstruksi - https://ppid.kotabogor.go.id/asset/images/web/files/PERWALISHSJASATA2025-1.pdf. HANYA UPAH: standar harga bahan bangunan Kota Bogor tidak ditemukan dalam dokumen resmi yang terbit online.",
+ "entries": [
+  {
+   "price_key": "labor.pekerja",
+   "label": "Pekerja",
+   "unit": "OH",
+   "price_idr": 179809,
+   "doc_ref": "Tabel 1.14.5 no.17 'Upah Harian Tenaga Kerja konstruksi Pekerja' Orang/Hari 179.809, hal. PDF 84",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_batu",
+   "label": "Tukang batu",
+   "unit": "OH",
+   "price_idr": 206781,
+   "doc_ref": "Tabel 1.14.5 no.7 'Tukang Batu' Orang/Hari 206.781, hal. PDF 83",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_kayu",
+   "label": "Tukang kayu",
+   "unit": "OH",
+   "price_idr": 206781,
+   "doc_ref": "Tabel 1.14.5 no.8 'Tukang Kayu' Orang/Hari 206.781, hal. PDF 83",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_besi",
+   "label": "Tukang besi",
+   "unit": "OH",
+   "price_idr": 206781,
+   "doc_ref": "Tabel 1.14.5 no.9 'Tukang Besi/Baja' Orang/Hari 206.781, hal. PDF 83",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_cat",
+   "label": "Tukang cat",
+   "unit": "OH",
+   "price_idr": 206781,
+   "doc_ref": "Tabel 1.14.5 no.11 'Tukang Cat' Orang/Hari 206.781, hal. PDF 83",
+   "derived": false
+  },
+  {
+   "price_key": "labor.kepala_tukang",
+   "label": "Kepala tukang",
+   "unit": "OH",
+   "price_idr": 215771,
+   "doc_ref": "Tabel 1.14.5 no.2 'Kepala Tukang Batu' Orang/Hari 215.771 (sama untuk Kepala Tukang Kayu/Besi/Cat), hal. PDF 83",
+   "derived": false
+  },
+  {
+   "price_key": "labor.mandor",
+   "label": "Mandor",
+   "unit": "OH",
+   "price_idr": 224762,
+   "doc_ref": "Tabel 1.14.5 no.1 'Mandor' Orang/Hari 224.762, hal. PDF 83",
+   "derived": false
+  }
+ ]
+}

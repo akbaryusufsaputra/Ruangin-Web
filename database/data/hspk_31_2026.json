@@ -1,0 +1,397 @@
+{
+ "name": "Harga Dasar DKI Jakarta 2026 (Bangun Jakarta)",
+ "region_code": "31",
+ "year": 2026,
+ "source": "Bangun Jakarta, Dinas Cipta Karya, Tata Ruang dan Pertanahan DKI (https://dcktrp.jakarta.go.id/bangunjakarta/hsp), dasar SE Dirjen Bina Konstruksi 47/SE/Dk/2026, diambil 19 Nov 2026 (file user HSP_DKI_Jakarta_per_jenis_2026-11-19.xlsx)",
+ "entries": [
+  {
+   "price_key": "semen_pc_50kg",
+   "label": "Semen PC 50 kg",
+   "unit": "sak",
+   "price_idr": 75000,
+   "doc_ref": "Semen Portland [kg] Rp1.500",
+   "derived": true,
+   "note": "per kg × 50"
+  },
+  {
+   "price_key": "pasir_pasang",
+   "label": "Pasir Pasang",
+   "unit": "m³",
+   "price_idr": 450000,
+   "doc_ref": "Pasir Pasang [m³] Rp450.000",
+   "derived": false
+  },
+  {
+   "price_key": "pasir_beton_m3",
+   "label": "Pasir beton",
+   "unit": "m3",
+   "price_idr": 300000,
+   "doc_ref": "Pasir Beton [m³] Rp300.000",
+   "derived": false
+  },
+  {
+   "price_key": "batu_split_m3",
+   "label": "Kerikil / batu pecah",
+   "unit": "m3",
+   "price_idr": 350000,
+   "doc_ref": "Batu Pecah / Batu Split / Kerikil [m³] Rp350.000",
+   "derived": false
+  },
+  {
+   "price_key": "bata_merah",
+   "label": "Bata Merah",
+   "unit": "buah",
+   "price_idr": 600,
+   "doc_ref": "Bata Merah [buah] Rp600",
+   "derived": false
+  },
+  {
+   "price_key": "batako",
+   "label": "Batako",
+   "unit": "buah",
+   "price_idr": 1800,
+   "doc_ref": "Batako [buah] Rp1.800",
+   "derived": false
+  },
+  {
+   "price_key": "bata_ringan_10cm_bh",
+   "label": "Bata ringan 10 cm",
+   "unit": "buah",
+   "price_idr": 7300,
+   "doc_ref": "Bata Ringan Tebal 10 cm [buah] Rp7.300",
+   "derived": false
+  },
+  {
+   "price_key": "bata_ringan_7_5cm_bh",
+   "label": "Bata ringan 7,5 cm",
+   "unit": "buah",
+   "price_idr": 5500,
+   "doc_ref": "Bata Ringan Tebal 7.5 cm [buah] Rp5.500",
+   "derived": false
+  },
+  {
+   "price_key": "mortar_hebel_40kg",
+   "label": "Semen Mortar Perekat Hebel 40 kg",
+   "unit": "sak",
+   "price_idr": 100000,
+   "doc_ref": "Mortar Instan / Semen Instan Perekat Bata Ringan [kg] Rp2.500",
+   "derived": true,
+   "note": "per kg × 40"
+  },
+  {
+   "price_key": "air_kerja_l",
+   "label": "Air kerja",
+   "unit": "liter",
+   "price_idr": 400,
+   "doc_ref": "Air Bersih [Liter] Rp400",
+   "derived": false
+  },
+  {
+   "price_key": "besi_beton_kg",
+   "label": "Besi beton",
+   "unit": "kg",
+   "price_idr": 11400,
+   "doc_ref": "Besi Beton Polos diameter <12 mm [kg] Rp11.400",
+   "derived": false,
+   "note": "ulir <12 mm: 10.800"
+  },
+  {
+   "price_key": "kawat_beton_kg",
+   "label": "Kawat beton",
+   "unit": "kg",
+   "price_idr": 25000,
+   "doc_ref": "Kawat Tali Beton / Bendrat [kg] Rp25.000",
+   "derived": false
+  },
+  {
+   "price_key": "kawat_las_kg",
+   "label": "Kawat las",
+   "unit": "kg",
+   "price_idr": 50000,
+   "doc_ref": "Kawat Las Listrik [kg] Rp50.000",
+   "derived": false
+  },
+  {
+   "price_key": "paku_biasa_kg",
+   "label": "Paku biasa",
+   "unit": "kg",
+   "price_idr": 28000,
+   "doc_ref": "Paku Biasa [kg] Rp28.000",
+   "derived": false
+  },
+  {
+   "price_key": "paku_bekisting_kg",
+   "label": "Paku 5-12 cm",
+   "unit": "kg",
+   "price_idr": 20000,
+   "doc_ref": "Paku 5 s/d 12 cm [kg] Rp20.000",
+   "derived": false
+  },
+  {
+   "price_key": "paku_tripleks_kg",
+   "label": "Paku tripleks",
+   "unit": "kg",
+   "price_idr": 28000,
+   "doc_ref": "Paku Triplek / Paku Plywood [kg] Rp28.000",
+   "derived": false
+  },
+  {
+   "price_key": "paku_sekrup_kg",
+   "label": "Paku sekrup",
+   "unit": "kg",
+   "price_idr": 56900,
+   "doc_ref": "Paku Sekrup [kg] Rp56.900",
+   "derived": false
+  },
+  {
+   "price_key": "minyak_bekisting_l",
+   "label": "Minyak bekisting",
+   "unit": "liter",
+   "price_idr": 80000,
+   "doc_ref": "Minyak bekisting / Mould Oil / Pelumas Bekisting [Liter] Rp80.000",
+   "derived": false
+  },
+  {
+   "price_key": "multiplek_12mm_lbr",
+   "label": "Multiplek 12 mm",
+   "unit": "lembar",
+   "price_idr": 160000,
+   "doc_ref": "Triplek / Plywood tebal 12 mm [Lembar] Rp160.000",
+   "derived": false
+  },
+  {
+   "price_key": "balok_kayu_6x12_4m",
+   "label": "Balok kayu 6x12 4 m (kelas II)",
+   "unit": "batang",
+   "price_idr": 288000,
+   "doc_ref": "Balok Kayu Kelas II [m³] Rp10.000.000",
+   "derived": true,
+   "note": "per m³ × 0,0288 (6/12 × 4 m)"
+  },
+  {
+   "price_key": "dolken_4m",
+   "label": "Dolken kayu 8-10 cm 4 m",
+   "unit": "batang",
+   "price_idr": 16000,
+   "doc_ref": "Dolken kayu dia. 8- 10/400 cm [Batang] Rp16.000",
+   "derived": false
+  },
+  {
+   "price_key": "cat_tembok_interior_kg",
+   "label": "Cat tembok interior",
+   "unit": "kg",
+   "price_idr": 36000,
+   "doc_ref": "Cat Tembok Interior [kg] Rp36.000",
+   "derived": false
+  },
+  {
+   "price_key": "cat_tembok_eksterior_kg",
+   "label": "Cat tembok eksterior",
+   "unit": "kg",
+   "price_idr": 195000,
+   "doc_ref": "Cat Tembok Eksterior [kg] Rp195.000",
+   "derived": false
+  },
+  {
+   "price_key": "cat_dasar_tembok_kg",
+   "label": "Cat dasar tembok",
+   "unit": "kg",
+   "price_idr": 86250,
+   "doc_ref": "Cat dasar tembok interior / wall sealer interior [kg] Rp86.250",
+   "derived": false
+  },
+  {
+   "price_key": "keramik_dinding_m2",
+   "label": "Keramik dinding",
+   "unit": "m2",
+   "price_idr": 100000,
+   "doc_ref": "Keramik Dinding uk. 20 x 20 cm Polished [buah] Rp4.000",
+   "derived": true,
+   "note": "per buah × 25 (20x20)"
+  },
+  {
+   "price_key": "keramik_30x30_m2",
+   "label": "Keramik 30x30",
+   "unit": "m2",
+   "price_idr": 53333,
+   "doc_ref": "Keramik Lantai uk. 30 x 30 cm Polished [buah] Rp4.800",
+   "derived": true,
+   "note": "per buah ÷ 0,09 m²; unpolished 7.000/bh"
+  },
+  {
+   "price_key": "keramik_40x40_m2",
+   "label": "Keramik 40x40",
+   "unit": "m2",
+   "price_idr": 68125,
+   "doc_ref": "Keramik Lantai uk. 40 x 40 cm Polished [buah] Rp10.900",
+   "derived": true,
+   "note": "per buah ÷ 0,16 m²"
+  },
+  {
+   "price_key": "keramik_50x50_m2",
+   "label": "Keramik 50x50",
+   "unit": "m2",
+   "price_idr": 75000,
+   "doc_ref": "Keramik Lantai uk. 50 x 50 cm Polished [buah] Rp18.750",
+   "derived": true,
+   "note": "per buah × 4"
+  },
+  {
+   "price_key": "granit_60x60_dus",
+   "label": "Granit Lantai 60x60 cm (1.44 m²)",
+   "unit": "dus",
+   "price_idr": 303200,
+   "doc_ref": "Homogeneous Tile uk. 60 x 60 cm Polished [buah] Rp75.800",
+   "derived": true,
+   "note": "per buah × 4 (1 dus = 4 keping)"
+  },
+  {
+   "price_key": "granit_30x60_m2",
+   "label": "Granit 30x60",
+   "unit": "m2",
+   "price_idr": 138889,
+   "doc_ref": "Homogeneous Tile uk. 30 x 60 cm Polished [buah] Rp25.000",
+   "derived": true,
+   "note": "per buah ÷ 0,18 m²"
+  },
+  {
+   "price_key": "nat_keramik_1kg",
+   "label": "Pengisi Nat Keramik 1 kg",
+   "unit": "bungkus",
+   "price_idr": 20000,
+   "doc_ref": "Semen Warna / Mortar Instan Pengisi Nat Keramik (Tile Grout) [kg] Rp20.000",
+   "derived": false
+  },
+  {
+   "price_key": "gypsum_9mm_lbr",
+   "label": "Papan gypsum 9 mm 120x240",
+   "unit": "lembar",
+   "price_idr": 75000,
+   "doc_ref": "Papan gypsum / Gypsum board tebal 9 mm [Lembar] Rp75.000",
+   "derived": false
+  },
+  {
+   "price_key": "plafon_grc_120x240",
+   "label": "Plafon GRC 4 mm 120x240",
+   "unit": "lembar",
+   "price_idr": 75000,
+   "doc_ref": "Plafon Serat Semen / GRC Tebal 4 mm Termasuk Alat Pasang [Lembar] Rp75.000",
+   "derived": false
+  },
+  {
+   "price_key": "hollow_4x4_4m",
+   "label": "Hollow Galvalum 4x4 cm (4m)",
+   "unit": "batang",
+   "price_idr": 196400,
+   "doc_ref": "Besi Hollow Galvanis 40 mm x 40 mm [m′] Rp49.100",
+   "derived": true,
+   "note": "per m′ × 4"
+  },
+  {
+   "price_key": "baja_ringan_c75_6m",
+   "label": "Kanal C75 Baja Ringan 0.75mm (6m)",
+   "unit": "batang",
+   "price_idr": 100000,
+   "doc_ref": "Baja Ringan Canai Dingin C75 tebal 0.75 mm [Batang] Rp100.000",
+   "derived": false,
+   "note": "tebal 1 mm: 200.000/btg"
+  },
+  {
+   "price_key": "spandek_m2",
+   "label": "Atap spandek 0,4 mm",
+   "unit": "m2",
+   "price_idr": 125500,
+   "doc_ref": "Atap Spandek / Atap Metal Menerus / Genteng Metal [m²] Rp125.500",
+   "derived": false
+  },
+  {
+   "price_key": "genteng_metal_m2",
+   "label": "Genteng metal",
+   "unit": "m2",
+   "price_idr": 40000,
+   "doc_ref": "Genteng Metal / Atap Metal Lembaran [m²] Rp40.000",
+   "derived": false
+  },
+  {
+   "price_key": "genteng_beton_bh",
+   "label": "Genteng beton",
+   "unit": "buah",
+   "price_idr": 11000,
+   "doc_ref": "Genteng Beton [buah] Rp11.000",
+   "derived": false
+  },
+  {
+   "price_key": "genteng_keramik_bh",
+   "label": "Genteng keramik glazur",
+   "unit": "buah",
+   "price_idr": 17400,
+   "doc_ref": "Genteng Keramik / Genteng Kodok Glazur [buah] Rp17.400",
+   "derived": false
+  },
+  {
+   "price_key": "atap_upvc_86x1190_lbr",
+   "label": "Atap uPVC 86 x 1190 cm",
+   "unit": "lembar",
+   "price_idr": 594000,
+   "doc_ref": "Atap uPVC [Lembar] Rp594.000",
+   "derived": false,
+   "note": "ukuran lembar tidak disebut"
+  },
+  {
+   "price_key": "labor.pekerja",
+   "label": "Pekerja",
+   "unit": "OH",
+   "price_idr": 229195,
+   "doc_ref": "Pekerja [OH] Rp229.195",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_batu",
+   "label": "Tukang batu",
+   "unit": "OH",
+   "price_idr": 241112,
+   "doc_ref": "Tukang batu/tembok [OH] Rp241.112",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_kayu",
+   "label": "Tukang kayu",
+   "unit": "OH",
+   "price_idr": 241112,
+   "doc_ref": "Tukang kayu [OH] Rp241.112",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_besi",
+   "label": "Tukang besi",
+   "unit": "OH",
+   "price_idr": 241112,
+   "doc_ref": "Tukang besi/besi beton [OH] Rp241.112",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_cat",
+   "label": "Tukang cat",
+   "unit": "OH",
+   "price_idr": 241112,
+   "doc_ref": "Tukang cat/pelitur [OH] Rp241.112",
+   "derived": false
+  },
+  {
+   "price_key": "labor.kepala_tukang",
+   "label": "Kepala tukang",
+   "unit": "OH",
+   "price_idr": 262029,
+   "doc_ref": "Kepala tukang [OH] Rp262.029",
+   "derived": false
+  },
+  {
+   "price_key": "labor.mandor",
+   "label": "Mandor",
+   "unit": "OH",
+   "price_idr": 277239,
+   "doc_ref": "Mandor [OH] Rp277.239",
+   "derived": false
+  }
+ ]
+}

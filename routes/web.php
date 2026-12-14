@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AhspLibraryController;
 use App\Http\Controllers\Admin\AnalyticsEventController;
 use App\Http\Controllers\Admin\AppConfigController;
 use App\Http\Controllers\Admin\AppVersionController;
@@ -13,6 +14,8 @@ use App\Http\Controllers\Admin\MobileUserController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\MaterialSuggestionController;
 use App\Http\Controllers\Admin\PricebookEntryController;
+use App\Http\Controllers\Admin\PriceListController;
+use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\RoleController;
@@ -127,6 +130,40 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
     Route::get('projects/{project}', [ProjectController::class, 'show'])->name('projects.show')
         ->middleware('has_access:module.projects.index');
     $crud('pricebook', PricebookEntryController::class, 'pricebook', 'pricebookEntry');
+
+    // AHSP per daerah: regions, AHSP libraries, HSPK price lists (published = frozen)
+    $crud('regions', RegionController::class, 'regions', 'region', ['index']);
+    Route::post('regions/{region}/toggle-active', [RegionController::class, 'toggleActive'])->name('regions.toggle-active')
+        ->middleware('has_access:module.regions.edit');
+
+    $crud('ahsp', AhspLibraryController::class, 'ahsp', 'ahspLibrary');
+    Route::controller(AhspLibraryController::class)->prefix('ahsp/{ahspLibrary}')->name('ahsp.')->group(function () {
+        Route::middleware('has_access:module.ahsp.edit')->group(function () {
+            Route::post('/items', 'storeItem')->name('items.store');
+            Route::put('/items/{item}', 'updateItem')->name('items.update');
+            Route::delete('/items/{item}', 'destroyItem')->name('items.destroy');
+            Route::post('/import/preview', 'importPreview')->name('import.preview');
+            Route::post('/import', 'import')->name('import');
+            Route::post('/toggle-active', 'toggleActive')->name('toggle-active');
+        });
+        Route::post('/publish', 'publish')->name('publish')->middleware('has_access:module.ahsp.publish');
+        Route::post('/new-version', 'newVersion')->name('new-version')->middleware('has_access:module.ahsp.create');
+    });
+
+    $crud('price-lists', PriceListController::class, 'price-lists', 'priceList');
+    Route::controller(PriceListController::class)->prefix('price-lists/{priceList}')->name('price-lists.')->group(function () {
+        Route::middleware('has_access:module.price-lists.edit')->group(function () {
+            Route::post('/entries', 'storeEntry')->name('entries.store');
+            Route::put('/entries/{entry}', 'updateEntry')->name('entries.update');
+            Route::delete('/entries/{entry}', 'destroyEntry')->name('entries.destroy');
+            Route::post('/import/preview', 'importPreview')->name('import.preview');
+            Route::post('/import', 'import')->name('import');
+            Route::post('/toggle-active', 'toggleActive')->name('toggle-active');
+        });
+        Route::post('/publish', 'publish')->name('publish')->middleware('has_access:module.price-lists.publish');
+        Route::post('/duplicate', 'duplicate')->name('duplicate')->middleware('has_access:module.price-lists.create');
+    });
+
     $crud('material-suggestions', MaterialSuggestionController::class, 'material-suggestions', 'materialSuggestion', ['index']);
     Route::controller(MaterialSuggestionController::class)->prefix('material-suggestions')->name('material-suggestions.')->group(function () {
         Route::get('/{materialSuggestion}', 'show')->name('show')->middleware('has_access:module.material-suggestions.index');

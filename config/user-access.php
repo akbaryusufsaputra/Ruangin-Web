@@ -76,6 +76,18 @@ return [
                     ['label' => 'Menu Usulan Material', 'value' => 'module.material-suggestions.index'],
                     ['label' => 'Setujui / Tolak Usulan Material', 'value' => 'module.material-suggestions.edit'],
                 ]],
+                ['module' => 'Wilayah', 'activities' => [
+                    ['label' => 'Menu Wilayah', 'value' => 'module.regions.index'],
+                    ['label' => 'Aktif / Nonaktifkan Wilayah', 'value' => 'module.regions.edit'],
+                ]],
+                ['module' => 'Pustaka AHSP', 'activities' => [
+                    ...$crud('ahsp', 'Pustaka AHSP'),
+                    ['label' => 'Terbitkan Pustaka AHSP', 'value' => 'module.ahsp.publish'],
+                ]],
+                ['module' => 'Daftar Harga (HSPK)', 'activities' => [
+                    ...$crud('price-lists', 'Daftar Harga'),
+                    ['label' => 'Terbitkan Daftar Harga', 'value' => 'module.price-lists.publish'],
+                ]],
             ],
         ],
         [

@@ -12,6 +12,9 @@ class DatabaseSeeder extends Seeder
             RoleAndAdminSeeder::class,
             MasterPackageAndPricebookSeeder::class,
             BrdMvpSeeder::class,
+            RegionSeeder::class,
+            AhspNasionalSeeder::class,
+            HspkSeeder::class,
         ]);
     }
 }

@@ -1,0 +1,35 @@
+{
+  "code": "PUPR-8-2023",
+  "name": "AHSP Permen PUPR 8/2023",
+  "region_code": null,
+  "year": 2023,
+  "version": 1,
+  "overhead_pct": 10.0,
+  "is_active": true,
+  "items": [
+    {
+      "code": "A.4.4.1.10",
+      "name": "Pemasangan 1 m² dinding bata merah tebal ½ bata, campuran 1SP:4PP",
+      "unit": "m2",
+      "work_keys": ["wall.red_brick"],
+      "overhead_pct": null,
+      "source": "Permen PUPR 8/2023 Lamp. IV hal. 120",
+      "verified": true,
+      "components": [
+        {"kind": "material", "name": "Bata merah", "unit": "buah", "coefficient": 70.0, "price_key": "bata_merah", "price_factor": 1.0},
+        {"kind": "material", "name": "Semen portland", "unit": "kg", "coefficient": 11.5, "price_key": "semen_pc_50kg", "price_factor": 0.02},
+        {"kind": "labor", "name": "Pekerja", "unit": "OH", "coefficient": 0.3, "price_key": "labor.pekerja", "price_factor": 1.0}
+      ]
+    },
+    {
+      "code": "A.4.4.2.1",
+      "name": "Pemasangan 1 m² plesteran 1SP:4PP tebal 15 mm",
+      "unit": "m2",
+      "work_keys": ["wall.plaster", "not.a.key"],
+      "verified": false,
+      "components": [
+        {"kind": "labor", "name": "Tukang batu", "unit": "OH", "coefficient": 0.15, "price_key": "labor.tukang_batu"}
+      ]
+    }
+  ]
+}

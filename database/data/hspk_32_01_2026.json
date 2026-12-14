@@ -1,0 +1,434 @@
+{
+ "name": "HSPK Kabupaten Bogor 2026",
+ "region_code": "32.01",
+ "year": 2026,
+ "source": "Peraturan Bupati Bogor Nomor 17 Tahun 2025 tentang Standar Harga Satuan Pemerintah Daerah Kabupaten Bogor Tahun Anggaran 2026 (ditetapkan 3 Juli 2025), Lampiran bahan bangunan & IV. Standar Upah - https://peraturan.bpk.go.id/Details/325798/perbup-kab-bogor-no-17-tahun-2025 (PDF: https://peraturan.bpk.go.id/Download/387546/Perbup%20Bogor%20Nomor%2017%20Tahun%202025.pdf)",
+ "entries": [
+  {
+   "price_key": "labor.pekerja",
+   "label": "Pekerja",
+   "unit": "OH",
+   "price_idr": 195088,
+   "doc_ref": "IV. Standar Upah no.17 'Pekerja' Rp195.088/orang/hari, hal. PDF 617 (hal. lampiran 353)",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_batu",
+   "label": "Tukang batu",
+   "unit": "OH",
+   "price_idr": 219818,
+   "doc_ref": "IV. Standar Upah no.7 'Tukang Batu' Rp219.818, hal. PDF 617 (hal. lampiran 353)",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_kayu",
+   "label": "Tukang kayu",
+   "unit": "OH",
+   "price_idr": 219818,
+   "doc_ref": "IV. Standar Upah no.8 'Tukang Kayu' Rp219.818, hal. PDF 617 (hal. lampiran 353)",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_besi",
+   "label": "Tukang besi",
+   "unit": "OH",
+   "price_idr": 219818,
+   "doc_ref": "IV. Standar Upah no.9 'Tukang Besi/Baja' Rp219.818, hal. PDF 617 (hal. lampiran 353)",
+   "derived": false
+  },
+  {
+   "price_key": "labor.tukang_cat",
+   "label": "Tukang cat",
+   "unit": "OH",
+   "price_idr": 219818,
+   "doc_ref": "IV. Standar Upah no.11 'Tukang Cat' Rp219.818, hal. PDF 617 (hal. lampiran 353)",
+   "derived": false
+  },
+  {
+   "price_key": "labor.kepala_tukang",
+   "label": "Kepala tukang",
+   "unit": "OH",
+   "price_idr": 256454,
+   "doc_ref": "IV. Standar Upah no.2 'Kepala Tukang Batu' Rp256.454 (sama untuk Kepala Tukang Kayu/Besi/Cat), hal. PDF 617 (hal. lampiran 353)",
+   "derived": false
+  },
+  {
+   "price_key": "labor.mandor",
+   "label": "Mandor",
+   "unit": "OH",
+   "price_idr": 302250,
+   "doc_ref": "IV. Standar Upah no.1 'Mandor' Rp302.250, hal. PDF 617 (hal. lampiran 353)",
+   "derived": false
+  },
+  {
+   "price_key": "semen_pc_50kg",
+   "label": "Semen PC 50 kg",
+   "unit": "sak",
+   "price_idr": 77400,
+   "doc_ref": "C. Semen: 'Semen | 50 kg | Gresik SGC' Zak 77.400, hal. PDF 347 (hal. lampiran 83)",
+   "derived": false,
+   "note": "Merek lain di dokumen: Garuda 75.900, Merah Putih 76.800, Holcim 78.700 per zak 50 kg."
+  },
+  {
+   "price_key": "pasir_pasang",
+   "label": "Pasir Pasang",
+   "unit": "m³",
+   "price_idr": 382000,
+   "doc_ref": "'Pasir | Pasang' M3 382.000, hal. PDF 344 (hal. lampiran 80)",
+   "derived": false
+  },
+  {
+   "price_key": "pasir_beton_m3",
+   "label": "Pasir beton",
+   "unit": "m3",
+   "price_idr": 390300,
+   "doc_ref": "'Pasir | Beton' M3 390.300, hal. PDF 344 (hal. lampiran 80)",
+   "derived": false
+  },
+  {
+   "price_key": "batu_split_m3",
+   "label": "Kerikil / batu pecah",
+   "unit": "m3",
+   "price_idr": 402400,
+   "doc_ref": "'Kerikil | Kerikil' M3 402.400, hal. PDF 344 (hal. lampiran 80)",
+   "derived": false,
+   "note": "Batu pecah/split di dokumen hanya harga di quarry per ton (85.600-103.100/ton), tidak dipakai."
+  },
+  {
+   "price_key": "air_kerja_l",
+   "label": "Air kerja",
+   "unit": "liter",
+   "price_idr": 650,
+   "doc_ref": "'Air | Bersih, Tidak berbau' Liter 650, hal. PDF 345 (hal. lampiran 81)",
+   "derived": false
+  },
+  {
+   "price_key": "bata_merah",
+   "label": "Bata Merah",
+   "unit": "buah",
+   "price_idr": 900,
+   "doc_ref": "B. Batu Bata: 'Bata merah | Ukuran 5 cm x 15 cm x 22 cm' Buah 900, hal. PDF 345 (hal. lampiran 81)",
+   "derived": false
+  },
+  {
+   "price_key": "bata_ringan_10cm_bh",
+   "label": "Bata ringan 10 cm",
+   "unit": "buah",
+   "price_idr": 12100,
+   "doc_ref": "'Bata Ringan | Ukuran 10 cm x 20 cm x 60 cm' Buah 12.100, hal. PDF 345 (hal. lampiran 81)",
+   "derived": false
+  },
+  {
+   "price_key": "bata_ringan_7_5cm_bh",
+   "label": "Bata ringan 7,5 cm",
+   "unit": "buah",
+   "price_idr": 11200,
+   "doc_ref": "'Bata Ringan | Ukuran 7,5 cm x 20 cm x 60 cm' Buah 11.200, hal. PDF 345 (hal. lampiran 81)",
+   "derived": false
+  },
+  {
+   "price_key": "batako",
+   "label": "Batako",
+   "unit": "buah",
+   "price_idr": 4100,
+   "doc_ref": "'Batako Besar | Ukuran 8 cm x 20 cm x 30 cm' Buah 4.100, hal. PDF 345 (hal. lampiran 81)",
+   "derived": false,
+   "note": "Ukuran di dokumen 8x20x30 (bukan 10x20x40 seperti label master pricebook)."
+  },
+  {
+   "price_key": "mortar_hebel_40kg",
+   "label": "Semen Mortar Perekat Hebel 40 kg",
+   "unit": "sak",
+   "price_idr": 158900,
+   "doc_ref": "'Semen Instan | Perekat bata ringan D-1 40 kg | Mortar Indonesia' Zak 158.900, hal. PDF 347 (hal. lampiran 83)",
+   "derived": false,
+   "note": "Alternatif: AM48 187.800/zak. MU-380 40 kg tertulis 1.232.300 (tampak salah ketik) - tidak dipakai."
+  },
+  {
+   "price_key": "nat_keramik_1kg",
+   "label": "Pengisi Nat Keramik 1 kg",
+   "unit": "bungkus",
+   "price_idr": 19700,
+   "doc_ref": "'Semen | Nat' Kg 19.700, hal. PDF 347 (hal. lampiran 83)",
+   "derived": false,
+   "note": "Dokumen per kg; kemasan master 1 kg, jadi 1 bungkus = 1 kg."
+  },
+  {
+   "price_key": "cat_dasar_tembok_kg",
+   "label": "Cat dasar tembok",
+   "unit": "kg",
+   "price_idr": 57600,
+   "doc_ref": "'Cat | Dasar eksterior | Dulux' Kg 57.600, hal. PDF 349 (hal. lampiran 85)",
+   "derived": false
+  },
+  {
+   "price_key": "cat_tembok_interior_kg",
+   "label": "Cat tembok interior",
+   "unit": "kg",
+   "price_idr": 56300,
+   "doc_ref": "'Cat | Tembok interior | Sanlex' Kg 56.300, hal. PDF 349 (hal. lampiran 85)",
+   "derived": false
+  },
+  {
+   "price_key": "cat_tembok_eksterior_kg",
+   "label": "Cat tembok eksterior",
+   "unit": "kg",
+   "price_idr": 137500,
+   "doc_ref": "'Cat | Akhir Eksterior' Kg 137.500, hal. PDF 349 (hal. lampiran 85)",
+   "derived": false,
+   "note": "Pail 25 kg eksterior di dokumen: Nippon/Vinilex 1.197.900 (= 47.916/kg), Dulux 3.486.000."
+  },
+  {
+   "price_key": "keramik_30x30_m2",
+   "label": "Keramik 30x30",
+   "unit": "m2",
+   "price_idr": 131000,
+   "doc_ref": "'Keramik | Ukuran 30 cm x 30 cm putih polos | Mulia' M2 131.000, hal. PDF 371 (hal. lampiran 107)",
+   "derived": false
+  },
+  {
+   "price_key": "keramik_40x40_m2",
+   "label": "Keramik 40x40",
+   "unit": "m2",
+   "price_idr": 186100,
+   "doc_ref": "'Keramik | Ukuran 40 cm x 40 cm polos | Roman' M2 186.100, hal. PDF 371 (hal. lampiran 107)",
+   "derived": false,
+   "note": "Mulia 40x40 di dokumen bersatuan 'Buah' 21.000 (tidak jelas), jadi pakai Roman per m2."
+  },
+  {
+   "price_key": "keramik_50x50_m2",
+   "label": "Keramik 50x50",
+   "unit": "m2",
+   "price_idr": 123900,
+   "doc_ref": "'Keramik | Ukuran 50 cm x 50 cm | Mulia' M2 123.900, hal. PDF 371 (hal. lampiran 107)",
+   "derived": false
+  },
+  {
+   "price_key": "keramik_dinding_m2",
+   "label": "Keramik dinding",
+   "unit": "m2",
+   "price_idr": 89900,
+   "doc_ref": "'Keramik | Dinding | Ukuran 25 cm x 40 cm | Asia' M2 89.900, hal. PDF 372 (hal. lampiran 108)",
+   "derived": false
+  },
+  {
+   "price_key": "granit_60x60_dus",
+   "label": "Granit Lantai 60x60 cm (1.44 m²)",
+   "unit": "dus",
+   "price_idr": 319824,
+   "doc_ref": "'Homogenius Tile | Ukuran 60 cm x 60 cm' M2 222.100, hal. PDF 376 (hal. lampiran 112)",
+   "derived": true,
+   "note": "Konversi satuan: 222.100/m2 x 1,44 m2/dus (4 keping 60x60) = 319.824/dus."
+  },
+  {
+   "price_key": "granit_30x60_m2",
+   "label": "Granit 30x60",
+   "unit": "m2",
+   "price_idr": 303500,
+   "doc_ref": "'Granite Tile | Ukuran 60 cm x 30 cm polished | Roman' M2 303.500, hal. PDF 370 (hal. lampiran 106)",
+   "derived": false
+  },
+  {
+   "price_key": "granit_80x80_m2",
+   "label": "Granit 80x80",
+   "unit": "m2",
+   "price_idr": 1083500,
+   "doc_ref": "'Granite Tile | Ukuran 80 cm x 80 cm colored body | Roman' M2 1.083.500, hal. PDF 370 (hal. lampiran 106)",
+   "derived": false,
+   "note": "Satu-satunya merek 80x80 di dokumen (Roman, premium); harga pasar granit 80x80 umum jauh lebih rendah."
+  },
+  {
+   "price_key": "granit_60x120_m2",
+   "label": "Granit 60x120",
+   "unit": "m2",
+   "price_idr": 1060900,
+   "doc_ref": "'Granite Tile | Ukuran 120 cm x 60 cm | Roman' M2 1.060.900, hal. PDF 370 (hal. lampiran 106)",
+   "derived": false,
+   "note": "Satu-satunya item 60x120 di dokumen (Roman, premium)."
+  },
+  {
+   "price_key": "gypsum_9mm_lbr",
+   "label": "Papan gypsum 9 mm 120x240",
+   "unit": "lembar",
+   "price_idr": 168600,
+   "doc_ref": "'Plafond | Gypsum, tebal 9 mm ukuran 120 cm x 240 cm ex DN' Lembar 168.600, hal. PDF 413 (hal. lampiran 149)",
+   "derived": false,
+   "note": "Alternatif di dokumen: ex luar 110.400; A Plus G-Strength 87.000."
+  },
+  {
+   "price_key": "plafon_grc_120x240",
+   "label": "Plafon GRC 4 mm 120x240",
+   "unit": "lembar",
+   "price_idr": 117500,
+   "doc_ref": "'Plafond | GRC, tebal 4 mm, ukuran 120 cm x 240 cm' Lembar 117.500, hal. PDF 413 (hal. lampiran 149)",
+   "derived": false
+  },
+  {
+   "price_key": "plafon_pvc_m2",
+   "label": "Plafon PVC",
+   "unit": "m2",
+   "price_idr": 74500,
+   "doc_ref": "'Plafond | Ceiling Panel CP 200 mm ... 8 mm UPVC | DR HOUZ' m' 14.900, hal. PDF 415 (hal. lampiran 151)",
+   "derived": true,
+   "note": "Konversi: panel lebar 20 cm -> 5 m'/m2 -> 74.500/m2 (tanpa waste). Item PVC lain di dokumen per 'Meter' 40.100-56.200 (satuan ambigu) tidak dipakai."
+  },
+  {
+   "price_key": "hollow_4x4_4m",
+   "label": "Hollow Galvalum 4x4 cm (4m)",
+   "unit": "batang",
+   "price_idr": 80300,
+   "doc_ref": "'Besi Hollow | Ukuran 40 mm X 40 mm, tebal 0,45 mm panjang 4 meter' Batang 80.300, hal. PDF 434 (hal. lampiran 170)",
+   "derived": false
+  },
+  {
+   "price_key": "baja_ringan_c75_6m",
+   "label": "Kanal C75 Baja Ringan 0.75mm (6m)",
+   "unit": "batang",
+   "price_idr": 179700,
+   "doc_ref": "'Baja Ringan | Profil C75, tebal 0,75 mm' Batang 179.700, hal. PDF 440 (hal. lampiran 176)",
+   "derived": false,
+   "note": "Panjang batang tidak disebut di dokumen; diasumsikan standar 6 m. C75 0,6 mm = 83.500."
+  },
+  {
+   "price_key": "spandek_m2",
+   "label": "Atap spandek 0,4 mm",
+   "unit": "m2",
+   "price_idr": 107000,
+   "doc_ref": "'ATAP atau SPANDEK | KENCANA AZ 100 | Tebal 0.40 mm' M2 107.000, hal. PDF 462 (hal. lampiran 198)",
+   "derived": false
+  },
+  {
+   "price_key": "genteng_beton_bh",
+   "label": "Genteng beton",
+   "unit": "buah",
+   "price_idr": 11900,
+   "doc_ref": "'Genteng Beton | Flat natural, 10 bh/m2' Buah 11.900, hal. PDF 464 (hal. lampiran 200)",
+   "derived": false
+  },
+  {
+   "price_key": "genteng_keramik_bh",
+   "label": "Genteng keramik glazur",
+   "unit": "buah",
+   "price_idr": 25000,
+   "doc_ref": "'Genteng keramik | glazur 15 buah/m2 | KANMURI' Buah 25.000, hal. PDF 465 (hal. lampiran 201)",
+   "derived": false
+  },
+  {
+   "price_key": "genteng_metal_m2",
+   "label": "Genteng metal",
+   "unit": "m2",
+   "price_idr": 61100,
+   "doc_ref": "'Genteng Metal | Rainbow roof' M2 61.100, hal. PDF 465 (hal. lampiran 201)",
+   "derived": false
+  },
+  {
+   "price_key": "sekrup_atap_75mm_bh",
+   "label": "Sekrup atap 75 mm",
+   "unit": "buah",
+   "price_idr": 8900,
+   "doc_ref": "'Paku | Jenis sekrup ukuran 3 inchi' Buah 8.900, hal. PDF 351 (hal. lampiran 87)",
+   "derived": false,
+   "note": "3 inci = 76 mm, dipakai untuk sekrup 75 mm."
+  },
+  {
+   "price_key": "sekrup_atap_kg",
+   "label": "Paku sekrup 2\"",
+   "unit": "kg",
+   "price_idr": 96000,
+   "doc_ref": "'Paku | Jenis sekrup ukuran 5 cm' Kg 96.000, hal. PDF 351 (hal. lampiran 87)",
+   "derived": false
+  },
+  {
+   "price_key": "besi_beton_kg",
+   "label": "Besi beton",
+   "unit": "kg",
+   "price_idr": 19200,
+   "doc_ref": "'Besi Beton | Polos, ukuran rata-rata per kg' Kg 19.200, hal. PDF 433 (hal. lampiran 169)",
+   "derived": false,
+   "note": "Ulir rata-rata per kg di dokumen 20.500."
+  },
+  {
+   "price_key": "kawat_beton_kg",
+   "label": "Kawat beton",
+   "unit": "kg",
+   "price_idr": 40500,
+   "doc_ref": "'Kawat | Tali beton' Kg 40.500, hal. PDF 377 (hal. lampiran 113)",
+   "derived": false,
+   "note": "Ada juga 'Kawat | Bendrat Beton' Kg 18.600 (hal. PDF 376)."
+  },
+  {
+   "price_key": "kawat_las_kg",
+   "label": "Kawat las",
+   "unit": "kg",
+   "price_idr": 47900,
+   "doc_ref": "'Kawat | Las listrik' Kg 47.900, hal. PDF 377 (hal. lampiran 113)",
+   "derived": false
+  },
+  {
+   "price_key": "paku_biasa_kg",
+   "label": "Paku biasa",
+   "unit": "kg",
+   "price_idr": 33900,
+   "doc_ref": "'Paku | Ukuran campur' Kg 33.900, hal. PDF 351 (hal. lampiran 87)",
+   "derived": false
+  },
+  {
+   "price_key": "paku_bekisting_kg",
+   "label": "Paku 5-12 cm",
+   "unit": "kg",
+   "price_idr": 30600,
+   "doc_ref": "'Paku Kayu | Ukuran 7 cm sampai dengan 10 cm' Kg 30.600, hal. PDF 351 (hal. lampiran 87)",
+   "derived": false
+  },
+  {
+   "price_key": "paku_tripleks_kg",
+   "label": "Paku tripleks",
+   "unit": "kg",
+   "price_idr": 32900,
+   "doc_ref": "'Paku Kayu | Ukuran 1 cm sampai dengan 3 cm' Kg 32.900, hal. PDF 351 (hal. lampiran 87)",
+   "derived": false
+  },
+  {
+   "price_key": "paku_sekrup_kg",
+   "label": "Paku sekrup",
+   "unit": "kg",
+   "price_idr": 96000,
+   "doc_ref": "'Paku | Jenis sekrup ukuran 5 cm' Kg 96.000, hal. PDF 351 (hal. lampiran 87)",
+   "derived": false
+  },
+  {
+   "price_key": "multiplek_12mm_lbr",
+   "label": "Multiplek 12 mm",
+   "unit": "lembar",
+   "price_idr": 220600,
+   "doc_ref": "'Multiplek | Ukuran 12 mm x 120 mm x 240 mm' Lembar 220.600, hal. PDF 416 (hal. lampiran 152)",
+   "derived": false,
+   "note": "Dokumen menulis '120 mm x 240 mm' (maksudnya 120x240 cm)."
+  },
+  {
+   "price_key": "minyak_bekisting_l",
+   "label": "Minyak bekisting",
+   "unit": "liter",
+   "price_idr": 51900,
+   "doc_ref": "'Bahan Bakar Minyak | Minyak bekisting' Liter 51.900, hal. PDF 468 (hal. lampiran 204)",
+   "derived": false
+  },
+  {
+   "price_key": "dolken_4m",
+   "label": "Dolken kayu 8-10 cm 4 m",
+   "unit": "batang",
+   "price_idr": 62000,
+   "doc_ref": "'Kayu Dolken | Galam | Diameter 8 - 10 cm, panjang 4 meter' Batang 62.000, hal. PDF 459 (hal. lampiran 195)",
+   "derived": false
+  },
+  {
+   "price_key": "balok_kayu_6x12_4m",
+   "label": "Balok kayu 6x12 4 m (kelas II)",
+   "unit": "batang",
+   "price_idr": 319504,
+   "doc_ref": "'Kayu Balok | Ukuran 8/12 cm Kelas II rasamala, kamper' M3 11.093.900, hal. PDF 458 (hal. lampiran 194)",
+   "derived": true,
+   "note": "Konversi: harga per m3 x 0,0288 m3/batang (6x12x400 cm) = 319.504/batang; dokumen tidak punya ukuran 6/12."
+  }
+ ]
+}
