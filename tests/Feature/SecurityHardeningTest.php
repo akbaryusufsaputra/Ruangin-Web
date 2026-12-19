@@ -85,6 +85,22 @@ class SecurityHardeningTest extends TestCase
             ->assertJsonPath('user.entitlement_token', null);
     }
 
+    public function test_entitlement_check_command_confirms_the_app_key_and_user_tokens(): void
+    {
+        $free = User::factory()->create(['user_type' => 'mobile']);
+
+        $this->artisan('security:entitlement-check', ['public_keys' => 'old-key,'.$this->publicKey, '--user' => [$this->user->id, $free->id]])
+            ->expectsOutputToContain('Kunci server cocok dengan kunci di app')
+            ->expectsOutputToContain('Semua cek lolos')
+            ->assertSuccessful();
+
+        $other = base64_encode(sodium_crypto_sign_publickey(sodium_crypto_sign_keypair()));
+        $this->artisan('security:entitlement-check', ['public_keys' => $other, '--user' => [$this->user->id]])
+            ->expectsOutputToContain('TIDAK ada di ENTITLEMENT_PUBLIC_KEYS')
+            ->expectsOutputToContain('JANGAN rilis')
+            ->assertFailed();
+    }
+
     // ---- 2. Pentest checklist -----------------------------------------------------------
 
     public function test_redeem_refuses_a_new_purchase_not_bound_to_an_account(): void
