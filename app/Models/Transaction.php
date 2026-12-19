@@ -104,7 +104,10 @@ class Transaction extends Model
     /** Counted as revenue: approved and actually paid. */
     public function scopeRevenue(Builder $query): Builder
     {
-        return $query->where('status', 'approved')->where('amount_paid_idr', '>', 0);
+        // Packages an admin assigns by hand count as free, whatever amount was typed in.
+        return $query->where('status', 'approved')
+            ->where('amount_paid_idr', '>', 0)
+            ->where('source', '!=', 'admin_manual');
     }
 
     /** An admin assigned a Pro package without a request (User Mobile / User Admin pages). */

@@ -21,12 +21,12 @@ class DashboardRevenueTest extends TestCase
         Transaction::query()->delete();
     }
 
-    private function trx(string $status, ?string $approvedAt, int $paid, Package $package): void
+    private function trx(string $status, ?string $approvedAt, int $paid, Package $package, string $source = 'upgrade_request'): void
     {
         Transaction::create([
             'user_id' => User::where('email', 'admin@ruangin.local')->value('id'),
             'package_id' => $package->id,
-            'source' => 'upgrade_request',
+            'source' => $source,
             'status' => $status,
             'amount_idr' => $package->price_idr,
             'amount_paid_idr' => $status === 'approved' ? $paid : null,
@@ -42,6 +42,7 @@ class DashboardRevenueTest extends TestCase
         $this->trx('approved', '2026-11-01 00:00:00', 15000, $pro);  // selected month
         $this->trx('approved', '2026-11-30 12:00:00', 35000, $pro);  // selected month
         $this->trx('approved', '2026-11-15 12:00:00', 0, $pro);      // complimentary, not revenue
+        $this->trx('approved', '2026-11-20 12:00:00', 75000, $pro, 'admin_manual'); // assigned by admin: free
         $this->trx('pending', null, 0, $pro);                        // not paid yet
         $this->trx('rejected', null, 0, $pro);
         $this->trx('approved', '2026-12-01 00:00:00', 99000, $pro);  // next month

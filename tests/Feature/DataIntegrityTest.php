@@ -47,7 +47,9 @@ class DataIntegrityTest extends TestCase
         $this->actingAs($this->admin)->delete("/backend/mobile-users/{$user->id}")->assertSessionHas('alertState', 'success');
 
         $this->assertSoftDeleted('users', ['id' => $user->id]);
-        $this->assertSame(249000, (int) Transaction::revenue()->sum('amount_paid_idr'));
+        $this->assertSame(249000, (int) Transaction::sum('amount_paid_idr'));
+        // Assigned by an admin: kept in the ledger, but not counted as revenue.
+        $this->assertSame(0, (int) Transaction::revenue()->sum('amount_paid_idr'));
         $this->assertSame('Sari', Transaction::with('user')->firstOrFail()->user->name);
         $this->assertDatabaseHas('package_histories', ['user_id' => $user->id]);
 
