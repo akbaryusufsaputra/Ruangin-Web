@@ -169,7 +169,8 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE', env('APP_ENV') === 'production'),
+    // Empty or unset: Secure in production only.
+    'secure' => filled(env('SESSION_SECURE_COOKIE')) ? (bool) env('SESSION_SECURE_COOKIE') : env('APP_ENV') === 'production',
 
     /*
     |--------------------------------------------------------------------------

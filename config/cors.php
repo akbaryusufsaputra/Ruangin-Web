@@ -13,7 +13,8 @@ return [
 
     'allowed_origins' => array_values(array_filter(array_map(
         fn (string $origin) => rtrim(trim($origin), '/'),
-        explode(',', (string) env('CORS_ALLOWED_ORIGINS', (string) env('APP_URL', ''))),
+        // An empty CORS_ALLOWED_ORIGINS= line in .env also falls back to APP_URL.
+        explode(',', (string) (env('CORS_ALLOWED_ORIGINS') ?: env('APP_URL', ''))),
     ))),
 
     'allowed_origins_patterns' => [],
