@@ -25,9 +25,15 @@ use Illuminate\Http\Request;
  * Both sync writes sit behind the `app.build` middleware (426 for builds below
  * min_build). Project pushes without X-App-Build come from apps that predate
  * Kartu Ruangan and canvas notes, so ProjectPayloadGuard keeps those fields.
+ *
+ * `scene_json` (optional) is the app's Scene3DData for the admin 3D view. A push without
+ * the key keeps the stored scene, so older apps do not wipe it; it is never pulled back.
  */
 class ProjectSyncController extends Controller
 {
+    /** About 8 MB; a two-floor house with roof frame is well under 1 MB. */
+    private const SCENE_MAX_CHARS = 8_000_000;
+
     public function index(Request $request): JsonResponse
     {
         $projects = $this->pull(Project::query(), $request, 'client_updated_at')
@@ -68,6 +74,7 @@ class ProjectSyncController extends Controller
             'projects.*.total_area_m2' => ['nullable', 'numeric', 'min:0'],
             'projects.*.estimated_budget_idr' => ['nullable', 'integer', 'min:0'],
             'projects.*.payload_json' => ['nullable', 'string'],
+            'projects.*.scene_json' => ['nullable', 'string', 'max:'.self::SCENE_MAX_CHARS],
             'projects.*.client_updated_at' => ['nullable', 'date'],
         ]);
 
@@ -126,6 +133,10 @@ class ProjectSyncController extends Controller
                 'client_updated_at' => $clientTime,
                 'synced_at' => $now,
             ]);
+            if (array_key_exists('scene_json', $item)) {
+                $project->scene_json = self::validScene($item['scene_json']);
+                $project->scene_updated_at = $project->scene_json === null ? null : $now;
+            }
             $project->deleted_at = null;
             $project->save();
 
@@ -245,6 +256,17 @@ class ProjectSyncController extends Controller
     public function destroyQuickCalc(Request $request, string $clientUuid): JsonResponse
     {
         return $this->destroy(QuickCalcItem::query(), $request, $clientUuid, 'Quick Calc');
+    }
+
+    /** The scene as sent when it looks like Scene3DData v1 ({v, floors: [...]}); otherwise null. */
+    private static function validScene(?string $scene): ?string
+    {
+        if (blank($scene)) {
+            return null;
+        }
+        $data = json_decode($scene, true);
+
+        return is_array($data) && is_array($data['floors'] ?? null) && (int) ($data['v'] ?? 1) === 1 ? $scene : null;
     }
 
     /** Full pull: live rows only. Delta pull (?updated_after=): changed rows, tombstones included. */

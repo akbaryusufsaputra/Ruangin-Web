@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "project": {
+  "id": "p-sample",
+  "name": "Rumah Contoh",
+  "projectType": "multiRoom",
+  "defaultUnit": "m",
+  "defaultHeightM": 3.0,
+  "updatedAt": "2026-12-20T00:00:00.000"
+ },
+ "floors": [
+  {
+   "id": "f2",
+   "projectId": "p-sample",
+   "name": "Lantai 2",
+   "levelIndex": 1
+  },
+  {
+   "id": "f1",
+   "projectId": "p-sample",
+   "name": "Lantai 1",
+   "levelIndex": 0
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floorId": "f1",
+   "name": "Ruang Tamu",
+   "templateType": "rectangle",
+   "ceilingHeightM": 3.0,
+   "offsetX": 0,
+   "offsetY": 0,
+   "notesJson": "{\"private\":\"jangan bocor\"}"
+  },
+  {
+   "id": "r2",
+   "floorId": "f1",
+   "name": "Kamar",
+   "templateType": "rectangle",
+   "ceilingHeightM": 3.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "id": "r3",
+   "floorId": "f2",
+   "name": "Kamar Atas",
+   "templateType": "rectangle",
+   "ceilingHeightM": 2.8,
+   "offsetX": 0,
+   "offsetY": 0
+  }
+ ],
+ "walls": [
+  {
+   "id": "r1-w0",
+   "roomId": "r1",
+   "orderIndex": 0,
+   "startX": 0,
+   "startY": 0,
+   "endX": 4,
+   "endY": 0,
+   "lengthM": 4.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r1-w1",
+   "roomId": "r1",
+   "orderIndex": 1,
+   "startX": 4,
+   "startY": 0,
+   "endX": 4,
+   "endY": 3,
+   "lengthM": 3.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r1-w2",
+   "roomId": "r1",
+   "orderIndex": 2,
+   "startX": 4,
+   "startY": 3,
+   "endX": 0,
+   "endY": 3,
+   "lengthM": 4.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r1-w3",
+   "roomId": "r1",
+   "orderIndex": 3,
+   "startX": 0,
+   "startY": 3,
+   "endX": 0,
+   "endY": 0,
+   "lengthM": 3.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r2-w0",
+   "roomId": "r2",
+   "orderIndex": 0,
+   "startX": 4,
+   "startY": 0,
+   "endX": 7,
+   "endY": 0,
+   "lengthM": 3.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r2-w1",
+   "roomId": "r2",
+   "orderIndex": 1,
+   "startX": 7,
+   "startY": 0,
+   "endX": 7,
+   "endY": 3,
+   "lengthM": 3.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r2-w2",
+   "roomId": "r2",
+   "orderIndex": 2,
+   "startX": 7,
+   "startY": 3,
+   "endX": 4,
+   "endY": 3,
+   "lengthM": 3.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r2-w3",
+   "roomId": "r2",
+   "orderIndex": 3,
+   "startX": 4,
+   "startY": 3,
+   "endX": 4,
+   "endY": 0,
+   "lengthM": 3.0,
+   "heightM": 3.0,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r3-w0",
+   "roomId": "r3",
+   "orderIndex": 0,
+   "startX": 0,
+   "startY": 0,
+   "endX": 4,
+   "endY": 0,
+   "lengthM": 4.0,
+   "heightM": 2.8,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r3-w1",
+   "roomId": "r3",
+   "orderIndex": 1,
+   "startX": 4,
+   "startY": 0,
+   "endX": 4,
+   "endY": 3,
+   "lengthM": 3.0,
+   "heightM": 2.8,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r3-w2",
+   "roomId": "r3",
+   "orderIndex": 2,
+   "startX": 4,
+   "startY": 3,
+   "endX": 0,
+   "endY": 3,
+   "lengthM": 4.0,
+   "heightM": 2.8,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  },
+  {
+   "id": "r3-w3",
+   "roomId": "r3",
+   "orderIndex": 3,
+   "startX": 0,
+   "startY": 3,
+   "endX": 0,
+   "endY": 0,
+   "lengthM": 3.0,
+   "heightM": 2.8,
+   "thicknessM": 0.15,
+   "workTag": "newWall",
+   "configJson": null
+  }
+ ],
+ "openings": [
+  {
+   "id": "op1",
+   "wallId": "r1-w2",
+   "type": "door",
+   "widthM": 0.9,
+   "heightM": 2.1,
+   "sillHeightM": 0.0,
+   "offsetFromStartM": 1.0,
+   "configJson": "{\"style\": \"singleDoor\", \"hingeAtEnd\": false, \"swingsLeft\": true}"
+  },
+  {
+   "id": "op2",
+   "wallId": "r1-w0",
+   "type": "window",
+   "widthM": 1.2,
+   "heightM": 1.2,
+   "sillHeightM": 0.9,
+   "offsetFromStartM": 1.4,
+   "configJson": "{\"style\": \"window\", \"hingeAtEnd\": false, \"swingsLeft\": true}"
+  },
+  {
+   "id": "op3",
+   "wallId": "r2-w3",
+   "type": "door",
+   "widthM": 0.8,
+   "heightM": 2.1,
+   "sillHeightM": 0.0,
+   "offsetFromStartM": 1.0,
+   "configJson": "{\"style\": \"singleDoor\", \"hingeAtEnd\": true, \"swingsLeft\": false}"
+  },
+  {
+   "id": "op4",
+   "wallId": "r2-w1",
+   "type": "window",
+   "widthM": 0.6,
+   "heightM": 1.2,
+   "sillHeightM": 0.9,
+   "offsetFromStartM": 1.0,
+   "configJson": "{\"style\": \"fixedWindow\", \"hingeAtEnd\": false, \"swingsLeft\": true}"
+  },
+  {
+   "id": "op5",
+   "wallId": "r3-w2",
+   "type": "door",
+   "widthM": 1.4,
+   "heightM": 2.1,
+   "sillHeightM": 0.0,
+   "offsetFromStartM": 1.3,
+   "configJson": "{\"style\": \"doubleDoor\", \"hingeAtEnd\": false, \"swingsLeft\": true}"
+  },
+  {
+   "id": "op6",
+   "wallId": "r3-w0",
+   "type": "door",
+   "widthM": 1.6,
+   "heightM": 2.1,
+   "sillHeightM": 0.0,
+   "offsetFromStartM": 1.0,
+   "configJson": "{\"style\": \"slidingDoor\", \"hingeAtEnd\": false, \"swingsLeft\": true}"
+  },
+  {
+   "id": "op7",
+   "wallId": "r3-w1",
+   "type": "window",
+   "widthM": 0.6,
+   "heightM": 0.3,
+   "sillHeightM": 2.1,
+   "offsetFromStartM": 1.2,
+   "configJson": "{\"style\": \"ventilation\", \"hingeAtEnd\": false, \"swingsLeft\": true}"
+  }
+ ],
+ "columns": [
+  {
+   "id": "c1",
+   "roomId": "r2",
+   "wallId": null,
+   "centerX": 7.0,
+   "centerY": 0.0,
+   "widthM": 0.2,
+   "depthM": 0.2,
+   "rotationDeg": 0,
+   "placement": "corner",
+   "configJson": null
+  }
+ ],
+ "floor_meta": {}
+}

@@ -14,6 +14,7 @@ class Project extends Model
     public array $searchable = ['name', 'project_type', 'user.name'];
 
     public array $filterable = ['user_id'];
+
     protected $fillable = [
         'user_id',
         'client_uuid',
@@ -26,9 +27,14 @@ class Project extends Model
         'total_area_m2',
         'estimated_budget_idr',
         'payload_json',
+        'scene_json',
+        'scene_updated_at',
         'client_updated_at',
         'synced_at',
     ];
+
+    /** The 3D scene can run to megabytes and only the admin scene route serves it. */
+    protected $hidden = ['scene_json'];
 
     protected function casts(): array
     {
@@ -40,6 +46,7 @@ class Project extends Model
             'estimated_budget_idr' => 'integer',
             'client_updated_at' => 'datetime',
             'synced_at' => 'datetime',
+            'scene_updated_at' => 'datetime',
         ];
     }
 

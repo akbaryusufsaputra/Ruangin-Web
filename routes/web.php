@@ -129,6 +129,8 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
     $crud('projects', ProjectController::class, 'projects', 'project', ['index', 'delete']);
     Route::get('projects/{project}', [ProjectController::class, 'show'])->name('projects.show')
         ->middleware('has_access:module.projects.index');
+    Route::get('projects/{project}/scene', [ProjectController::class, 'scene'])->name('projects.scene')
+        ->middleware('has_access:module.projects.index');
     $crud('pricebook', PricebookEntryController::class, 'pricebook', 'pricebookEntry');
 
     // AHSP per daerah: regions, AHSP libraries, HSPK price lists (published = frozen)

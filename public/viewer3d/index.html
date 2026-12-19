@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>SketYuk! 3D</title>
+<style>
+  :root {
+    --bar-bg: rgba(22, 27, 34, 0.82);
+    --fg: #f5f7fa;
+    --muted: #b8c0cc;
+    --accent: #4cc2ff;
+    --warn: #ff8a1f;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+  }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: linear-gradient(#f3f5f8, #dfe4ea);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  }
+  body[data-theme="dark"] {
+    background: linear-gradient(#18192c, #24263f);
+  }
+  body[data-theme="dark"] #loading { color: #cbd5e1; }
+  #stage { position: fixed; inset: 0; touch-action: none; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  .ui { transition: opacity .35s ease; }
+  .ui.off { opacity: 0; pointer-events: none; }
+  button {
+    font: inherit; color: var(--fg); background: none; border: 0; cursor: pointer;
+    min-width: 48px; min-height: 48px; border-radius: 14px;
+  }
+  button:active { background: rgba(255,255,255,.12); }
+  #bar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + var(--safe-b)); display: flex; gap: 4px; padding: 4px;
+    background: var(--bar-bg); border-radius: 18px; backdrop-filter: blur(8px);
+    z-index: 30;
+  }
+  #bar button { display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 72px; height: 56px; font-size: 12px; gap: 2px; }
+  #bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #rail {
+    position: fixed; right: calc(8px + var(--safe-r)); top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 4px; padding: 4px;
+    background: var(--bar-bg); border-radius: 16px;
+    z-index: 10;
+  }
+  #rail button { width: 48px; height: 48px; font-size: 12px; font-weight: 600; }
+  #rail button.on { background: var(--accent); color: #0b1620; }
+  .sheet {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(84px + var(--safe-b)); width: min(92vw, 420px);
+    max-height: 46vh; overflow-y: auto; box-sizing: border-box;
+    background: var(--bar-bg); color: var(--fg); border-radius: 18px; padding: 8px 12px;
+    backdrop-filter: blur(8px);
+    z-index: 20;
+  }
+  .sheet[hidden] { display: none; }
+  .sheet h3 { margin: 6px 4px 4px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 4px; font-size: 15px; }
+  .row .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+  .toggle { position: relative; width: 52px; min-width: 52px; height: 48px; }
+  .toggle::before { content: ""; position: absolute; left: 6px; right: 6px; top: 14px; height: 20px; border-radius: 10px; background: #59626e; transition: background .2s; }
+  .toggle::after { content: ""; position: absolute; left: 8px; top: 16px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; }
+  .toggle.on::before { background: var(--accent); }
+  .toggle.on::after { left: 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; }
+  .chips button { padding: 0 14px; background: rgba(255,255,255,.08); font-size: 14px; }
+  .chips button.on { background: var(--accent); color: #0b1620; }
+  #sheetAngle { width: auto; max-width: 92vw; padding: 6px; border-radius: 18px; }
+  #angleChips { flex-wrap: nowrap; justify-content: center; gap: 4px; padding: 0; }
+  #angleChips button { width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; }
+  #angleChips svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #card .title { font-size: 16px; font-weight: 700; margin: 6px 4px 2px; padding-right: 44px; }
+  #card .line { font-size: 14px; color: var(--muted); margin: 2px 4px; }
+  #card .warn { color: var(--warn); font-weight: 600; margin: 8px 4px 4px; font-size: 14px; }
+  #card .close { position: absolute; right: 4px; top: 4px; font-size: 20px; }
+  #toast {
+    position: fixed; left: 50%; top: calc(16px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
+    background: var(--bar-bg); color: var(--fg); padding: 10px 16px; border-radius: 12px; font-size: 14px;
+    z-index: 40;
+  }
+  #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  #loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #4a5563; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="loading">Menyiapkan 3D…</div>
+
+<div id="rail" class="ui" hidden></div>
+
+<div id="bar" class="ui">
+  <button id="btnAngle" aria-label="Sudut kamera">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span id="lblAngle">Sudut</span>
+  </button>
+  <button id="btnLayers" aria-label="Lapisan">
+    <svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span id="lblLayers">Lapisan</span>
+  </button>
+  <button id="btnPhoto" aria-label="Foto">
+    <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="lblPhoto">Foto</span>
+  </button>
+  <button id="btnMore" aria-label="Lainnya">
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span id="lblMore">Lainnya</span>
+  </button>
+</div>
+
+<div id="sheetAngle" class="sheet ui" hidden>
+  <div class="chips" id="angleChips"></div>
+</div>
+<div id="sheetLayers" class="sheet ui" hidden>
+  <h3 id="hLayers">Tampilkan</h3>
+  <div id="layerRows"></div>
+  <div id="legend"></div>
+</div>
+<div id="sheetMore" class="sheet ui" hidden>
+  <div class="row"><span id="lblMaket">Mode Maket</span> <button class="toggle" id="tgMaket" aria-label="Mode Maket"></button></div>
+  <div class="row"><span id="lblShadow">Bayangan di lantai</span> <button class="toggle" id="tgShadow" aria-label="Bayangan di lantai"></button></div>
+  <h3 id="hQuality">Kualitas gambar</h3>
+  <div class="chips" id="qualityChips"></div>
+</div>
+<div id="card" class="sheet" hidden>
+  <button class="close" id="cardClose" aria-label="Tutup">✕</button>
+  <div id="cardBody"></div>
+</div>
+
+<div id="toast" hidden></div>
+<div id="flash"></div>
+
+<script src="lib/three.classic.js"></script>
+<script src="electrical.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

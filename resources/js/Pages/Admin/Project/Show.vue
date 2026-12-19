@@ -22,9 +22,44 @@
           <dd class="text-ink-strong" :class="item.mono ? 'font-mono text-xs' : ''">{{ item.value ?? "-" }}</dd>
         </div>
       </dl>
-      <div class="flex justify-end">
-        <Link :href="route('admin.projects.index')" class="btn-secondary">Kembali</Link>
+    </div>
+
+    <div class="admin-card mt-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-semibold text-ink-strong">Bentuk Proyek</h2>
+          <p class="text-sm text-ink-muted">{{ view === "3d" ? sceneNote : "Digambar dari data proyek yang terakhir disinkronkan dari aplikasi." }}</p>
+        </div>
+        <div class="flex gap-1 rounded-lg bg-canvas p-1">
+          <button
+            v-for="v in [{ key: '2d', label: 'Denah 2D' }, { key: '3d', label: '3D' }]"
+            :key="v.key"
+            type="button"
+            class="rounded-md px-4 py-1.5 text-sm font-medium transition"
+            :class="view === v.key ? 'bg-surface text-primary shadow-sm' : 'text-ink-muted hover:text-ink'"
+            @click="view = v.key"
+          >
+            {{ v.label }}
+          </button>
+        </div>
       </div>
+
+      <template v-if="view === '2d'">
+        <ProjectFloorPlan v-if="plan && plan.floors.length" :plan="plan" />
+        <p v-else class="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-muted">
+          Proyek ini belum punya data denah dari aplikasi.
+        </p>
+      </template>
+      <template v-else>
+        <ProjectScene3D v-if="sceneUrl" :scene-url="sceneUrl" :file-name="p.name" />
+        <p v-else class="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-ink-muted">
+          Belum ada data 3D. Data 3D dikirim oleh aplikasi versi terbaru saat proyek disinkronkan.
+        </p>
+      </template>
+    </div>
+
+    <div class="mt-6 flex justify-end">
+      <Link :href="route('admin.projects.index')" class="btn-secondary">Kembali</Link>
     </div>
   </admin-layout>
 </template>
@@ -33,10 +68,23 @@
 import { Head, Link } from "@inertiajs/vue3";
 import AdminLayout from "@/Layouts/AdminLayout.vue";
 import Breadcrumb from "@/Layouts/Breadcrumb.vue";
+import ProjectFloorPlan from "@/Components/Admin/ProjectFloorPlan.vue";
+import ProjectScene3D from "@/Components/Admin/ProjectScene3D.vue";
+import { computed, ref } from "vue";
 import { formatDateTime, formatMoney } from "@/mixins";
 
-const props = defineProps({ breadcrumbs: Array, project: Object });
+const props = defineProps({ breadcrumbs: Array, project: Object, plan: Object, sceneUrl: String });
 const p = props.project;
+const view = ref("2d");
+
+// The scene is only refreshed by app builds that send it; an older build may have synced since.
+const sceneNote = computed(() => {
+  if (!p.scene_updated_at) return "Dibuat oleh aplikasi saat sinkron.";
+  const stale = p.synced_at && new Date(p.synced_at) - new Date(p.scene_updated_at) > 60_000;
+  return stale
+    ? `Data 3D dari ${formatDateTime(p.scene_updated_at)}, lebih lama dari sinkron terakhir; perubahan sesudahnya belum tampil.`
+    : `Dibuat oleh aplikasi saat sinkron ${formatDateTime(p.scene_updated_at)}.`;
+});
 
 const items = [
   { label: "Nama Proyek", value: p.name },
