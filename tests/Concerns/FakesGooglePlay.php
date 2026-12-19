@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use App\Models\User;
 use App\Services\GooglePlay\GooglePlayClient;
 use Illuminate\Support\Facades\Http;
 
@@ -62,7 +63,13 @@ trait FakesGooglePlay
 
     protected function playProduct(string $token, array $data): void
     {
-        $this->playResponses["/tokens/{$token}"] = $data + ['purchaseState' => 0, 'acknowledgementState' => 0, 'purchaseTimeMillis' => (string) (now()->getTimestampMs())];
+        $this->playResponses["/tokens/{$token}"] = $data + [
+            'purchaseState' => 0,
+            'acknowledgementState' => 0,
+            'purchaseTimeMillis' => (string) (now()->getTimestampMs()),
+            // The app binds every purchase to the buyer; pass null explicitly to test an unbound one.
+            'obfuscatedExternalAccountId' => $this->defaultPlayAccountId(),
+        ];
     }
 
     protected function playSubscription(string $token, string $productId, string $state, string $expiry, string $orderId, ?string $accountId = null): void
@@ -73,8 +80,14 @@ trait FakesGooglePlay
             'startTime' => now()->subMinute()->toIso8601ZuluString(),
             'acknowledgementState' => 'ACKNOWLEDGEMENT_STATE_PENDING',
             'lineItems' => [['productId' => $productId, 'expiryTime' => $expiry]],
-            'externalAccountIdentifiers' => $accountId ? ['obfuscatedExternalAccountId' => $accountId] : null,
+            'externalAccountIdentifiers' => ($accountId ??= $this->defaultPlayAccountId()) ? ['obfuscatedExternalAccountId' => $accountId] : null,
         ]);
+    }
+
+    /** Account id the app would bind a purchase to: the test's $this->user, when there is one. */
+    protected function defaultPlayAccountId(): ?string
+    {
+        return isset($this->user) && $this->user instanceof User ? $this->user->playAccountId() : null;
     }
 
     protected function playCalled(string $needle): bool

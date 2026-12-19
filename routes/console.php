@@ -13,6 +13,11 @@ Schedule::command('packages:expire-overdue')
     ->hourly()
     ->withoutOverlapping();
 
+// Hapus token API Sanctum yang sudah kedaluwarsa (setiap hari)
+Schedule::command('sanctum:prune-expired --hours=24')
+    ->daily()
+    ->withoutOverlapping();
+
 // Kirim email pengingat H-3 sebelum paket Pro berakhir (setiap pagi 08:00 WIB)
 Schedule::command('packages:remind-expiring --days=3')
     ->dailyAt('08:00')

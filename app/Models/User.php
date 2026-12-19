@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use App\Mail\PackageUpgradedMail;
+use App\Models\Concerns\HasDatatable;
 use App\Services\FounderSlots;
-use Illuminate\Database\Eloquent\Builder;
 use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
-use App\Models\Concerns\HasDatatable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -96,6 +96,11 @@ class User extends Authenticatable
         });
 
         static::updated(function (User $user): void {
+            // Changing or resetting the password signs out every mobile device.
+            if ($user->wasChanged('password')) {
+                $user->tokens()->delete();
+            }
+
             // Instant kill-switch: revoke API tokens & web sessions when deactivated
             if ($user->wasChanged('is_active') && ! $user->is_active) {
                 $user->tokens()->delete();
@@ -261,7 +266,7 @@ class User extends Authenticatable
 
         ActivityLog::record(
             action: 'package.assigned',
-            description: "Paket {$this->name} diubah ke {$newPackage->name} (" . ($expiresAt ? 's/d ' . $expiresAt->format('d M Y') : 'Selamanya') . ').',
+            description: "Paket {$this->name} diubah ke {$newPackage->name} (".($expiresAt ? 's/d '.$expiresAt->format('d M Y') : 'Selamanya').').',
             actor: $admin,
             subject: $this,
             properties: [
@@ -280,7 +285,7 @@ class User extends Authenticatable
             try {
                 Mail::to($this->email)->send(new PackageUpgradedMail($this, $newPackage, $history));
             } catch (\Throwable $e) {
-                Log::warning('Gagal mengirim email konfirmasi upgrade paket: ' . $e->getMessage());
+                Log::warning('Gagal mengirim email konfirmasi upgrade paket: '.$e->getMessage());
             }
         } elseif ($mailable && app()->runningUnitTests()) {
             Mail::to($this->email)->send(new PackageUpgradedMail($this, $newPackage, $history));

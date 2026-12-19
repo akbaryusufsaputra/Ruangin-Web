@@ -10,14 +10,14 @@ use App\Http\Controllers\Admin\FeatureController;
 use App\Http\Controllers\Admin\FeedbackController;
 use App\Http\Controllers\Admin\InstallationController;
 use App\Http\Controllers\Admin\LogActivityController;
+use App\Http\Controllers\Admin\MaterialSuggestionController;
 use App\Http\Controllers\Admin\MobileUserController;
 use App\Http\Controllers\Admin\PackageController;
-use App\Http\Controllers\Admin\MaterialSuggestionController;
 use App\Http\Controllers\Admin\PricebookEntryController;
 use App\Http\Controllers\Admin\PriceListController;
-use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SwitchRoleController;
 use App\Http\Controllers\Admin\TransactionController;
@@ -38,9 +38,9 @@ Route::middleware('guest:'.config('fortify.guard'))->group(function () {
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:login');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
-    Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
+    Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email')->middleware('throttle:auth-strict');
     Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
-    Route::post('reset-password', [NewPasswordController::class, 'store'])->name('password.update');
+    Route::post('reset-password', [NewPasswordController::class, 'store'])->name('password.update')->middleware('throttle:auth-strict');
 });
 
 Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');

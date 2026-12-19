@@ -46,6 +46,11 @@ class PlayPurchaseService
         if ($purchase->accountId !== null && ! hash_equals($user->playAccountId(), $purchase->accountId)) {
             throw new PlayPurchaseException('Pembelian ini dibuat dari akun Sketyuk lain.', 403);
         }
+        // A token not yet linked to this account must carry its obfuscatedExternalAccountId,
+        // otherwise a leaked token could be redeemed by any account.
+        if ($purchase->accountId === null && $owner === null && config('services.google_play.require_account_id', true)) {
+            throw new PlayPurchaseException('Pembelian ini tidak terikat ke akun Sketyuk. Perbarui aplikasi lalu coba lagi.', 403);
+        }
         if ($purchase->state === PlayPurchase::CANCELED) {
             throw new PlayPurchaseException('Pembelian dibatalkan atau tidak selesai di Google Play.');
         }

@@ -27,6 +27,8 @@ return [
         'package_name' => env('GOOGLE_PLAY_PACKAGE_NAME'),
         'service_account_json' => env('GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'),
         'rtdn_token' => env('GOOGLE_PLAY_RTDN_TOKEN'),
+        // Refuse a new purchase token without obfuscatedExternalAccountId (pentest: redeem binding).
+        'require_account_id' => (bool) env('GOOGLE_PLAY_REQUIRE_ACCOUNT_ID', true),
     ],
 
     // "Masuk dengan Google" (POST /api/v1/auth/google). Web OAuth client ID;

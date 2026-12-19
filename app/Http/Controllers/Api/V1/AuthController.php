@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\TrialClaim;
 use App\Models\User;
 use App\Services\GoogleIdTokenVerifier;
+use App\Services\Security\EntitlementSigner;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
@@ -71,7 +73,7 @@ class AuthController extends Controller
 
         $trialGranted = $this->grantSignupTrial($user, null, $validated['device_id'] ?? null);
 
-        $token = $user->createToken($validated['device_name'] ?? 'ruangin-mobile')->plainTextToken;
+        $token = $this->issueToken($user, $validated['device_name'] ?? null);
 
         return response()->json([
             'message' => 'Pendaftaran berhasil.',
@@ -119,7 +121,7 @@ class AuthController extends Controller
             subject: $user,
         );
 
-        $token = $user->createToken($validated['device_name'] ?? 'ruangin-mobile')->plainTextToken;
+        $token = $this->issueToken($user, $validated['device_name'] ?? null);
 
         return response()->json([
             'message' => 'Login berhasil.',
@@ -195,7 +197,7 @@ class AuthController extends Controller
             );
         }
 
-        $token = $user->createToken($validated['device_name'] ?? 'ruangin-mobile')->plainTextToken;
+        $token = $this->issueToken($user, $validated['device_name'] ?? null);
 
         return response()->json([
             'message' => $isNewUser ? 'Akun baru dibuat dengan Google.' : 'Login dengan Google berhasil.',
@@ -203,8 +205,18 @@ class AuthController extends Controller
             'token_type' => 'Bearer',
             'is_new_user' => $isNewUser,
             'trial_granted' => $trialGranted,
-            'user' =>$this->formatUserPayload($user->fresh('package')),
+            'user' => $this->formatUserPayload($user->fresh('package')),
         ]);
+    }
+
+    /** Mobile Sanctum token that expires (sliding: renewed by /auth/me). */
+    private function issueToken(User $user, ?string $deviceName): string
+    {
+        return $user->createToken(
+            $deviceName ?: 'ruangin-mobile',
+            ['*'],
+            now()->addDays((int) config('security.tokens.ttl_days', 60)),
+        )->plainTextToken;
     }
 
     private function mobileLoginNotAllowedResponse(): JsonResponse
@@ -314,6 +326,12 @@ class AuthController extends Controller
         /** @var User $user */
         $user = $request->user()->fresh('package');
 
+        // Sliding expiry: a phone that keeps checking in stays signed in.
+        $token = $request->user()->currentAccessToken();
+        if ($token instanceof PersonalAccessToken && $token->expires_at !== null) {
+            $token->forceFill(['expires_at' => now()->addDays((int) config('security.tokens.ttl_days', 60))])->save();
+        }
+
         return response()->json([
             'user' => $this->formatUserPayload($user),
             'server_time' => now()->toIso8601String(),
@@ -394,11 +412,33 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * `entitlement_token` is the Ed25519-signed copy of `entitlement`; the app trusts
+     * Pro status only through it (see App\Services\Security\EntitlementSigner).
+     */
     public static function formatUserPayload(User $user): array
     {
         $effectivePkg = $user->effectivePackage();
         $isExpired = $user->hasExpiredPackage();
         $isPro = $user->isProActive();
+
+        $entitlement = [
+            'is_pro' => $isPro,
+            'package_code' => $effectivePkg?->code ?? 'free',
+            'product_type' => $effectivePkg?->product_type ?? 'free',
+            'package_name' => $effectivePkg?->name ?? 'Sketyuk Gratis (Free)',
+            'is_lifetime' => $isPro && ($user->package_expires_at === null),
+            'started_at' => $user->package_started_at?->toIso8601String(),
+            'expires_at' => $isPro ? $user->package_expires_at?->toIso8601String() : null,
+            'is_expired' => $isExpired,
+            'unlocked_features' => $user->unlockedFeatureCodes(),
+            'limits' => [
+                'max_projects' => $effectivePkg?->max_projects,
+                'max_rooms_per_project' => $effectivePkg?->max_rooms_per_project,
+                'max_floors_per_project' => $effectivePkg?->max_floors_per_project,
+                'max_wa_shares_per_day' => $effectivePkg?->max_wa_shares_per_day,
+            ],
+        ];
 
         return [
             'id' => $user->id,
@@ -415,23 +455,8 @@ class AuthController extends Controller
             // Same role names as before the med-expo switch (super_admin, staff, ...).
             'roles' => $user->roles->map(fn ($role) => str_replace('-', '_', $role->slug))->values()->all(),
             'permissions' => $user->roles->flatMap(fn ($role) => $role->permissions ?? [])->unique()->values()->all(),
-            'entitlement' => [
-                'is_pro' => $isPro,
-                'package_code' => $effectivePkg?->code ?? 'free',
-                'product_type' => $effectivePkg?->product_type ?? 'free',
-                'package_name' => $effectivePkg?->name ?? 'Sketyuk Gratis (Free)',
-                'is_lifetime' => $isPro && ($user->package_expires_at === null),
-                'started_at' => $user->package_started_at?->toIso8601String(),
-                'expires_at' => $isPro ? $user->package_expires_at?->toIso8601String() : null,
-                'is_expired' => $isExpired,
-                'unlocked_features' => $user->unlockedFeatureCodes(),
-                'limits' => [
-                    'max_projects' => $effectivePkg?->max_projects,
-                    'max_rooms_per_project' => $effectivePkg?->max_rooms_per_project,
-                    'max_floors_per_project' => $effectivePkg?->max_floors_per_project,
-                    'max_wa_shares_per_day' => $effectivePkg?->max_wa_shares_per_day,
-                ],
-            ],
+            'entitlement' => $entitlement,
+            'entitlement_token' => app(EntitlementSigner::class)->sign($user, $entitlement),
         ];
     }
 }
