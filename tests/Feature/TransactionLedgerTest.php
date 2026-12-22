@@ -25,7 +25,7 @@ class TransactionLedgerTest extends TestCase
         parent::setUp();
         Mail::fake();
         $this->seed(DatabaseSeeder::class);
-        $this->admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $this->admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         $this->pro = Package::where('is_pro', true)->where('is_active', true)->orderBy('id')->firstOrFail();
     }
 

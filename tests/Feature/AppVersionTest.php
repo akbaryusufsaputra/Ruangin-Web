@@ -29,7 +29,7 @@ class AppVersionTest extends TestCase
         $id = $this->postJson('/api/v1/auth/register', ['name' => 'Rina', 'email' => 'rina@example.test', 'password' => 'password123'])
             ->assertCreated()->json('user.id');
         $this->user = User::findOrFail($id);
-        $this->admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $this->admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
     }
 
     private function setVersions(int $min, int $latest, bool $block): void

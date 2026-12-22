@@ -62,7 +62,7 @@ class ProjectFloorPlanTest extends TestCase
     public function test_admin_project_page_carries_the_plan(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         $owner = User::factory()->create(['user_type' => 'mobile']);
         $project = Project::create([
             'user_id' => $owner->id, 'client_uuid' => 'p-sample', 'name' => 'Rumah Contoh',
@@ -86,7 +86,7 @@ class ProjectFloorPlanTest extends TestCase
     public function test_sync_stores_the_app_scene_and_admin_serves_it(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
+        $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
         $token = $staff->createToken('test-phone')->plainTextToken;
         $scene = json_encode(['v' => 1, 'floors' => [['id' => 'f1', 'name' => 'Lantai 1', 'level' => 0, 'z' => 0, 'h' => 3, 'surfaces' => []]]]);
         $push = fn (array $extra) => $this->withToken($token)->postJson('/api/v1/projects/sync', ['projects' => [
@@ -106,7 +106,7 @@ class ProjectFloorPlanTest extends TestCase
         $this->withToken($token)->getJson('/api/v1/projects')->assertOk()
             ->assertJsonMissingPath('projects.0.scene_json');
 
-        $admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         $this->actingAs($admin)->get(route('admin.projects.show', $project))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
@@ -126,7 +126,7 @@ class ProjectFloorPlanTest extends TestCase
     public function test_scene_route_needs_project_access(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $owner = User::where('email', 'staff@ruangin.local')->firstOrFail();
+        $owner = User::where('email', 'staff@sketyuk.local')->firstOrFail();
         $project = Project::create(['user_id' => $owner->id, 'client_uuid' => 'p-x', 'name' => 'X', 'scene_json' => '{"v":1,"floors":[]}']);
 
         $this->get(route('admin.projects.scene', $project))->assertRedirect();

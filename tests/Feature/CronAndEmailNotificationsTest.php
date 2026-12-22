@@ -27,9 +27,9 @@ class CronAndEmailNotificationsTest extends TestCase
     {
         Mail::fake();
 
-        $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
-        $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
-        $monthlyPro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
+        $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
+        $superAdmin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
+        $monthlyPro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
 
         // Give staff an expired Pro Monthly subscription
         $staff->update([
@@ -48,7 +48,7 @@ class CronAndEmailNotificationsTest extends TestCase
         // Staff downgraded to Free; Super Admin (Lifetime) untouched
         $this->assertSame('free', $staff->package->code);
         $this->assertNull($staff->package_expires_at);
-        $this->assertSame('ruangin_pro_lifetime', $superAdmin->package->code);
+        $this->assertSame('sketyuk_pro_lifetime', $superAdmin->package->code);
 
         $this->assertDatabaseHas('package_histories', [
             'user_id' => $staff->id,
@@ -62,8 +62,8 @@ class CronAndEmailNotificationsTest extends TestCase
     {
         Mail::fake();
 
-        $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
-        $monthlyPro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
+        $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
+        $monthlyPro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
 
         $staff->update([
             'package_id' => $monthlyPro->id,
@@ -82,7 +82,7 @@ class CronAndEmailNotificationsTest extends TestCase
 
     public function test_welcome_registered_mail_and_transactions_admin_page_work(): void
     {
-        $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $superAdmin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
 
         $mailable = new WelcomeRegisteredMail($superAdmin, 'temp12345');
         $mailable->assertSeeInHtml($superAdmin->name);

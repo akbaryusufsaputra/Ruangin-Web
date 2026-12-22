@@ -943,7 +943,7 @@ export default {
     },
   },
   computed: {
-    /* Ruangin menu ids drawn with an existing med-expo picture. */
+    /* SketYuk! menu ids drawn with an existing med-expo picture. */
     icon() {
       return ICON_ALIAS[this.uniqid] ?? this.uniqid;
     },

@@ -1,6 +1,6 @@
 <!--
   One labelled control in the med-expo look: FormField (label, required mark,
-  error/hint) around an .admin-input. Covers the controls Ruangin's forms need;
+  error/hint) around an .admin-input. Covers the controls SketYuk!'s forms need;
   anything special goes in the default slot instead.
 
   <Field v-model="form.name" name="name" label="Nama" :form="form" required />

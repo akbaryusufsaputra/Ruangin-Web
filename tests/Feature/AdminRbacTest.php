@@ -33,21 +33,21 @@ class AdminRbacTest extends TestCase
 
     public function test_admin_can_sign_in_and_mobile_user_cannot(): void
     {
-        $this->post('/login', ['email' => 'admin@ruangin.local', 'password' => 'password123'])
+        $this->post('/login', ['email' => 'admin@sketyuk.local', 'password' => 'password123'])
             ->assertRedirect('/backend/dashboard');
         $this->assertAuthenticated();
 
         auth()->logout();
 
         // staff@ holds only the Mobile-type role, which is not a panel type.
-        $this->post('/login', ['email' => 'staff@ruangin.local', 'password' => 'password123'])
+        $this->post('/login', ['email' => 'staff@sketyuk.local', 'password' => 'password123'])
             ->assertSessionHasErrors('email');
         $this->assertGuest();
     }
 
     public function test_super_admin_can_open_every_module(): void
     {
-        $superAdmin = $this->user('admin@ruangin.local');
+        $superAdmin = $this->user('admin@sketyuk.local');
 
         foreach (config('main-menu.menu') as $item) {
             if ($item['type'] === 'menu') {
@@ -64,8 +64,8 @@ class AdminRbacTest extends TestCase
 
     public function test_admin_role_boundaries_are_enforced(): void
     {
-        $admin = $this->user('koordinator@ruangin.local');
-        $superAdmin = $this->user('admin@ruangin.local');
+        $admin = $this->user('koordinator@sketyuk.local');
+        $superAdmin = $this->user('admin@sketyuk.local');
 
         $this->actingAs($admin)->get('/backend/dashboard')->assertOk();
         $this->actingAs($admin)->get('/backend/users')->assertOk();
@@ -89,11 +89,11 @@ class AdminRbacTest extends TestCase
 
     public function test_non_super_admin_cannot_grant_super_admin_role(): void
     {
-        $admin = $this->user('koordinator@ruangin.local');
+        $admin = $this->user('koordinator@sketyuk.local');
         $admin->roles()->first()->update(['permissions' => [...$admin->activeRole()->permissions, 'module.users.create']]);
 
         $this->actingAs($admin)->post('/backend/users', [
-            'name' => 'Baru', 'email' => 'baru@ruangin.local', 'password' => 'password123',
+            'name' => 'Baru', 'email' => 'baru@sketyuk.local', 'password' => 'password123',
             'package_id' => \App\Models\Package::query()->value('id') ?? $this->seedPackage(),
             'roles' => [Role::superAdmin()->id], 'is_active' => true,
         ])->assertSessionHasErrors('roles.0');
@@ -101,7 +101,7 @@ class AdminRbacTest extends TestCase
 
     public function test_deactivating_user_revokes_tokens_and_blocks_access(): void
     {
-        $admin = $this->user('koordinator@ruangin.local');
+        $admin = $this->user('koordinator@sketyuk.local');
         $admin->createToken('mobile-device');
         $this->assertSame(1, $admin->tokens()->count());
 
@@ -113,7 +113,7 @@ class AdminRbacTest extends TestCase
 
     public function test_cannot_delete_or_deactivate_self(): void
     {
-        $superAdmin = $this->user('admin@ruangin.local');
+        $superAdmin = $this->user('admin@sketyuk.local');
 
         $this->actingAs($superAdmin)->delete("/backend/users/{$superAdmin->id}")->assertSessionHas('alertState', 'error');
         $this->actingAs($superAdmin)->post("/backend/users/{$superAdmin->id}/toggle-active")->assertSessionHas('alertState', 'error');

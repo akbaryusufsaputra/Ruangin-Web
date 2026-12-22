@@ -121,7 +121,7 @@ class User extends Authenticatable
      */
     public function playAccountId(): string
     {
-        return hash_hmac('sha256', 'ruangin-user:'.$this->getKey(), (string) config('app.key'));
+        return hash_hmac('sha256', 'sketyuk-user:'.$this->getKey(), (string) config('app.key'));
     }
 
     /** Back to the Free package; used by the expiry cron and by Google Play refunds/revocations. */

@@ -21,7 +21,7 @@ class BrdMvpAlignmentTest extends TestCase
 
     public function test_all_brd_mvp_admin_pages_render(): void
     {
-        $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $superAdmin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
 
         foreach ([
             '/backend/features',
@@ -39,7 +39,7 @@ class BrdMvpAlignmentTest extends TestCase
 
     public function test_package_feature_mapping_is_exposed_via_auth_me(): void
     {
-        $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
+        $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
         $quickCalcPkg = Package::where('code', 'quick_calc_unlock')->firstOrFail();
         $staff->update(['package_id' => $quickCalcPkg->id, 'package_expires_at' => null]);
 

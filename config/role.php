@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Role types, med-expo style. Ruangin has one panel audience; mobile app users
+ * Role types, med-expo style. SketYuk! has one panel audience; mobile app users
  * live in the same users table (user_type = mobile) and hold no panel role.
  */
 return [

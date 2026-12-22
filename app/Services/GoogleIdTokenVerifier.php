@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Verifies a Google Sign-In ID token (JWT) sent by the SketYuk! app.
- * Spec: Ruangin repo, docs/api/google_auth_api.md.
+ * Spec: SketYuk! app repo, docs/api/google_auth_api.md.
  */
 class GoogleIdTokenVerifier
 {

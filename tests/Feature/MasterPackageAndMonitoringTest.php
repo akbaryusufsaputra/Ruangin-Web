@@ -23,7 +23,7 @@ class MasterPackageAndMonitoringTest extends TestCase
 
     public function test_login_and_all_fase_3_admin_pages_render(): void
     {
-        $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $superAdmin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
 
         $this->get('/login')->assertOk();
 
@@ -43,9 +43,9 @@ class MasterPackageAndMonitoringTest extends TestCase
 
     public function test_manual_package_upgrade_by_admin_records_history_and_expiry(): void
     {
-        $admin = User::where('email', 'koordinator@ruangin.local')->firstOrFail();
-        $staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
-        $monthlyPro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
+        $admin = User::where('email', 'koordinator@sketyuk.local')->firstOrFail();
+        $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
+        $monthlyPro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
 
         $this->assertFalse($staff->isProActive());
 
@@ -78,14 +78,14 @@ class MasterPackageAndMonitoringTest extends TestCase
 
     public function test_renew_links_point_to_the_play_store_listing(): void
     {
-        config(['services.google_play.package_name' => 'id.ruangin.app']);
+        config(['services.google_play.package_name' => 'id.sketyuk.app']);
 
-        $this->assertSame('https://play.google.com/store/apps/details?id=id.ruangin.app', AppSetting::playStoreUrl());
+        $this->assertSame('https://play.google.com/store/apps/details?id=id.sketyuk.app', AppSetting::playStoreUrl());
     }
 
     public function test_pricebook_is_seeded_and_logs_price_updates(): void
     {
-        $superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $superAdmin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         $cement = PricebookEntry::where('key', 'semen_pc_50kg')->firstOrFail();
 
         $this->actingAs($superAdmin);

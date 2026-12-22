@@ -40,7 +40,7 @@ class SecurityHardeningTest extends TestCase
 
         $this->user = User::factory()->create(['email' => 'pro@example.test', 'password' => 'password123', 'user_type' => 'mobile']);
         $this->user->roles()->attach(Role::where('slug', 'staff')->value('id'));
-        $this->user->assignPackageManually(Package::where('code', 'ruangin_pro_lifetime')->firstOrFail(), sendMail: false);
+        $this->user->assignPackageManually(Package::where('code', 'sketyuk_pro_lifetime')->firstOrFail(), sendMail: false);
     }
 
     // ---- 1. Signed entitlement ------------------------------------------------------------
@@ -68,7 +68,7 @@ class SecurityHardeningTest extends TestCase
 
     public function test_time_limited_package_token_expires_a_week_after_the_package(): void
     {
-        $this->user->assignPackageManually(Package::where('code', 'ruangin_pro_monthly')->firstOrFail(), customExpiresAt: now()->addDays(3), sendMail: false);
+        $this->user->assignPackageManually(Package::where('code', 'sketyuk_pro_monthly')->firstOrFail(), customExpiresAt: now()->addDays(3), sendMail: false);
 
         $res = $this->postJson('/api/v1/auth/login', ['email' => 'pro@example.test', 'password' => 'password123'])->assertOk();
         $payload = EntitlementSigner::verify($res->json('user.entitlement_token'), $this->publicKey);
@@ -109,7 +109,7 @@ class SecurityHardeningTest extends TestCase
         $this->playProduct('tok-unbound', ['orderId' => 'GPA.7777', 'obfuscatedExternalAccountId' => null]);
 
         $this->withToken($token)
-            ->postJson('/api/v1/purchases/google-play', ['product_id' => 'ruangin_pro_lifetime', 'purchase_token' => 'tok-unbound'])
+            ->postJson('/api/v1/purchases/google-play', ['product_id' => 'sketyuk_pro_lifetime', 'purchase_token' => 'tok-unbound'])
             ->assertForbidden();
         $this->assertFalse(Transaction::where('purchase_token', 'tok-unbound')->exists());
     }

@@ -16,7 +16,7 @@ return [
 
     /*
      * Google Play Billing (Android in-app purchases).
-     *   package_name          applicationId of the Ruangin app, e.g. id.ruangin.app
+     *   package_name          applicationId of the SketYuk! app, e.g. id.sketyuk.app
      *   service_account_json  absolute path to the service-account key JSON that has
      *                         "View financial data" + "Manage orders and subscriptions"
      *                         in Play Console → Users and permissions

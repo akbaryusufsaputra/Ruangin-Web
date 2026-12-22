@@ -3,7 +3,7 @@
 Untuk: Akbar (backend & web) · Tanggal: 14 Des 2026
 
 ## Ringkasnya
-App Ruangin (Flutter) sekarang punya **Rekap RAB** di tab Export: volume dari denah × AHSP × harga daerah. Backend ini menyediakan datanya:
+App SketYuk! (Flutter) sekarang punya **Rekap RAB** di tab Export: volume dari denah × AHSP × harga daerah. Backend ini menyediakan datanya:
 
 - **Wilayah**: 38 provinsi + 514 kab/kota (kode Kemendagri, mis. `32.71`).
 - **Pustaka AHSP**: analisa harga satuan (koefisien bahan/upah/alat) per pekerjaan. Bisa nasional atau per daerah.

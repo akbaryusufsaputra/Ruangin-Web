@@ -24,7 +24,7 @@ class DashboardRevenueTest extends TestCase
     private function trx(string $status, ?string $approvedAt, int $paid, Package $package, string $source = 'upgrade_request'): void
     {
         Transaction::create([
-            'user_id' => User::where('email', 'admin@ruangin.local')->value('id'),
+            'user_id' => User::where('email', 'admin@sketyuk.local')->value('id'),
             'package_id' => $package->id,
             'source' => $source,
             'status' => $status,
@@ -47,7 +47,7 @@ class DashboardRevenueTest extends TestCase
         $this->trx('rejected', null, 0, $pro);
         $this->trx('approved', '2026-12-01 00:00:00', 99000, $pro);  // next month
 
-        $admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
 
         $this->actingAs($admin)
             ->get('/backend/dashboard?month=2026-11')
@@ -71,7 +71,7 @@ class DashboardRevenueTest extends TestCase
 
     public function test_invalid_month_falls_back_to_current_month(): void
     {
-        $admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
 
         $this->actingAs($admin)
             ->get('/backend/dashboard?month=bogus')

@@ -9,7 +9,7 @@ export function waLink(user) {
 
 /* Lifetime Founder owner (gets Bantuan Prioritas). */
 export function isFounder(user) {
-  return user?.package?.code === "ruangin_pro_lifetime";
+  return user?.package?.code === "sketyuk_pro_lifetime";
 }
 
 export function packageBadge(user) {

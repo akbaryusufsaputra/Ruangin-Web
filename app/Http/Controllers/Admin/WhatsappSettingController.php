@@ -18,7 +18,7 @@ class WhatsappSettingController extends Controller
 {
     private const DEFAULTS = [
         'admin_whatsapp_number' => AppSetting::DEFAULT_SUPPORT_WHATSAPP,
-        'admin_notification_email' => 'admin@ruangin.local',
+        'admin_notification_email' => 'admin@sketyuk.local',
         'founder_quota' => FounderSlots::DEFAULT_QUOTA,
     ];
 

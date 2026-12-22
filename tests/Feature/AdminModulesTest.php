@@ -23,13 +23,13 @@ class AdminModulesTest extends TestCase
         parent::setUp();
         Mail::fake();
         $this->seed(DatabaseSeeder::class);
-        $this->superAdmin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $this->superAdmin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
     }
 
     public function test_assign_package_records_history_and_expiry(): void
     {
-        $mobile = User::where('email', 'staff@ruangin.local')->firstOrFail();
-        $pro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
+        $mobile = User::where('email', 'staff@sketyuk.local')->firstOrFail();
+        $pro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
 
         $this->actingAs($this->superAdmin)->post("/backend/mobile-users/{$mobile->id}/assign-package", [
             'package_id' => $pro->id,
@@ -99,7 +99,7 @@ class AdminModulesTest extends TestCase
 
     public function test_switch_role_only_to_a_held_panel_role(): void
     {
-        $admin = User::where('email', 'koordinator@ruangin.local')->firstOrFail();
+        $admin = User::where('email', 'koordinator@sketyuk.local')->firstOrFail();
         $pm = Role::where('slug', 'product-manager')->firstOrFail();
         $admin->roles()->attach($pm);
 

@@ -7,12 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-/** A comment on a feedback item. is_staff = an admin replied from the panel ("Tim Ruangin"). */
+/** A comment on a feedback item. is_staff = an admin replied from the panel ("Tim SketYuk!"). */
 class FeedbackComment extends Model
 {
     use SoftDeletes;
 
-    public const STAFF_NAME = 'Tim Ruangin';
+    public const STAFF_NAME = 'Tim SketYuk!';
 
     protected $fillable = ['feedback_id', 'user_id', 'is_staff', 'body', 'is_hidden'];
 
@@ -44,7 +44,7 @@ class FeedbackComment extends Model
             return self::STAFF_NAME;
         }
 
-        return $this->user && ! $this->user->trashed() ? $this->user->name : 'Pengguna Ruangin';
+        return $this->user && ! $this->user->trashed() ? $this->user->name : 'Pengguna SketYuk!';
     }
 
     public function toApiArray(User $viewer): array

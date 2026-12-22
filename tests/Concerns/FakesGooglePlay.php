@@ -29,13 +29,13 @@ trait FakesGooglePlay
         $key = openssl_pkey_new($options);
         openssl_pkey_export($key, $pem, null, $options);
         file_put_contents($path, json_encode([
-            'client_email' => 'ruangin-test@example.iam.gserviceaccount.com',
+            'client_email' => 'sketyuk-test@example.iam.gserviceaccount.com',
             'private_key' => $pem,
             'token_uri' => 'https://oauth2.googleapis.com/token',
         ]));
 
         config([
-            'services.google_play.package_name' => 'id.ruangin.test',
+            'services.google_play.package_name' => 'id.sketyuk.test',
             'services.google_play.service_account_json' => $path,
             'services.google_play.rtdn_token' => 'rtdn-secret',
         ]);
@@ -97,6 +97,6 @@ trait FakesGooglePlay
 
     protected function rtdn(array $notification): array
     {
-        return ['message' => ['data' => base64_encode(json_encode(['packageName' => 'id.ruangin.test'] + $notification))]];
+        return ['message' => ['data' => base64_encode(json_encode(['packageName' => 'id.sketyuk.test'] + $notification))]];
     }
 }

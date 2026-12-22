@@ -134,7 +134,7 @@ class AuthController extends Controller
     /**
      * "Masuk dengan Google": verifies the app's Google ID token, then logs the
      * user in, links an existing email account, or registers a new one.
-     * Spec: Ruangin repo, docs/api/google_auth_api.md.
+     * Spec: SketYuk! app repo, docs/api/google_auth_api.md.
      */
     public function google(Request $request, GoogleIdTokenVerifier $verifier): JsonResponse
     {
@@ -213,7 +213,7 @@ class AuthController extends Controller
     private function issueToken(User $user, ?string $deviceName): string
     {
         return $user->createToken(
-            $deviceName ?: 'ruangin-mobile',
+            $deviceName ?: 'sketyuk-mobile',
             ['*'],
             now()->addDays((int) config('security.tokens.ttl_days', 60)),
         )->plainTextToken;

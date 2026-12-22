@@ -6,13 +6,13 @@ use App\Models\AppSetting;
 use App\Models\Transaction;
 
 /**
- * "Lifetime Founder": ruangin_pro_lifetime sells a limited number of slots (AppSetting
+ * "Lifetime Founder": sketyuk_pro_lifetime sells a limited number of slots (AppSetting
  * founder_quota, default 250). A slot is taken by a paid, still-approved Google Play
  * purchase; admin-assigned Lifetime, license-test purchases and refunds do not count.
  */
 class FounderSlots
 {
-    public const PACKAGE_CODE = 'ruangin_pro_lifetime';
+    public const PACKAGE_CODE = 'sketyuk_pro_lifetime';
 
     public const DEFAULT_QUOTA = 250;
 

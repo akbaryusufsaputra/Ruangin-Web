@@ -80,7 +80,7 @@
           </article>
 
           <form v-if="canEdit" class="space-y-2 pt-4 border-t border-hairline" @submit.prevent="reply">
-            <label class="admin-label" for="reply">Balas sebagai Tim Ruangin</label>
+            <label class="admin-label" for="reply">Balas sebagai Tim SketYuk!</label>
             <textarea id="reply" v-model="replyForm.body" rows="3" maxlength="1000" class="admin-input w-full" placeholder="Tulis tanggapan untuk pengguna..." />
             <p v-if="replyForm.errors.body" class="text-sm text-danger">{{ replyForm.errors.body }}</p>
             <div class="flex justify-end">

@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "6f1c2b7e-3d4a-4b8e-9a21-5c7d8e9f0a1b",
-    "name": "Ruangin API v1",
-    "description": "REST API untuk aplikasi mobile Ruangin.\n\n**Setup:** set `ruangin_api_url` (default `http://ruangin-web.test/api/v1`). Jalankan **Register** atau **Login** dulu — token otomatis tersimpan ke variable `token`, lalu dipakai semua endpoint di folder yang butuh auth (Bearer).\n\n**Pembayaran:** lewat Google Play Billing. Aplikasi membeli via BillingClient lalu kirim token ke **Redeem Google Play Purchase**; paket aktif otomatis tanpa approval admin. Endpoint upgrade-request (WhatsApp) sudah dihapus.\n\n**Rate limit:** register 10/menit, login 5/menit, purchase 30/menit, kirim masukan 10/menit, komentar 20/menit, telemetry 60/menit.\n\nContoh response diambil dari hasil eksekusi asli ke server lokal (data seeder), token & email disamarkan.",
+    "name": "SketYuk! API v1",
+    "description": "REST API untuk aplikasi mobile SketYuk!.\n\n**Setup:** set `sketyuk_api_url` (default `http://sketyuk-web.test/api/v1`). Jalankan **Register** atau **Login** dulu — token otomatis tersimpan ke variable `token`, lalu dipakai semua endpoint di folder yang butuh auth (Bearer).\n\n**Pembayaran:** lewat Google Play Billing. Aplikasi membeli via BillingClient lalu kirim token ke **Redeem Google Play Purchase**; paket aktif otomatis tanpa approval admin. Endpoint upgrade-request (WhatsApp) sudah dihapus.\n\n**Rate limit:** register 10/menit, login 5/menit, purchase 30/menit, kirim masukan 10/menit, komentar 20/menit, telemetry 60/menit.\n\nContoh response diambil dari hasil eksekusi asli ke server lokal (data seeder), token & email disamarkan.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -17,8 +17,8 @@
   },
   "variable": [
     {
-      "key": "ruangin_api_url",
-      "value": "http://ruangin-web.test/api/v1"
+      "key": "sketyuk_api_url",
+      "value": "http://sketyuk-web.test/api/v1"
     },
     {
       "key": "token",
@@ -75,9 +75,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/health",
+              "raw": "{{sketyuk_api_url}}/health",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "health"
@@ -100,9 +100,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/health",
+                  "raw": "{{sketyuk_api_url}}/health",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "health"
@@ -122,7 +122,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"status\": \"ok\",\n  \"app\": \"Ruangin API v1\",\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
+              "body": "{\n  \"status\": \"ok\",\n  \"app\": \"Sketyuk API v1\",\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
             }
           ]
         },
@@ -137,9 +137,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/config",
+              "raw": "{{sketyuk_api_url}}/config",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "config"
@@ -162,9 +162,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/config",
+                  "raw": "{{sketyuk_api_url}}/config",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "config"
@@ -184,7 +184,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"config_versions\": {\n    \"latest_app_version\": 1,\n    \"maintenance_mode\": 1,\n    \"min_app_version\": 1,\n    \"paywall_enabled\": 1,\n    \"telemetry_enabled\": 1\n  },\n  \"parameters\": {\n    \"latest_app_version\": \"1.0.0\",\n    \"maintenance_mode\": false,\n    \"min_app_version\": \"1.0.0\",\n    \"paywall_enabled\": true,\n    \"telemetry_enabled\": true\n  },\n  \"content\": [\n    {\n      \"id\": 1,\n      \"type\": \"faq\",\n      \"title\": \"Apakah Ruangin bisa dipakai tanpa sinyal internet?\",\n      \"body\": \"Ya! Ruangin dirancang offline-first. Seluruh pengukuran ruangan, sketsa 2D/3D, dan kalkulasi kebutuhan material berjalan 100% di HP Anda tanpa internet.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"release_note\",\n      \"title\": \"Ruangin v1.0.0 — Rilis Perdana\",\n      \"body\": \"Rilis perdana aplikasi Ruangin: Sketsa 2D/3D, Quick Calc 22 sub-pekerjaan, Scan OCR Laser Meter gratis, serta sinkronisasi paket & Master Pricebook.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"faq\",\n      \"title\": \"Bagaimana cara upgrade ke Ruangin Pro?\",\n      \"body\": \"Pilih paket yang diinginkan di menu Upgrade aplikasi, lalu klik tombol Request via WhatsApp Admin. Setelah konfirmasi pembayaran diterima, Admin akan langsung mengaktifkan paket Pro Anda.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"app\": {\n    \"min_build\": 12,\n    \"latest_build\": 14,\n    \"update_url\": \"https://play.google.com/store/apps/details?id=id.sketyuk.app\",\n    \"message\": \"Versi aplikasi ini sudah terlalu lama. Update dulu supaya data proyekmu tidak hilang.\"\n  },\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
+              "body": "{\n  \"config_versions\": {\n    \"latest_app_version\": 1,\n    \"maintenance_mode\": 1,\n    \"min_app_version\": 1,\n    \"paywall_enabled\": 1,\n    \"telemetry_enabled\": 1\n  },\n  \"parameters\": {\n    \"latest_app_version\": \"1.0.0\",\n    \"maintenance_mode\": false,\n    \"min_app_version\": \"1.0.0\",\n    \"paywall_enabled\": true,\n    \"telemetry_enabled\": true\n  },\n  \"content\": [\n    {\n      \"id\": 1,\n      \"type\": \"faq\",\n      \"title\": \"Apakah SketYuk! bisa dipakai tanpa sinyal internet?\",\n      \"body\": \"Ya! SketYuk! dirancang offline-first. Seluruh pengukuran ruangan, sketsa 2D/3D, dan kalkulasi kebutuhan material berjalan 100% di HP Anda tanpa internet.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"release_note\",\n      \"title\": \"SketYuk! v1.0.0 — Rilis Perdana\",\n      \"body\": \"Rilis perdana aplikasi SketYuk!: Sketsa 2D/3D, Quick Calc 22 sub-pekerjaan, Scan OCR Laser Meter gratis, serta sinkronisasi paket & Master Pricebook.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"faq\",\n      \"title\": \"Bagaimana cara upgrade ke SketYuk! Pro?\",\n      \"body\": \"Pilih paket yang diinginkan di menu Upgrade aplikasi, lalu klik tombol Request via WhatsApp Admin. Setelah konfirmasi pembayaran diterima, Admin akan langsung mengaktifkan paket Pro Anda.\",\n      \"publish_at\": \"2026-12-04T13:38:12+00:00\"\n    }\n  ],\n  \"app\": {\n    \"min_build\": 12,\n    \"latest_build\": 14,\n    \"update_url\": \"https://play.google.com/store/apps/details?id=id.sketyuk.app\",\n    \"message\": \"Versi aplikasi ini sudah terlalu lama. Update dulu supaya data proyekmu tidak hilang.\"\n  },\n  \"server_time\": \"2026-12-04T18:38:22+00:00\"\n}"
             }
           ]
         },
@@ -199,9 +199,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/packages",
+              "raw": "{{sketyuk_api_url}}/packages",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "packages"
@@ -210,7 +210,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Daftar paket aktif. Untuk Google Play Billing pakai `store_product_id` sebagai product ID, `play_product_type` (`subs` / `inapp`) sebagai tipe produk di `QueryProductDetailsParams`, dan tampilkan tombol beli hanya bila `purchasable` = true. Harga yang ditampilkan sebaiknya dari `ProductDetails` (sudah sesuai mata uang & pajak Play).\n\nObjek root `founder` = slot Lifetime Founder: `quota`, `sold`, `remaining`, `sold_out`. Bila `sold_out` true, paket `ruangin_pro_lifetime` tidak dikirim di `packages`."
+            "description": "Daftar paket aktif. Untuk Google Play Billing pakai `store_product_id` sebagai product ID, `play_product_type` (`subs` / `inapp`) sebagai tipe produk di `QueryProductDetailsParams`, dan tampilkan tombol beli hanya bila `purchasable` = true. Harga yang ditampilkan sebaiknya dari `ProductDetails` (sudah sesuai mata uang & pajak Play).\n\nObjek root `founder` = slot Lifetime Founder: `quota`, `sold`, `remaining`, `sold_out`. Bila `sold_out` true, paket `sketyuk_pro_lifetime` tidak dikirim di `packages`."
           },
           "response": [
             {
@@ -224,9 +224,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/packages",
+                  "raw": "{{sketyuk_api_url}}/packages",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "packages"
@@ -246,7 +246,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"packages\": [\n    {\n      \"id\": 1,\n      \"code\": \"free\",\n      \"product_type\": \"free\",\n      \"store_product_id\": null,\n      \"name\": \"Ruangin Gratis (Free)\",\n      \"price_idr\": 0,\n      \"price_label\": \"Gratis (Rp0)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Paket dasar gratis untuk coba ukur ruangan, Quick Calc, dan Scan OCR tanpa batas.\",\n      \"features\": [\n        \"Maksimal 2 Proyek & 2 Ruangan/Proyek\",\n        \"Bangunan 1 Lantai\",\n        \"Kuota Share WhatsApp 1x/hari\",\n        \"Scan OCR Laser Meter 100% Gratis\"\n      ],\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": false\n    },\n    {\n      \"id\": 5,\n      \"code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"store_product_id\": \"ruangin_pro_pass_2d\",\n      \"name\": \"Pro Pass 2 Hari\",\n      \"price_idr\": 15000,\n      \"price_label\": \"Rp15.000 / 2 hari\",\n      \"duration_days\": 2,\n      \"duration_label\": \"2 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses cepat seluruh fitur Pro selama 48 jam untuk survei proyek mendadak.\",\n      \"features\": [\n        \"Buka seluruh 20 fitur Pro selama 2 hari\",\n        \"Cocok untuk kebutuhan survei & export kilat\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 6,\n      \"code\": \"quick_calc_unlock\",\n      \"product_type\": \"one_time_unlock\",\n      \"store_product_id\": \"ruangin_quick_calc_unlock\",\n      \"name\": \"Quick Calc Spesialis Unlock\",\n      \"price_idr\": 49000,\n      \"price_label\": \"Rp49.000 (1× bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Buka fitur kalkulator kontraktor spesialis & HOK selamanya tanpa langganan bulanan.\",\n      \"features\": [\n        \"Kalkulator HOK & Upah Tukang\",\n        \"Skenario Material & Kontrol Budget\",\n        \"Pricebook Permanen & Penawaran Klien\"\n      ],\n      \"unlocked_features\": [\n        \"whatsapp_share_unlimited\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\"\n      ],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"ruangin_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_monthly\",\n      \"name\": \"Pro Bulanan\",\n      \"price_idr\": 39000,\n      \"price_label\": \"Rp39.000/bulan\",\n      \"duration_days\": 30,\n      \"duration_label\": \"30 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses penuh seluruh fitur Ruangin Pro selama 30 hari untuk kebutuhan proyek bulanan.\",\n      \"features\": [\n        \"Unlimited Proyek, Ruangan & Multi-Lantai\",\n        \"Export Excel RAB, PDF SPH, AutoCAD (.dxf) & 3D (.obj)\",\n        \"AR / Live Camera Floor Trace & White-Label Usaha\",\n        \"Kalkulator Upah HOK & Kontrol Budget Belanja\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"ruangin_pro_yearly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"ruangin_pro_yearly\",\n      \"name\": \"Pro Tahunan\",\n      \"price_idr\": 249000,\n      \"price_label\": \"Rp249.000/tahun\",\n      \"duration_days\": 365,\n      \"duration_label\": \"365 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Pilihan paling hemat untuk kontraktor & tim produksi aktif sepanjang tahun.\",\n      \"features\": [\n        \"Semua Fitur Pro Bulanan selama 365 Hari\",\n        \"Hemat lebih dari 45% dibanding bulanan\",\n        \"Sinkronisasi Proyek & Pricebook Tim\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 4,\n      \"code\": \"ruangin_pro_lifetime\",\n      \"product_type\": \"lifetime\",\n      \"store_product_id\": \"ruangin_pro_lifetime\",\n      \"name\": \"Lifetime Founder\",\n      \"price_idr\": 899000,\n      \"price_label\": \"Rp899.000 (1× bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Lifetime (Selamanya)\",\n      \"is_pro\": true,\n      \"description\": \"Sekali bayar, Pro selamanya. Hanya 250 slot Founder, plus Bantuan Prioritas lewat WhatsApp.\",\n      \"features\": [\n        \"Akses Penuh Ruangin Pro Selamanya\",\n        \"Tanpa Tagihan Bulanan / Tahunan\",\n        \"Bantuan Prioritas Founder via WhatsApp\",\n        \"Hanya 250 slot, setelah itu ditutup\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\",\n        \"priority_support\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    }\n  ],\n  \"founder\": {\n    \"quota\": 250,\n    \"sold\": 12,\n    \"remaining\": 238,\n    \"sold_out\": false\n  },\n  \"support_whatsapp_number\": \"6289638345157\"\n}"
+              "body": "{\n  \"packages\": [\n    {\n      \"id\": 1,\n      \"code\": \"free\",\n      \"product_type\": \"free\",\n      \"store_product_id\": null,\n      \"name\": \"SketYuk! Gratis (Free)\",\n      \"price_idr\": 0,\n      \"price_label\": \"Gratis (Rp0)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Paket dasar gratis untuk coba ukur ruangan, Quick Calc, dan Scan OCR tanpa batas.\",\n      \"features\": [\n        \"Maksimal 2 Proyek & 2 Ruangan/Proyek\",\n        \"Bangunan 1 Lantai\",\n        \"Kuota Share WhatsApp 1x/hari\",\n        \"Scan OCR Laser Meter 100% Gratis\"\n      ],\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": false\n    },\n    {\n      \"id\": 5,\n      \"code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"store_product_id\": \"sketyuk_pro_pass_2d\",\n      \"name\": \"Pro Pass 2 Hari\",\n      \"price_idr\": 15000,\n      \"price_label\": \"Rp15.000 / 2 hari\",\n      \"duration_days\": 2,\n      \"duration_label\": \"2 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses cepat seluruh fitur Pro selama 48 jam untuk survei proyek mendadak.\",\n      \"features\": [\n        \"Buka seluruh 20 fitur Pro selama 2 hari\",\n        \"Cocok untuk kebutuhan survei & export kilat\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 6,\n      \"code\": \"quick_calc_unlock\",\n      \"product_type\": \"one_time_unlock\",\n      \"store_product_id\": \"sketyuk_quick_calc_unlock\",\n      \"name\": \"Quick Calc Spesialis Unlock\",\n      \"price_idr\": 49000,\n      \"price_label\": \"Rp49.000 (1× bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Selamanya (Tier Gratis)\",\n      \"is_pro\": false,\n      \"description\": \"Buka fitur kalkulator kontraktor spesialis & HOK selamanya tanpa langganan bulanan.\",\n      \"features\": [\n        \"Kalkulator HOK & Upah Tukang\",\n        \"Skenario Material & Kontrol Budget\",\n        \"Pricebook Permanen & Penawaran Klien\"\n      ],\n      \"unlocked_features\": [\n        \"whatsapp_share_unlimited\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\"\n      ],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"sketyuk_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"sketyuk_pro_monthly\",\n      \"name\": \"Pro Bulanan\",\n      \"price_idr\": 39000,\n      \"price_label\": \"Rp39.000/bulan\",\n      \"duration_days\": 30,\n      \"duration_label\": \"30 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Akses penuh seluruh fitur SketYuk! Pro selama 30 hari untuk kebutuhan proyek bulanan.\",\n      \"features\": [\n        \"Unlimited Proyek, Ruangan & Multi-Lantai\",\n        \"Export Excel RAB, PDF SPH, AutoCAD (.dxf) & 3D (.obj)\",\n        \"AR / Live Camera Floor Trace & White-Label Usaha\",\n        \"Kalkulator Upah HOK & Kontrol Budget Belanja\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"sketyuk_pro_yearly\",\n      \"product_type\": \"subscription\",\n      \"store_product_id\": \"sketyuk_pro_yearly\",\n      \"name\": \"Pro Tahunan\",\n      \"price_idr\": 249000,\n      \"price_label\": \"Rp249.000/tahun\",\n      \"duration_days\": 365,\n      \"duration_label\": \"365 Hari\",\n      \"is_pro\": true,\n      \"description\": \"Pilihan paling hemat untuk kontraktor & tim produksi aktif sepanjang tahun.\",\n      \"features\": [\n        \"Semua Fitur Pro Bulanan selama 365 Hari\",\n        \"Hemat lebih dari 45% dibanding bulanan\",\n        \"Sinkronisasi Proyek & Pricebook Tim\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"subs\",\n      \"purchasable\": true\n    },\n    {\n      \"id\": 4,\n      \"code\": \"sketyuk_pro_lifetime\",\n      \"product_type\": \"lifetime\",\n      \"store_product_id\": \"sketyuk_pro_lifetime\",\n      \"name\": \"Lifetime Founder\",\n      \"price_idr\": 899000,\n      \"price_label\": \"Rp899.000 (1× bayar)\",\n      \"duration_days\": null,\n      \"duration_label\": \"Lifetime (Selamanya)\",\n      \"is_pro\": true,\n      \"description\": \"Sekali bayar, Pro selamanya. Hanya 250 slot Founder, plus Bantuan Prioritas lewat WhatsApp.\",\n      \"features\": [\n        \"Akses Penuh SketYuk! Pro Selamanya\",\n        \"Tanpa Tagihan Bulanan / Tahunan\",\n        \"Bantuan Prioritas Founder via WhatsApp\",\n        \"Hanya 250 slot, setelah itu ditutup\"\n      ],\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\",\n        \"priority_support\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      },\n      \"play_product_type\": \"inapp\",\n      \"purchasable\": true\n    }\n  ],\n  \"founder\": {\n    \"quota\": 250,\n    \"sold\": 12,\n    \"remaining\": 238,\n    \"sold_out\": false\n  },\n  \"support_whatsapp_number\": \"6289638345157\"\n}"
             }
           ]
         },
@@ -265,9 +265,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/telemetry/events",
+              "raw": "{{sketyuk_api_url}}/telemetry/events",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "telemetry",
@@ -304,9 +304,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/telemetry/events",
+                  "raw": "{{sketyuk_api_url}}/telemetry/events",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "telemetry",
@@ -353,9 +353,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/telemetry/events",
+                  "raw": "{{sketyuk_api_url}}/telemetry/events",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "telemetry",
@@ -409,9 +409,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/auth/register",
+              "raw": "{{sketyuk_api_url}}/auth/register",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "auth",
@@ -448,9 +448,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/register",
+                  "raw": "{{sketyuk_api_url}}/auth/register",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -480,7 +480,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"Pendaftaran berhasil.\",\n  \"token\": \"1|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n  \"token_type\": \"Bearer\",\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": false,\n      \"package_code\": \"free\",\n      \"product_type\": \"free\",\n      \"package_name\": \"Ruangin Gratis (Free)\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T18:38:26+00:00\",\n      \"expires_at\": null,\n      \"is_expired\": false,\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      }\n    },\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\"\n  }\n}"
+              "body": "{\n  \"message\": \"Pendaftaran berhasil.\",\n  \"token\": \"1|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n  \"token_type\": \"Bearer\",\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": false,\n      \"package_code\": \"free\",\n      \"product_type\": \"free\",\n      \"package_name\": \"SketYuk! Gratis (Free)\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T18:38:26+00:00\",\n      \"expires_at\": null,\n      \"is_expired\": false,\n      \"unlocked_features\": [],\n      \"limits\": {\n        \"max_projects\": 2,\n        \"max_rooms_per_project\": 2,\n        \"max_floors_per_project\": 1,\n        \"max_wa_shares_per_day\": 1\n      }\n    },\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\"\n  }\n}"
             },
             {
               "name": "422 Validation Error",
@@ -497,9 +497,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/register",
+                  "raw": "{{sketyuk_api_url}}/auth/register",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -562,9 +562,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/auth/login",
+              "raw": "{{sketyuk_api_url}}/auth/login",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "auth",
@@ -601,9 +601,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "raw": "{{sketyuk_api_url}}/auth/login",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -650,9 +650,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "raw": "{{sketyuk_api_url}}/auth/login",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -699,9 +699,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "raw": "{{sketyuk_api_url}}/auth/login",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -748,9 +748,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/login",
+                  "raw": "{{sketyuk_api_url}}/auth/login",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -813,9 +813,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/auth/google",
+              "raw": "{{sketyuk_api_url}}/auth/google",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "auth",
@@ -844,9 +844,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/auth/me",
+              "raw": "{{sketyuk_api_url}}/auth/me",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "auth",
@@ -867,9 +867,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/me",
+                  "raw": "{{sketyuk_api_url}}/auth/me",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -900,9 +900,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/me",
+                  "raw": "{{sketyuk_api_url}}/auth/me",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -942,9 +942,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/auth/profile",
+              "raw": "{{sketyuk_api_url}}/auth/profile",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "auth",
@@ -970,9 +970,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/auth/logout",
+              "raw": "{{sketyuk_api_url}}/auth/logout",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "auth",
@@ -993,9 +993,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/auth/logout",
+                  "raw": "{{sketyuk_api_url}}/auth/logout",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "auth",
@@ -1032,9 +1032,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/auth/account",
+              "raw": "{{sketyuk_api_url}}/auth/account",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "auth",
@@ -1069,9 +1069,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/purchases/google-play",
+              "raw": "{{sketyuk_api_url}}/purchases/google-play",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "purchases",
@@ -1080,14 +1080,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+              "raw": "{\n  \"product_id\": \"sketyuk_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Dipanggil aplikasi **setelah** `BillingClient` sukses (onPurchasesUpdated) dan saat *restore purchases* (`queryPurchasesAsync`). Aman dipanggil berulang: 1 order Play = 1 transaksi.\n\nServer memverifikasi token ke Google Play Developer API, mencatat transaksi, mengaktifkan paket, lalu **acknowledge** (atau **consume** untuk Pro Pass). Aplikasi tidak perlu acknowledge sendiri.\n\n- `product_id`: ID produk/langganan di Play Console = `store_product_id` paket\n- `purchase_token`: `Purchase.getPurchaseToken()`\n\nSaat membuka billing flow, set `BillingFlowParams.setObfuscatedAccountId(user.play_obfuscated_account_id)` dari `/auth/me`; pembelian dari akun lain ditolak (403).\n\n| Status | Arti |\n|---|---|\n| 200 | Lunas, paket aktif (`user.entitlement` sudah terbaru) |\n| 202 | Pembayaran tertunda (mis. bayar tunai di minimarket); paket aktif otomatis lewat RTDN |\n| 403 | Pembelian milik akun Ruangin lain |\n| 409 | Token sudah dipakai akun lain, atau slot Lifetime Founder habis (Slot Founder sudah habis.); redeem ulang token yang sama tetap sah |\n| 422 | Validasi gagal / token tidak valid / produk tidak dikenal / langganan tidak aktif |\n| 503 | Server belum dikonfigurasi Google Play |\n\nContoh 200/202/403/409/422-token disusun dari format response kode (server lokal belum punya kredensial Google Play); 503 dan 422-validasi adalah hasil asli."
+            "description": "Dipanggil aplikasi **setelah** `BillingClient` sukses (onPurchasesUpdated) dan saat *restore purchases* (`queryPurchasesAsync`). Aman dipanggil berulang: 1 order Play = 1 transaksi.\n\nServer memverifikasi token ke Google Play Developer API, mencatat transaksi, mengaktifkan paket, lalu **acknowledge** (atau **consume** untuk Pro Pass). Aplikasi tidak perlu acknowledge sendiri.\n\n- `product_id`: ID produk/langganan di Play Console = `store_product_id` paket\n- `purchase_token`: `Purchase.getPurchaseToken()`\n\nSaat membuka billing flow, set `BillingFlowParams.setObfuscatedAccountId(user.play_obfuscated_account_id)` dari `/auth/me`; pembelian dari akun lain ditolak (403).\n\n| Status | Arti |\n|---|---|\n| 200 | Lunas, paket aktif (`user.entitlement` sudah terbaru) |\n| 202 | Pembayaran tertunda (mis. bayar tunai di minimarket); paket aktif otomatis lewat RTDN |\n| 403 | Pembelian milik akun SketYuk! lain |\n| 409 | Token sudah dipakai akun lain, atau slot Lifetime Founder habis (Slot Founder sudah habis.); redeem ulang token yang sama tetap sah |\n| 422 | Validasi gagal / token tidak valid / produk tidak dikenal / langganan tidak aktif |\n| 503 | Server belum dikonfigurasi Google Play |\n\nContoh 200/202/403/409/422-token disusun dari format response kode (server lokal belum punya kredensial Google Play); 503 dan 422-validasi adalah hasil asli."
           },
           "response": [
             {
@@ -1105,9 +1105,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "raw": "{{sketyuk_api_url}}/purchases/google-play",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "purchases",
@@ -1116,7 +1116,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "raw": "{\n  \"product_id\": \"sketyuk_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1134,7 +1134,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"Pembelian berhasil. Paket sudah aktif.\",\n  \"transaction\": {\n    \"code\": \"TRX-20261205-00002\",\n    \"status\": \"approved\",\n    \"source\": \"google_play\",\n    \"package_code\": \"ruangin_pro_monthly\",\n    \"package_name\": \"Ruangin Pro Bulanan\",\n    \"amount_idr\": 39000,\n    \"amount_paid_idr\": 39000,\n    \"payment_method\": \"google_play\",\n    \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n    \"approved_at\": \"2026-12-05T03:00:02+00:00\",\n    \"rejected_at\": null,\n    \"refunded_at\": null,\n    \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n    \"order_id\": \"GPA.3345-1234-5678-90123\",\n    \"store_product_id\": \"ruangin_pro_monthly\"\n  },\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"ruangin_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"package_name\": \"Ruangin Pro Bulanan\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-05T03:00:00+00:00\",\n      \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  }\n}"
+              "body": "{\n  \"message\": \"Pembelian berhasil. Paket sudah aktif.\",\n  \"transaction\": {\n    \"code\": \"TRX-20261205-00002\",\n    \"status\": \"approved\",\n    \"source\": \"google_play\",\n    \"package_code\": \"sketyuk_pro_monthly\",\n    \"package_name\": \"SketYuk! Pro Bulanan\",\n    \"amount_idr\": 39000,\n    \"amount_paid_idr\": 39000,\n    \"payment_method\": \"google_play\",\n    \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n    \"approved_at\": \"2026-12-05T03:00:02+00:00\",\n    \"rejected_at\": null,\n    \"refunded_at\": null,\n    \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n    \"order_id\": \"GPA.3345-1234-5678-90123\",\n    \"store_product_id\": \"sketyuk_pro_monthly\"\n  },\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"sketyuk_pro_monthly\",\n      \"product_type\": \"subscription\",\n      \"package_name\": \"SketYuk! Pro Bulanan\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-05T03:00:00+00:00\",\n      \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  }\n}"
             },
             {
               "name": "202 Accepted - pembayaran tertunda",
@@ -1151,9 +1151,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "raw": "{{sketyuk_api_url}}/purchases/google-play",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "purchases",
@@ -1162,7 +1162,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "raw": "{\n  \"product_id\": \"sketyuk_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1180,7 +1180,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"Pembayaran masih diproses Google Play. Paket aktif otomatis setelah pembayaran selesai.\",\n  \"transaction\": {\n    \"code\": \"TRX-20261205-00002\",\n    \"status\": \"pending\",\n    \"source\": \"google_play\",\n    \"package_code\": \"ruangin_pro_monthly\",\n    \"package_name\": \"Ruangin Pro Bulanan\",\n    \"amount_idr\": 39000,\n    \"amount_paid_idr\": null,\n    \"payment_method\": \"google_play\",\n    \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n    \"approved_at\": null,\n    \"rejected_at\": null,\n    \"refunded_at\": null,\n    \"expires_at\": null,\n    \"order_id\": null,\n    \"store_product_id\": \"ruangin_pro_monthly\"\n  },\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T19:27:58+00:00\",\n      \"expires_at\": \"2026-12-06T19:27:58+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  }\n}"
+              "body": "{\n  \"message\": \"Pembayaran masih diproses Google Play. Paket aktif otomatis setelah pembayaran selesai.\",\n  \"transaction\": {\n    \"code\": \"TRX-20261205-00002\",\n    \"status\": \"pending\",\n    \"source\": \"google_play\",\n    \"package_code\": \"sketyuk_pro_monthly\",\n    \"package_name\": \"SketYuk! Pro Bulanan\",\n    \"amount_idr\": 39000,\n    \"amount_paid_idr\": null,\n    \"payment_method\": \"google_play\",\n    \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n    \"approved_at\": null,\n    \"rejected_at\": null,\n    \"refunded_at\": null,\n    \"expires_at\": null,\n    \"order_id\": null,\n    \"store_product_id\": \"sketyuk_pro_monthly\"\n  },\n  \"user\": {\n    \"id\": 4,\n    \"name\": \"Postman Demo\",\n    \"email\": \"demo@example.test\",\n    \"phone\": \"081234567890\",\n    \"user_type\": \"mobile\",\n    \"is_active\": true,\n    \"play_obfuscated_account_id\": \"15ee1ae30b8b44467e8e72cc943d8909059a87195ff0c9dda4cd75cf9ffc1347\",\n    \"roles\": [\n      \"staff\"\n    ],\n    \"permissions\": [],\n    \"entitlement\": {\n      \"is_pro\": true,\n      \"package_code\": \"pro_pass_2d\",\n      \"product_type\": \"pass\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"is_lifetime\": false,\n      \"started_at\": \"2026-12-04T19:27:58+00:00\",\n      \"expires_at\": \"2026-12-06T19:27:58+00:00\",\n      \"is_expired\": false,\n      \"unlocked_features\": [\n        \"unlimited_projects\",\n        \"unlimited_rooms\",\n        \"multi_floor_building\",\n        \"camera_measure\",\n        \"camera_floor_trace\",\n        \"photo_tracing\",\n        \"whatsapp_share_unlimited\",\n        \"white_label_branding\",\n        \"excel_export\",\n        \"dxf_cad_export\",\n        \"model_3d_export\",\n        \"pdf_quotation_export\",\n        \"custom_pricebook_permanent\",\n        \"client_quote_margin\",\n        \"project_templates_and_duplicate\",\n        \"labor_hok_calculator\",\n        \"material_scenario_comparison\",\n        \"shopping_list_budget_control\",\n        \"survey_photo_annotation\",\n        \"local_backup_restore\"\n      ],\n      \"limits\": {\n        \"max_projects\": null,\n        \"max_rooms_per_project\": null,\n        \"max_floors_per_project\": null,\n        \"max_wa_shares_per_day\": null\n      }\n    }\n  }\n}"
             },
             {
               "name": "403 Akun lain",
@@ -1197,9 +1197,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "raw": "{{sketyuk_api_url}}/purchases/google-play",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "purchases",
@@ -1208,7 +1208,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "raw": "{\n  \"product_id\": \"sketyuk_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1226,7 +1226,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"Pembelian ini dibuat dari akun Ruangin lain.\"\n}"
+              "body": "{\n  \"message\": \"Pembelian ini dibuat dari akun SketYuk! lain.\"\n}"
             },
             {
               "name": "409 Token sudah dipakai",
@@ -1243,9 +1243,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "raw": "{{sketyuk_api_url}}/purchases/google-play",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "purchases",
@@ -1254,7 +1254,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "raw": "{\n  \"product_id\": \"sketyuk_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1272,7 +1272,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"Pembelian ini sudah terhubung ke akun Ruangin lain.\"\n}"
+              "body": "{\n  \"message\": \"Pembelian ini sudah terhubung ke akun SketYuk! lain.\"\n}"
             },
             {
               "name": "422 Token tidak valid",
@@ -1289,9 +1289,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "raw": "{{sketyuk_api_url}}/purchases/google-play",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "purchases",
@@ -1300,7 +1300,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
+                  "raw": "{\n  \"product_id\": \"sketyuk_pro_monthly\",\n  \"purchase_token\": \"<purchaseToken dari BillingClient>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1335,9 +1335,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "raw": "{{sketyuk_api_url}}/purchases/google-play",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "purchases",
@@ -1381,9 +1381,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/purchases/google-play",
+                  "raw": "{{sketyuk_api_url}}/purchases/google-play",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "purchases",
@@ -1392,7 +1392,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"product_id\": \"ruangin_pro_monthly\",\n  \"purchase_token\": \"opaque-token-from-BillingClient\"\n}",
+                  "raw": "{\n  \"product_id\": \"sketyuk_pro_monthly\",\n  \"purchase_token\": \"opaque-token-from-BillingClient\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1425,9 +1425,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/transactions",
+              "raw": "{{sketyuk_api_url}}/transactions",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "transactions"
@@ -1447,9 +1447,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/transactions",
+                  "raw": "{{sketyuk_api_url}}/transactions",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "transactions"
@@ -1466,7 +1466,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"transactions\": [\n    {\n      \"code\": \"TRX-20261205-00002\",\n      \"status\": \"approved\",\n      \"source\": \"google_play\",\n      \"package_code\": \"ruangin_pro_monthly\",\n      \"package_name\": \"Ruangin Pro Bulanan\",\n      \"amount_idr\": 39000,\n      \"amount_paid_idr\": 39000,\n      \"payment_method\": \"google_play\",\n      \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n      \"approved_at\": \"2026-12-05T03:00:02+00:00\",\n      \"rejected_at\": null,\n      \"refunded_at\": null,\n      \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n      \"order_id\": \"GPA.3345-1234-5678-90123\",\n      \"store_product_id\": \"ruangin_pro_monthly\"\n    },\n    {\n      \"code\": \"TRX-20261204-00001\",\n      \"status\": \"approved\",\n      \"source\": \"upgrade_request\",\n      \"package_code\": \"pro_pass_2d\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"amount_idr\": 15000,\n      \"amount_paid_idr\": 15000,\n      \"payment_method\": \"manual_wa\",\n      \"requested_at\": \"2026-12-04T18:38:43+00:00\",\n      \"approved_at\": \"2026-12-04T19:27:58+00:00\",\n      \"rejected_at\": null,\n      \"refunded_at\": null,\n      \"expires_at\": null,\n      \"order_id\": null,\n      \"store_product_id\": null\n    }\n  ],\n  \"count\": 2\n}"
+              "body": "{\n  \"transactions\": [\n    {\n      \"code\": \"TRX-20261205-00002\",\n      \"status\": \"approved\",\n      \"source\": \"google_play\",\n      \"package_code\": \"sketyuk_pro_monthly\",\n      \"package_name\": \"SketYuk! Pro Bulanan\",\n      \"amount_idr\": 39000,\n      \"amount_paid_idr\": 39000,\n      \"payment_method\": \"google_play\",\n      \"requested_at\": \"2026-12-05T03:00:00+00:00\",\n      \"approved_at\": \"2026-12-05T03:00:02+00:00\",\n      \"rejected_at\": null,\n      \"refunded_at\": null,\n      \"expires_at\": \"2027-01-05T03:00:00+00:00\",\n      \"order_id\": \"GPA.3345-1234-5678-90123\",\n      \"store_product_id\": \"sketyuk_pro_monthly\"\n    },\n    {\n      \"code\": \"TRX-20261204-00001\",\n      \"status\": \"approved\",\n      \"source\": \"upgrade_request\",\n      \"package_code\": \"pro_pass_2d\",\n      \"package_name\": \"Pro Pass 2 Hari\",\n      \"amount_idr\": 15000,\n      \"amount_paid_idr\": 15000,\n      \"payment_method\": \"manual_wa\",\n      \"requested_at\": \"2026-12-04T18:38:43+00:00\",\n      \"approved_at\": \"2026-12-04T19:27:58+00:00\",\n      \"rejected_at\": null,\n      \"refunded_at\": null,\n      \"expires_at\": null,\n      \"order_id\": null,\n      \"store_product_id\": null\n    }\n  ],\n  \"count\": 2\n}"
             },
             {
               "name": "200 OK - data lokal asli",
@@ -1479,9 +1479,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/transactions",
+                  "raw": "{{sketyuk_api_url}}/transactions",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "transactions"
@@ -1517,9 +1517,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/google-play/rtdn?token={{rtdn_token}}",
+              "raw": "{{sketyuk_api_url}}/google-play/rtdn?token={{rtdn_token}}",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "google-play",
@@ -1534,7 +1534,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5ydWFuZ2luLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/ruangin/subscriptions/play-rtdn\"\n}",
+              "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5za2V0eXVrLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/sketyuk/subscriptions/play-rtdn\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1562,9 +1562,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/google-play/rtdn?token={{rtdn_token}}",
+                  "raw": "{{sketyuk_api_url}}/google-play/rtdn?token={{rtdn_token}}",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "google-play",
@@ -1579,7 +1579,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5ydWFuZ2luLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/ruangin/subscriptions/play-rtdn\"\n}",
+                  "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5za2V0eXVrLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/sketyuk/subscriptions/play-rtdn\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1617,9 +1617,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/google-play/rtdn?token={{rtdn_token}}",
+                  "raw": "{{sketyuk_api_url}}/google-play/rtdn?token={{rtdn_token}}",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "google-play",
@@ -1634,7 +1634,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5ydWFuZ2luLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/ruangin/subscriptions/play-rtdn\"\n}",
+                  "raw": "{\n  \"message\": {\n    \"data\": \"eyJ2ZXJzaW9uIjoiMS4wIiwicGFja2FnZU5hbWUiOiJpZC5za2V0eXVrLmFwcCIsImV2ZW50VGltZU1pbGxpcyI6IjE3OTY0NDMyMDAwMDAiLCJzdWJzY3JpcHRpb25Ob3RpZmljYXRpb24iOnsidmVyc2lvbiI6IjEuMCIsIm5vdGlmaWNhdGlvblR5cGUiOjIsInB1cmNoYXNlVG9rZW4iOiI8cHVyY2hhc2VUb2tlbj4iLCJzdWJzY3JpcHRpb25JZCI6InJ1YW5naW5fcHJvX21vbnRobHkifX0=\",\n    \"messageId\": \"1234567890\",\n    \"publishTime\": \"2026-12-05T03:00:00Z\"\n  },\n  \"subscription\": \"projects/sketyuk/subscriptions/play-rtdn\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1675,9 +1675,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback",
+              "raw": "{{sketyuk_api_url}}/feedback",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback"
@@ -1697,9 +1697,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback",
+                  "raw": "{{sketyuk_api_url}}/feedback",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback"
@@ -1729,9 +1729,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback?category=bug_report&sort=new",
+                  "raw": "{{sketyuk_api_url}}/feedback?category=bug_report&sort=new",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback"
@@ -1777,9 +1777,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback",
+              "raw": "{{sketyuk_api_url}}/feedback",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback"
@@ -1812,9 +1812,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback",
+                  "raw": "{{sketyuk_api_url}}/feedback",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback"
@@ -1857,9 +1857,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback",
+                  "raw": "{{sketyuk_api_url}}/feedback",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback"
@@ -1900,16 +1900,16 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}",
+              "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback",
                 "{{feedback_id}}"
               ]
             },
-            "description": "Detail masukan + komentar yang tampil (urut lama ke baru). Balasan admin punya `is_staff: true` dan nama \"Tim Ruangin\". 404 bila dihapus atau disembunyikan (kecuali milik sendiri)."
+            "description": "Detail masukan + komentar yang tampil (urut lama ke baru). Balasan admin punya `is_staff: true` dan nama \"Tim SketYuk!\". 404 bila dihapus atau disembunyikan (kecuali milik sendiri)."
           },
           "response": [
             {
@@ -1923,9 +1923,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}",
+                  "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback",
@@ -1943,7 +1943,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"feedback\": {\n    \"id\": 1,\n    \"category\": {\n      \"code\": \"feature_idea\",\n      \"label\": \"Ide Fitur\"\n    },\n    \"reporter_role\": {\n      \"code\": \"homeowner\",\n      \"label\": \"Pemilik Rumah\"\n    },\n    \"status\": {\n      \"code\": \"in_progress\",\n      \"label\": \"Dikerjakan\"\n    },\n    \"title\": \"Katalog Furnitur & Sanitari 3D\",\n    \"description\": \"Tambahkan objek kloset, wastafel, kitchen set, dan tempat tidur di Canvas 2D & Preview 3D.\",\n    \"upvotes_count\": 1,\n    \"comments_count\": 2,\n    \"has_upvoted\": true,\n    \"is_mine\": true,\n    \"is_hidden\": false,\n    \"author\": {\n      \"name\": \"Postman Demo\"\n    },\n    \"status_changed_at\": \"2026-12-06T07:16:52+00:00\",\n    \"created_at\": \"2026-12-06T07:16:46+00:00\",\n    \"updated_at\": \"2026-12-06T07:16:52+00:00\"\n  },\n  \"comments\": [\n    {\n      \"id\": 1,\n      \"body\": \"Kalau bisa sekalian ukuran standar kloset duduk & jongkok.\",\n      \"is_staff\": false,\n      \"is_mine\": true,\n      \"author\": {\n        \"name\": \"Postman Demo\"\n      },\n      \"created_at\": \"2026-12-06T07:16:49+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"body\": \"Terima kasih! Katalog furnitur sedang kami kerjakan untuk rilis 1.5.\",\n      \"is_staff\": true,\n      \"is_mine\": false,\n      \"author\": {\n        \"name\": \"Tim Ruangin\"\n      },\n      \"created_at\": \"2026-12-06T07:16:52+00:00\"\n    }\n  ]\n}"
+              "body": "{\n  \"feedback\": {\n    \"id\": 1,\n    \"category\": {\n      \"code\": \"feature_idea\",\n      \"label\": \"Ide Fitur\"\n    },\n    \"reporter_role\": {\n      \"code\": \"homeowner\",\n      \"label\": \"Pemilik Rumah\"\n    },\n    \"status\": {\n      \"code\": \"in_progress\",\n      \"label\": \"Dikerjakan\"\n    },\n    \"title\": \"Katalog Furnitur & Sanitari 3D\",\n    \"description\": \"Tambahkan objek kloset, wastafel, kitchen set, dan tempat tidur di Canvas 2D & Preview 3D.\",\n    \"upvotes_count\": 1,\n    \"comments_count\": 2,\n    \"has_upvoted\": true,\n    \"is_mine\": true,\n    \"is_hidden\": false,\n    \"author\": {\n      \"name\": \"Postman Demo\"\n    },\n    \"status_changed_at\": \"2026-12-06T07:16:52+00:00\",\n    \"created_at\": \"2026-12-06T07:16:46+00:00\",\n    \"updated_at\": \"2026-12-06T07:16:52+00:00\"\n  },\n  \"comments\": [\n    {\n      \"id\": 1,\n      \"body\": \"Kalau bisa sekalian ukuran standar kloset duduk & jongkok.\",\n      \"is_staff\": false,\n      \"is_mine\": true,\n      \"author\": {\n        \"name\": \"Postman Demo\"\n      },\n      \"created_at\": \"2026-12-06T07:16:49+00:00\"\n    },\n    {\n      \"id\": 2,\n      \"body\": \"Terima kasih! Katalog furnitur sedang kami kerjakan untuk rilis 1.5.\",\n      \"is_staff\": true,\n      \"is_mine\": false,\n      \"author\": {\n        \"name\": \"Tim SketYuk!\"\n      },\n      \"created_at\": \"2026-12-06T07:16:52+00:00\"\n    }\n  ]\n}"
             },
             {
               "name": "404 Not Found",
@@ -1956,9 +1956,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}",
+                  "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback",
@@ -1976,7 +1976,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"No query results for model [App\\\\Models\\\\Feedback] 999999\",\n  \"exception\": \"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\NotFoundHttpException\",\n  \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Exceptions\\\\Handler.php\",\n  \"line\": 679,\n  \"trace\": [\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Exceptions\\\\Handler.php\",\n      \"line\": 627,\n      \"function\": \"prepareException\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Exceptions\\\\Handler\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Pipeline.php\",\n      \"line\": 51,\n      \"function\": \"render\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Exceptions\\\\Handler\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 182,\n      \"function\": \"handleException\",\n      \"class\": \"Illuminate\\\\Routing\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\app\\\\Http\\\\Middleware\\\\EnsureUserIsActive.php\",\n      \"line\": 34,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"App\\\\Http\\\\Middleware\\\\EnsureUserIsActive\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings.php\",\n      \"line\": 50,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Auth\\\\Middleware\\\\Authenticate.php\",\n      \"line\": 63,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Auth\\\\Middleware\\\\Authenticate\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 137,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 821,\n      \"function\": \"then\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 800,\n      \"function\": \"runRouteWithinStack\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 764,\n      \"function\": \"runRoute\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 753,\n      \"function\": \"dispatchToRoute\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n      \"line\": 200,\n      \"function\": \"dispatch\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 180,\n      \"function\": \"Illuminate\\\\Foundation\\\\Http\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\inertiajs\\\\inertia-laravel\\\\src\\\\Middleware\\\\EnsureGetOnRedirect.php\",\n      \"line\": 19,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Inertia\\\\Middleware\\\\EnsureGetOnRedirect\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\n      \"line\": 38,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull.php\",\n      \"line\": 31,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\n      \"line\": 38,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings.php\",\n      \"line\": 51,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize.php\",\n      \"line\": 27,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance.php\",\n      \"line\": 109,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\HandleCors.php\",\n      \"line\": 74,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\HandleCors\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\TrustProxies.php\",\n      \"line\": 58,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\TrustProxies\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks.php\",\n      \"line\": 22,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding.php\",\n      \"line\": 26,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\inertiajs\\\\inertia-laravel\\\\src\\\\Middleware\\\\EnsureDeferredCallbacksRun.php\",\n      \"line\": 21,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Inertia\\\\Middleware\\\\EnsureDeferredCallbacksRun\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 137,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n      \"line\": 175,\n      \"function\": \"then\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n      \"line\": 144,\n      \"function\": \"sendRequestThroughRouter\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Application.php\",\n      \"line\": 1220,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\public\\\\index.php\",\n      \"line\": 20,\n      \"function\": \"handleRequest\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Application\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\Ruangin-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\resources\\\\server.php\",\n      \"line\": 23,\n      \"function\": \"require_once\"\n    }\n  ]\n}"
+              "body": "{\n  \"message\": \"No query results for model [App\\\\Models\\\\Feedback] 999999\",\n  \"exception\": \"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\NotFoundHttpException\",\n  \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Exceptions\\\\Handler.php\",\n  \"line\": 679,\n  \"trace\": [\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Exceptions\\\\Handler.php\",\n      \"line\": 627,\n      \"function\": \"prepareException\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Exceptions\\\\Handler\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Pipeline.php\",\n      \"line\": 51,\n      \"function\": \"render\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Exceptions\\\\Handler\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 182,\n      \"function\": \"handleException\",\n      \"class\": \"Illuminate\\\\Routing\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\app\\\\Http\\\\Middleware\\\\EnsureUserIsActive.php\",\n      \"line\": 34,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"App\\\\Http\\\\Middleware\\\\EnsureUserIsActive\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings.php\",\n      \"line\": 50,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Auth\\\\Middleware\\\\Authenticate.php\",\n      \"line\": 63,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Auth\\\\Middleware\\\\Authenticate\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 137,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 821,\n      \"function\": \"then\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 800,\n      \"function\": \"runRouteWithinStack\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 764,\n      \"function\": \"runRoute\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\n      \"line\": 753,\n      \"function\": \"dispatchToRoute\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n      \"line\": 200,\n      \"function\": \"dispatch\",\n      \"class\": \"Illuminate\\\\Routing\\\\Router\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 180,\n      \"function\": \"Illuminate\\\\Foundation\\\\Http\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\inertiajs\\\\inertia-laravel\\\\src\\\\Middleware\\\\EnsureGetOnRedirect.php\",\n      \"line\": 19,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Inertia\\\\Middleware\\\\EnsureGetOnRedirect\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\n      \"line\": 38,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull.php\",\n      \"line\": 31,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\n      \"line\": 38,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings.php\",\n      \"line\": 51,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize.php\",\n      \"line\": 27,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance.php\",\n      \"line\": 109,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\HandleCors.php\",\n      \"line\": 74,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\HandleCors\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\TrustProxies.php\",\n      \"line\": 58,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\TrustProxies\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks.php\",\n      \"line\": 22,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding.php\",\n      \"line\": 26,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\inertiajs\\\\inertia-laravel\\\\src\\\\Middleware\\\\EnsureDeferredCallbacksRun.php\",\n      \"line\": 21,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 219,\n      \"function\": \"handle\",\n      \"class\": \"Inertia\\\\Middleware\\\\EnsureDeferredCallbacksRun\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\n      \"line\": 137,\n      \"function\": \"Illuminate\\\\Pipeline\\\\{closure}\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n      \"line\": 175,\n      \"function\": \"then\",\n      \"class\": \"Illuminate\\\\Pipeline\\\\Pipeline\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\n      \"line\": 144,\n      \"function\": \"sendRequestThroughRouter\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Application.php\",\n      \"line\": 1220,\n      \"function\": \"handle\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\public\\\\index.php\",\n      \"line\": 20,\n      \"function\": \"handleRequest\",\n      \"class\": \"Illuminate\\\\Foundation\\\\Application\",\n      \"type\": \"->\"\n    },\n    {\n      \"file\": \"C:\\\\laragon\\\\www\\\\SketYuk-Web\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\resources\\\\server.php\",\n      \"line\": 23,\n      \"function\": \"require_once\"\n    }\n  ]\n}"
             }
           ]
         },
@@ -1991,9 +1991,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/upvote",
+              "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/upvote",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback",
@@ -2015,9 +2015,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/upvote",
+                  "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/upvote",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback",
@@ -2051,9 +2051,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/upvote",
+              "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/upvote",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback",
@@ -2075,9 +2075,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/upvote",
+                  "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/upvote",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback",
@@ -2115,9 +2115,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/comments",
+              "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/comments",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback",
@@ -2152,9 +2152,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/comments",
+                  "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/comments",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback",
@@ -2199,9 +2199,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/comments",
+                  "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/comments",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "feedback",
@@ -2248,9 +2248,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/report",
+              "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/report",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback",
@@ -2281,9 +2281,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/feedback/{{feedback_id}}/comments/{{comment_id}}/report",
+              "raw": "{{sketyuk_api_url}}/feedback/{{feedback_id}}/comments/{{comment_id}}/report",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "feedback",
@@ -2317,9 +2317,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/pricebook",
+              "raw": "{{sketyuk_api_url}}/pricebook",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "pricebook"
@@ -2339,9 +2339,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/pricebook",
+                  "raw": "{{sketyuk_api_url}}/pricebook",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "pricebook"
@@ -2373,9 +2373,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/pricebook?category=wall",
+              "raw": "{{sketyuk_api_url}}/pricebook?category=wall",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "pricebook"
@@ -2401,9 +2401,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/pricebook?category=wall",
+                  "raw": "{{sketyuk_api_url}}/pricebook?category=wall",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "pricebook"
@@ -2441,9 +2441,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
+              "raw": "{{sketyuk_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "pricebook"
@@ -2469,9 +2469,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
+                  "raw": "{{sketyuk_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "pricebook"
@@ -2507,9 +2507,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
+                  "raw": "{{sketyuk_api_url}}/pricebook?updated_after=2026-12-04T19:44:49.726Z",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "pricebook"
@@ -2552,9 +2552,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/projects",
+              "raw": "{{sketyuk_api_url}}/projects",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "projects"
@@ -2574,9 +2574,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/projects",
+                  "raw": "{{sketyuk_api_url}}/projects",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "projects"
@@ -2606,9 +2606,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/projects?updated_after=2026-12-04T19:35:53.379Z",
+                  "raw": "{{sketyuk_api_url}}/projects?updated_after=2026-12-04T19:35:53.379Z",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "projects"
@@ -2660,9 +2660,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/projects/sync",
+              "raw": "{{sketyuk_api_url}}/projects/sync",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "projects",
@@ -2706,9 +2706,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/projects/sync",
+                  "raw": "{{sketyuk_api_url}}/projects/sync",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "projects",
@@ -2762,9 +2762,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/projects/sync",
+                  "raw": "{{sketyuk_api_url}}/projects/sync",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "projects",
@@ -2818,9 +2818,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/projects/sync",
+                  "raw": "{{sketyuk_api_url}}/projects/sync",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "projects",
@@ -2862,9 +2862,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/projects/{{project_uuid}}",
+              "raw": "{{sketyuk_api_url}}/projects/{{project_uuid}}",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "projects",
@@ -2885,9 +2885,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/projects/{{project_uuid}}",
+                  "raw": "{{sketyuk_api_url}}/projects/{{project_uuid}}",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "projects",
@@ -2918,9 +2918,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/projects/{{project_uuid}}",
+                  "raw": "{{sketyuk_api_url}}/projects/{{project_uuid}}",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "projects",
@@ -2953,9 +2953,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/quick-calc",
+              "raw": "{{sketyuk_api_url}}/quick-calc",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "quick-calc"
@@ -2975,9 +2975,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/quick-calc",
+                  "raw": "{{sketyuk_api_url}}/quick-calc",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "quick-calc"
@@ -3023,9 +3023,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/quick-calc/sync",
+              "raw": "{{sketyuk_api_url}}/quick-calc/sync",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "quick-calc",
@@ -3069,9 +3069,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/quick-calc/sync",
+                  "raw": "{{sketyuk_api_url}}/quick-calc/sync",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "quick-calc",
@@ -3125,9 +3125,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/quick-calc/sync",
+                  "raw": "{{sketyuk_api_url}}/quick-calc/sync",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "quick-calc",
@@ -3169,9 +3169,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/quick-calc/{{quick_calc_uuid}}",
+              "raw": "{{sketyuk_api_url}}/quick-calc/{{quick_calc_uuid}}",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "quick-calc",
@@ -3192,9 +3192,9 @@
                   }
                 ],
                 "url": {
-                  "raw": "{{ruangin_api_url}}/quick-calc/{{quick_calc_uuid}}",
+                  "raw": "{{sketyuk_api_url}}/quick-calc/{{quick_calc_uuid}}",
                   "host": [
-                    "{{ruangin_api_url}}"
+                    "{{sketyuk_api_url}}"
                   ],
                   "path": [
                     "quick-calc",
@@ -3236,9 +3236,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/material-suggestions",
+              "raw": "{{sketyuk_api_url}}/material-suggestions",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "material-suggestions"
@@ -3263,9 +3263,9 @@
               }
             ],
             "url": {
-              "raw": "{{ruangin_api_url}}/materials/global?updated_since=",
+              "raw": "{{sketyuk_api_url}}/materials/global?updated_since=",
               "host": [
-                "{{ruangin_api_url}}"
+                "{{sketyuk_api_url}}"
               ],
               "path": [
                 "materials",

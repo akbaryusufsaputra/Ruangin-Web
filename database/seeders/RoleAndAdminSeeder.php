@@ -88,9 +88,9 @@ class RoleAndAdminSeeder extends Seeder
             'deleted_at' => null,
         ]);
 
-        $this->seedUser('admin@ruangin.local', 'Super Admin Ruangin', '081200000001', 'admin', 'super-admin');
-        $this->seedUser('koordinator@ruangin.local', 'Koordinator Produksi', '081200000002', 'admin', 'admin');
-        $this->seedUser('staff@ruangin.local', 'Surveyor Lapangan 1', '081200000003', 'mobile', 'staff');
+        $this->seedUser('admin@sketyuk.local', 'Super Admin SketYuk!', '081200000001', 'admin', 'super-admin');
+        $this->seedUser('koordinator@sketyuk.local', 'Koordinator Produksi', '081200000002', 'admin', 'admin');
+        $this->seedUser('staff@sketyuk.local', 'Surveyor Lapangan 1', '081200000003', 'mobile', 'staff');
     }
 
     private function seedUser(string $email, string $name, string $phone, string $type, string $roleSlug): void

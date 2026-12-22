@@ -25,7 +25,7 @@ class MaterialSuggestionApiTest extends TestCase
         parent::setUp();
         Mail::fake();
         $this->seed(DatabaseSeeder::class);
-        $this->staff = User::where('email', 'staff@ruangin.local')->firstOrFail();
+        $this->staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
     }
 
     private function payload(string $id, int $version = 1, array $override = []): array
@@ -52,7 +52,7 @@ class MaterialSuggestionApiTest extends TestCase
 
     public function test_pro_packages_unlock_custom_materials_and_quick_calc_pro(): void
     {
-        $pro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
+        $pro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
         $this->staff->update(['package_id' => $pro->id, 'package_expires_at' => now()->addMonth()]);
         $token = $this->staff->createToken('hp')->plainTextToken;
 
@@ -91,7 +91,7 @@ class MaterialSuggestionApiTest extends TestCase
         $this->assertSame(350000, $suggestion->material_json['items'][0]['price_idr']);
 
         // Rejected v1, then the user edits it: v2 is the same suggestion, back in the queue.
-        $suggestion->reject(User::where('email', 'admin@ruangin.local')->firstOrFail(), 'kurang jelas');
+        $suggestion->reject(User::where('email', 'admin@sketyuk.local')->firstOrFail(), 'kurang jelas');
         $this->postJson('/api/v1/material-suggestions', $this->payload($id, 2, ['name' => 'Lantai epoxy garasi 2 lapis']))
             ->assertCreated();
 
@@ -135,7 +135,7 @@ class MaterialSuggestionApiTest extends TestCase
 
     public function test_approved_material_appears_in_global_catalogue_and_withdraw_hides_it(): void
     {
-        $admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         Sanctum::actingAs($this->staff);
         $id = (string) Str::uuid();
         $this->postJson('/api/v1/material-suggestions', $this->payload($id))->assertCreated();
@@ -181,7 +181,7 @@ class MaterialSuggestionApiTest extends TestCase
 
     public function test_reject_needs_a_note(): void
     {
-        $admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         Sanctum::actingAs($this->staff);
         $this->postJson('/api/v1/material-suggestions', $this->payload((string) Str::uuid()))->assertCreated();
         $suggestion = MaterialSuggestion::firstOrFail();

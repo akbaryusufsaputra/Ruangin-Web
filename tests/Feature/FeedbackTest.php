@@ -30,7 +30,7 @@ class FeedbackTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $this->rina = $this->mobileUser('Rina Kontraktor', 'rina@example.test');
         $this->budi = $this->mobileUser('Budi Tukang', 'budi@example.test');
-        $this->admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $this->admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
     }
 
     private function mobileUser(string $name, string $email): User
@@ -233,7 +233,7 @@ class FeedbackTest extends TestCase
             ->assertJsonPath('comments.0.body', 'Setuju, butuh banget kitchen set.')
             ->assertJsonPath('comments.0.is_mine', false)
             ->assertJsonPath('comments.1.is_staff', true)
-            ->assertJsonPath('comments.1.author.name', 'Tim Ruangin');
+            ->assertJsonPath('comments.1.author.name', 'Tim SketYuk!');
     }
 
     public function test_hidden_feedback_is_only_visible_to_its_author(): void

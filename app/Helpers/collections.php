@@ -2,8 +2,8 @@
 
 /*
  * Shared helpers, ported from med-expo's app/Helpers/collections.php.
- * Only the parts Ruangin uses are kept; the per-audience branches
- * (participant, sponsor, faculty) are dropped because Ruangin has one panel type.
+ * Only the parts SketYuk! uses are kept; the per-audience branches
+ * (participant, sponsor, faculty) are dropped because SketYuk! has one panel type.
  */
 
 use App\Models\ActivityLog;
@@ -144,7 +144,7 @@ if (! function_exists('format_money')) {
 
 if (! function_exists('log_activity')) {
     /**
-     * med-expo's log_activity() signature, written to Ruangin's own activity_logs table.
+     * med-expo's log_activity() signature, written to SketYuk!'s own activity_logs table.
      */
     function log_activity(string $description, ?Model $model = null, array $extra = [], $causer = null, ?string $action = null): ActivityLog
     {

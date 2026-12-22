@@ -1,7 +1,7 @@
 <?php
 
 /*
- * AHSP (Analisa Harga Satuan Pekerjaan) contract shared with the Ruangin app.
+ * AHSP (Analisa Harga Satuan Pekerjaan) contract shared with the SketYuk! app.
  * See GET /api/v1/ahsp. Work keys are owned by the app: they name the volumes it
  * measures from the floor plan, so this list only changes together with the app.
  */

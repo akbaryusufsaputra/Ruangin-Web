@@ -13,7 +13,7 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** In-app "Masukan & Lapor Bug": triage status, reply as Tim Ruangin, hide spam. */
+/** In-app "Masukan & Lapor Bug": triage status, reply as Tim SketYuk!, hide spam. */
 class FeedbackController extends CrudController
 {
     protected string $model = Feedback::class;

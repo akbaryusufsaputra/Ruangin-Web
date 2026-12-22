@@ -36,7 +36,7 @@ class AhspAndPriceListTest extends TestCase
         $id = $this->postJson('/api/v1/auth/register', ['name' => 'Rina', 'email' => 'rina@example.test', 'password' => 'password123'])
             ->assertCreated()->json('user.id');
         $this->user = User::findOrFail($id);
-        $this->admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $this->admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
 
         Region::insert([
             ['code' => '32', 'name' => 'Jawa Barat', 'level' => 'province', 'parent_code' => null, 'is_active' => true, 'created_at' => now(), 'updated_at' => now()],
@@ -396,7 +396,7 @@ class AhspAndPriceListTest extends TestCase
         $library = $this->library(published: false);
         $list = $this->priceList(published: false);
 
-        foreach (['admin@ruangin.local', 'koordinator@ruangin.local'] as $email) {
+        foreach (['admin@sketyuk.local', 'koordinator@sketyuk.local'] as $email) {
             $admin = User::where('email', $email)->firstOrFail();
             $this->actingAs($admin)->get('/backend/ahsp')->assertOk();
             $this->actingAs($admin)->get('/backend/price-lists')->assertOk();

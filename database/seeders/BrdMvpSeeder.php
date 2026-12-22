@@ -15,7 +15,7 @@ class BrdMvpSeeder extends Seeder
     {
         // BRD actor roles now live in RoleAndAdminSeeder (med-expo role format).
 
-        // 2. Seed 20 Canonical Features matching AppFeature enum in ruangin_app
+        // 2. Seed 20 Canonical Features matching AppFeature enum in sketyuk_app
         $features = [
             ['feature_code' => 'unlimited_projects', 'name' => 'Proyek Tanpa Batas', 'category' => 'core', 'sort_order' => 1],
             ['feature_code' => 'unlimited_rooms', 'name' => 'Ruangan Tanpa Batas per Proyek', 'category' => 'core', 'sort_order' => 2],
@@ -57,9 +57,9 @@ class BrdMvpSeeder extends Seeder
         // 3. Align Master Packages with all 5 paid SKUs + Free from BRD Section 2
         $skuUpdates = [
             'free' => ['product_type' => 'free', 'store_product_id' => null, 'sort_order' => 1],
-            'ruangin_pro_monthly' => ['product_type' => 'subscription', 'store_product_id' => 'ruangin_pro_monthly', 'sort_order' => 4],
-            'ruangin_pro_yearly' => ['product_type' => 'subscription', 'store_product_id' => 'ruangin_pro_yearly', 'sort_order' => 5],
-            'ruangin_pro_lifetime' => ['product_type' => 'lifetime', 'store_product_id' => 'ruangin_pro_lifetime', 'sort_order' => 6],
+            'sketyuk_pro_monthly' => ['product_type' => 'subscription', 'store_product_id' => 'sketyuk_pro_monthly', 'sort_order' => 4],
+            'sketyuk_pro_yearly' => ['product_type' => 'subscription', 'store_product_id' => 'sketyuk_pro_yearly', 'sort_order' => 5],
+            'sketyuk_pro_lifetime' => ['product_type' => 'lifetime', 'store_product_id' => 'sketyuk_pro_lifetime', 'sort_order' => 6],
         ];
 
         foreach ($skuUpdates as $code => $attrs) {
@@ -70,7 +70,7 @@ class BrdMvpSeeder extends Seeder
             ['code' => 'pro_pass_2d'],
             [
                 'product_type' => 'pass',
-                'store_product_id' => 'ruangin_pro_pass_2d',
+                'store_product_id' => 'sketyuk_pro_pass_2d',
                 'name' => 'Pro Pass 2 Hari',
                 'price_idr' => 15000,
                 'price_label' => 'Rp15.000 / 2 hari',
@@ -87,7 +87,7 @@ class BrdMvpSeeder extends Seeder
             ['code' => 'quick_calc_unlock'],
             [
                 'product_type' => 'one_time_unlock',
-                'store_product_id' => 'ruangin_quick_calc_unlock',
+                'store_product_id' => 'sketyuk_quick_calc_unlock',
                 'name' => 'Quick Calc Spesialis Unlock',
                 'price_idr' => 49000,
                 'price_label' => 'Rp49.000 (1× bayar)',
@@ -124,10 +124,10 @@ class BrdMvpSeeder extends Seeder
 
         // Map every feature to the full Pro packages; the lifetime ones also get the priority extras.
         $proFeatureIds = array_values(array_diff_key($featureIdsByCode, array_flip($lifetimeOnly)));
-        foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly'] as $proCode) {
+        foreach (['pro_pass_2d', 'sketyuk_pro_monthly', 'sketyuk_pro_yearly'] as $proCode) {
             Package::where('code', $proCode)->first()?->entitledFeatures()->sync($proFeatureIds);
         }
-        foreach (['ruangin_pro_lifetime', Package::SAHABAT_SKET_CODE] as $lifetimeCode) {
+        foreach (['sketyuk_pro_lifetime', Package::SAHABAT_SKET_CODE] as $lifetimeCode) {
             Package::where('code', $lifetimeCode)->first()?->entitledFeatures()->sync(array_values($featureIdsByCode));
         }
 
@@ -142,7 +142,7 @@ class BrdMvpSeeder extends Seeder
         ]);
 
         // 4. Seed Default App Configs with v1 history (FR-08)
-        $admin = User::where('email', 'admin@ruangin.local')->first();
+        $admin = User::where('email', 'admin@sketyuk.local')->first();
         $defaultConfigs = [
             ['config_key' => 'min_app_version', 'description' => 'Versi minimum aplikasi Android yang diizinkan', 'data_type' => 'string', 'is_public' => true, 'value' => '1.0.0'],
             ['config_key' => 'latest_app_version', 'description' => 'Versi rilis terbaru aplikasi Android di Play Store', 'data_type' => 'string', 'is_public' => true, 'value' => '1.0.0'],
@@ -176,10 +176,10 @@ class BrdMvpSeeder extends Seeder
 
         // 5. Seed Sample FAQ & Release Note Content Items (FR-09)
         ContentItem::firstOrCreate(
-            ['title' => 'Apakah Ruangin bisa dipakai tanpa sinyal internet?'],
+            ['title' => 'Apakah SketYuk! bisa dipakai tanpa sinyal internet?'],
             [
                 'content_type' => 'faq',
-                'body' => 'Ya! Ruangin dirancang offline-first. Seluruh pengukuran ruangan, sketsa 2D/3D, dan kalkulasi kebutuhan material berjalan 100% di HP Anda tanpa internet.',
+                'body' => 'Ya! SketYuk! dirancang offline-first. Seluruh pengukuran ruangan, sketsa 2D/3D, dan kalkulasi kebutuhan material berjalan 100% di HP Anda tanpa internet.',
                 'status' => 'published',
                 'publish_at' => now(),
                 'sort_order' => 1,
@@ -188,7 +188,7 @@ class BrdMvpSeeder extends Seeder
         );
 
         ContentItem::firstOrCreate(
-            ['title' => 'Bagaimana cara upgrade ke Ruangin Pro?'],
+            ['title' => 'Bagaimana cara upgrade ke SketYuk! Pro?'],
             [
                 'content_type' => 'faq',
                 'body' => 'Pilih paket yang diinginkan di menu Upgrade aplikasi, lalu klik tombol Request via WhatsApp Admin. Setelah konfirmasi pembayaran diterima, Admin akan langsung mengaktifkan paket Pro Anda.',
@@ -200,10 +200,10 @@ class BrdMvpSeeder extends Seeder
         );
 
         ContentItem::firstOrCreate(
-            ['title' => 'Ruangin v1.0.0 — Rilis Perdana'],
+            ['title' => 'SketYuk! v1.0.0 — Rilis Perdana'],
             [
                 'content_type' => 'release_note',
-                'body' => 'Rilis perdana aplikasi Ruangin: Sketsa 2D/3D, Quick Calc 22 sub-pekerjaan, Scan OCR Laser Meter gratis, serta sinkronisasi paket & Master Pricebook.',
+                'body' => 'Rilis perdana aplikasi SketYuk!: Sketsa 2D/3D, Quick Calc 22 sub-pekerjaan, Scan OCR Laser Meter gratis, serta sinkronisasi paket & Master Pricebook.',
                 'status' => 'published',
                 'publish_at' => now(),
                 'sort_order' => 1,

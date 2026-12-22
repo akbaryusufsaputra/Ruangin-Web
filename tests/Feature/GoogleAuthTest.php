@@ -135,17 +135,17 @@ class GoogleAuthTest extends TestCase
     public function test_google_login_links_existing_email_account(): void
     {
         $this->postJson('/api/v1/auth/google', [
-            'id_token' => $this->idToken(['email' => 'staff@ruangin.local', 'sub' => '999']),
+            'id_token' => $this->idToken(['email' => 'staff@sketyuk.local', 'sub' => '999']),
         ])
             ->assertOk()
             ->assertJsonPath('is_new_user', false)
-            ->assertJsonPath('user.email', 'staff@ruangin.local');
+            ->assertJsonPath('user.email', 'staff@sketyuk.local');
 
-        $this->assertSame('999', User::where('email', 'staff@ruangin.local')->value('google_id'));
+        $this->assertSame('999', User::where('email', 'staff@sketyuk.local')->value('google_id'));
 
         // The old password still works.
         $this->postJson('/api/v1/auth/login', [
-            'email' => 'staff@ruangin.local',
+            'email' => 'staff@sketyuk.local',
             'password' => 'password123',
         ])->assertOk();
     }
@@ -181,10 +181,10 @@ class GoogleAuthTest extends TestCase
 
     public function test_inactive_account_is_refused(): void
     {
-        User::where('email', 'staff@ruangin.local')->update(['is_active' => false]);
+        User::where('email', 'staff@sketyuk.local')->update(['is_active' => false]);
 
         $this->postJson('/api/v1/auth/google', [
-            'id_token' => $this->idToken(['email' => 'staff@ruangin.local']),
+            'id_token' => $this->idToken(['email' => 'staff@sketyuk.local']),
         ])->assertStatus(403);
     }
 
@@ -198,7 +198,7 @@ class GoogleAuthTest extends TestCase
 
         // Existing panel account linked by email: refused too.
         $this->postJson('/api/v1/auth/google', [
-            'id_token' => $this->idToken(['sub' => '999', 'email' => 'admin@ruangin.local']),
+            'id_token' => $this->idToken(['sub' => '999', 'email' => 'admin@sketyuk.local']),
         ])->assertForbidden();
     }
 
@@ -263,7 +263,7 @@ class GoogleAuthTest extends TestCase
     {
         // Linking an existing email account is not a new sign-up.
         $this->postJson('/api/v1/auth/google', [
-            'id_token' => $this->idToken(['email' => 'staff@ruangin.local', 'sub' => '999']),
+            'id_token' => $this->idToken(['email' => 'staff@sketyuk.local', 'sub' => '999']),
             'device_id' => 'android-id-9',
         ])->assertJsonPath('is_new_user', false)->assertJsonPath('trial_granted', false);
 

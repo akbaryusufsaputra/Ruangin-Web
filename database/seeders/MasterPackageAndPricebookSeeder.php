@@ -21,7 +21,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
             }
         }
 
-        // 2. Seed 4 Master Packages matching ruangin_app mobile plans
+        // 2. Seed 4 Master Packages matching sketyuk_app mobile plans
         $packages = [
             [
                 'code' => 'free',
@@ -45,7 +45,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'code' => 'ruangin_pro_monthly',
+                'code' => 'sketyuk_pro_monthly',
                 'name' => 'Pro Bulanan',
                 'price_idr' => 39000,
                 'price_label' => 'Rp39.000/bulan',
@@ -66,7 +66,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'sort_order' => 2,
             ],
             [
-                'code' => 'ruangin_pro_yearly',
+                'code' => 'sketyuk_pro_yearly',
                 'name' => 'Pro Tahunan',
                 'price_idr' => 249000,
                 'price_label' => 'Rp249.000/tahun',
@@ -86,7 +86,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'sort_order' => 3,
             ],
             [
-                'code' => 'ruangin_pro_lifetime',
+                'code' => 'sketyuk_pro_lifetime',
                 'name' => 'Lifetime Founder',
                 'price_idr' => 899000,
                 'price_label' => 'Rp899.000 (1× bayar)',
@@ -115,20 +115,20 @@ class MasterPackageAndPricebookSeeder extends Seeder
         }
 
         // 3. Connect default users to initial packages
-        $superAdmin = User::where('email', 'admin@ruangin.local')->first();
+        $superAdmin = User::where('email', 'admin@sketyuk.local')->first();
         if ($superAdmin && ! $superAdmin->package_id) {
             $superAdmin->update([
-                'package_id' => $packageMap['ruangin_pro_lifetime']->id,
+                'package_id' => $packageMap['sketyuk_pro_lifetime']->id,
                 'package_started_at' => now(),
                 'package_expires_at' => null,
                 'package_note' => 'Akun Owner / Super Admin',
             ]);
         }
 
-        $koordinator = User::where('email', 'koordinator@ruangin.local')->first();
+        $koordinator = User::where('email', 'koordinator@sketyuk.local')->first();
         if ($koordinator && ! $koordinator->package_id) {
             $koordinator->assignPackageManually(
-                newPackage: $packageMap['ruangin_pro_yearly'],
+                newPackage: $packageMap['sketyuk_pro_yearly'],
                 admin: $superAdmin,
                 amountPaidIdr: 0,
                 paymentMethod: 'promo_admin',
@@ -136,7 +136,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
             );
         }
 
-        $staff = User::where('email', 'staff@ruangin.local')->first();
+        $staff = User::where('email', 'staff@sketyuk.local')->first();
         if ($staff && ! $staff->package_id) {
             $staff->update([
                 'package_id' => $packageMap['free']->id,
@@ -146,7 +146,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
             ]);
         }
 
-        // 4. Seed Master Pricebook matching canonical SKUs in ruangin_app
+        // 4. Seed Master Pricebook matching canonical SKUs in sketyuk_app
         $materials = [
             ['key' => 'semen_pc_50kg', 'category' => 'wall', 'label' => 'Semen PC 50 kg', 'unit' => 'sak', 'price_idr' => 68000],
             ['key' => 'bata_merah', 'category' => 'wall', 'label' => 'Bata Merah Standar', 'unit' => 'buah', 'price_idr' => 950],

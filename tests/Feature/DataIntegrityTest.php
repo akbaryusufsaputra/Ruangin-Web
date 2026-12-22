@@ -24,7 +24,7 @@ class DataIntegrityTest extends TestCase
         parent::setUp();
         Mail::fake();
         $this->seed(DatabaseSeeder::class);
-        $this->admin = User::where('email', 'admin@ruangin.local')->firstOrFail();
+        $this->admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
     }
 
     private function mobile(): array
@@ -39,7 +39,7 @@ class DataIntegrityTest extends TestCase
     public function test_deleting_a_user_keeps_their_transactions_and_frees_the_email(): void
     {
         [$user, $token] = $this->mobile();
-        $pro = Package::where('code', 'ruangin_pro_yearly')->firstOrFail();
+        $pro = Package::where('code', 'sketyuk_pro_yearly')->firstOrFail();
         $this->actingAs($this->admin)->post("/backend/mobile-users/{$user->id}/assign-package", [
             'package_id' => $pro->id, 'payment_method' => 'transfer_bank', 'amount_paid_idr' => 249000,
         ])->assertSessionHasNoErrors();
@@ -130,7 +130,7 @@ class DataIntegrityTest extends TestCase
     {
         [$user, $token] = $this->mobile();
         $user->update(['phone' => '0811', 'address' => 'Jl. A', 'profession' => 'Kontraktor', 'business_name' => 'CV A']);
-        $user->assignPackageManually(Package::where('code', 'ruangin_pro_monthly')->firstOrFail(), $this->admin, 39000, 'transfer_bank');
+        $user->assignPackageManually(Package::where('code', 'sketyuk_pro_monthly')->firstOrFail(), $this->admin, 39000, 'transfer_bank');
         $this->withToken($token)->postJson('/api/v1/projects/sync', ['projects' => [['client_uuid' => 'p-1', 'name' => 'Rumah']]])->assertOk();
 
         $this->withToken($token)->deleteJson('/api/v1/auth/account', [])->assertUnprocessable();
@@ -200,7 +200,7 @@ class DataIntegrityTest extends TestCase
         $push(['p-3'])->assertJsonPath('synced_uuids', ['p-3'])->assertJsonPath('rejected', []);
 
         // Pro has no limit.
-        $user->assignPackageManually(Package::where('code', 'ruangin_pro_monthly')->firstOrFail(), $this->admin);
+        $user->assignPackageManually(Package::where('code', 'sketyuk_pro_monthly')->firstOrFail(), $this->admin);
         auth()->forgetGuards();
         $push(['p-4', 'p-5'])
             ->assertJsonPath('synced_uuids', ['p-4', 'p-5'])

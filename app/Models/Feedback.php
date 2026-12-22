@@ -260,7 +260,7 @@ class Feedback extends Model
             'is_hidden' => $mine ? $this->is_hidden : false,
             'is_private' => $this->isPrivate(),
             'attachments' => $this->attachmentUrls(),
-            'author' => ['name' => $this->user?->trashed() ? 'Pengguna Ruangin' : ($this->user?->name ?? 'Pengguna Ruangin')],
+            'author' => ['name' => $this->user?->trashed() ? 'Pengguna SketYuk!' : ($this->user?->name ?? 'Pengguna SketYuk!')],
             'status_changed_at' => $this->status_changed_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
