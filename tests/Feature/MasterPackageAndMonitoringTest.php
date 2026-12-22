@@ -45,7 +45,7 @@ class MasterPackageAndMonitoringTest extends TestCase
     {
         $admin = User::where('email', 'koordinator@sketyuk.local')->firstOrFail();
         $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
-        $monthlyPro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
+        $monthlyPro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
 
         $this->assertFalse($staff->isProActive());
 

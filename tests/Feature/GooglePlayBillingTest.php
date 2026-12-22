@@ -49,9 +49,9 @@ class GooglePlayBillingTest extends TestCase
             ->assertJsonPath('user.play_obfuscated_account_id', $this->user->playAccountId());
 
         $packages = collect($this->getJson('/api/v1/packages')->assertOk()->json('packages'))->keyBy('code');
-        $this->assertArrayNotHasKey('whatsapp_upgrade_url', $packages['sketyuk_pro_monthly']);
-        $this->assertSame('subs', $packages['sketyuk_pro_monthly']['play_product_type']);
-        $this->assertTrue($packages['sketyuk_pro_monthly']['purchasable']);
+        $this->assertArrayNotHasKey('whatsapp_upgrade_url', $packages['ruangin_pro_monthly']);
+        $this->assertSame('subs', $packages['ruangin_pro_monthly']['play_product_type']);
+        $this->assertTrue($packages['ruangin_pro_monthly']['purchasable']);
         $this->assertSame('inapp', $packages['pro_pass_2d']['play_product_type']);
         $this->assertFalse($packages['free']['purchasable']);
     }
@@ -59,14 +59,14 @@ class GooglePlayBillingTest extends TestCase
     public function test_subscription_purchase_activates_pro_until_play_expiry_and_counts_as_revenue(): void
     {
         $expiry = now()->addDays(30)->startOfSecond();
-        $this->playSubscription('tok-sub', 'sketyuk_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', $expiry->toIso8601ZuluString(), 'GPA.1111-0000', $this->user->playAccountId());
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', $expiry->toIso8601ZuluString(), 'GPA.1111-0000', $this->user->playAccountId());
 
-        $this->buy('sketyuk_pro_monthly', 'tok-sub')
+        $this->buy('ruangin_pro_monthly', 'tok-sub')
             ->assertOk()
             ->assertJsonPath('transaction.status', 'approved')
             ->assertJsonPath('transaction.order_id', 'GPA.1111-0000')
             ->assertJsonPath('user.entitlement.is_pro', true)
-            ->assertJsonPath('user.entitlement.package_code', 'sketyuk_pro_monthly');
+            ->assertJsonPath('user.entitlement.package_code', 'ruangin_pro_monthly');
 
         $user = $this->user->fresh();
         $this->assertTrue($user->package_expires_at->equalTo($expiry));
@@ -74,11 +74,11 @@ class GooglePlayBillingTest extends TestCase
         $this->assertSame('google_play', $trx->source);
         $this->assertSame(39000, $trx->amount_paid_idr);
         $this->assertNotNull($trx->acknowledged_at);
-        $this->assertTrue($this->playCalled('/purchases/subscriptions/sketyuk_pro_monthly/tokens/tok-sub:acknowledge'));
+        $this->assertTrue($this->playCalled('/purchases/subscriptions/ruangin_pro_monthly/tokens/tok-sub:acknowledge'));
         Mail::assertSent(PackageUpgradedMail::class);
 
         // Restore purchases: same token again → same transaction, no duplicate.
-        $this->buy('sketyuk_pro_monthly', 'tok-sub')->assertOk();
+        $this->buy('ruangin_pro_monthly', 'tok-sub')->assertOk();
         $this->assertSame(1, Transaction::where('purchase_token', 'tok-sub')->count());
 
         $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
@@ -88,14 +88,14 @@ class GooglePlayBillingTest extends TestCase
 
     public function test_renewal_via_rtdn_creates_new_order_and_extends_access(): void
     {
-        $this->playSubscription('tok-sub', 'sketyuk_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.2222-0000', $this->user->playAccountId());
-        $this->buy('sketyuk_pro_monthly', 'tok-sub')->assertOk();
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.2222-0000', $this->user->playAccountId());
+        $this->buy('ruangin_pro_monthly', 'tok-sub')->assertOk();
 
         $renewedUntil = now()->addDays(60)->startOfSecond();
-        $this->playSubscription('tok-sub', 'sketyuk_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', $renewedUntil->toIso8601ZuluString(), 'GPA.2222-0000..0', $this->user->playAccountId());
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', $renewedUntil->toIso8601ZuluString(), 'GPA.2222-0000..0', $this->user->playAccountId());
 
         $this->postJson('/api/v1/google-play/rtdn?token=rtdn-secret', $this->rtdn([
-            'subscriptionNotification' => ['notificationType' => 2, 'purchaseToken' => 'tok-sub', 'subscriptionId' => 'sketyuk_pro_monthly'],
+            'subscriptionNotification' => ['notificationType' => 2, 'purchaseToken' => 'tok-sub', 'subscriptionId' => 'ruangin_pro_monthly'],
         ]))->assertNoContent();
 
         $this->assertSame(2, Transaction::where('purchase_token', 'tok-sub')->where('status', 'approved')->count());
@@ -108,9 +108,9 @@ class GooglePlayBillingTest extends TestCase
     public function test_refund_marks_transaction_refunded_and_downgrades(): void
     {
         $this->playProduct('tok-life', ['orderId' => 'GPA.3333', 'obfuscatedExternalAccountId' => $this->user->playAccountId()]);
-        $this->buy('sketyuk_pro_lifetime', 'tok-life')->assertOk();
-        $this->assertSame('sketyuk_pro_lifetime', $this->user->fresh()->package->code);
-        $this->assertTrue($this->playCalled('/products/sketyuk_pro_lifetime/tokens/tok-life:acknowledge'));
+        $this->buy('ruangin_pro_lifetime', 'tok-life')->assertOk();
+        $this->assertSame('ruangin_pro_lifetime', $this->user->fresh()->package->code);
+        $this->assertTrue($this->playCalled('/products/ruangin_pro_lifetime/tokens/tok-life:acknowledge'));
 
         $this->postJson('/api/v1/google-play/rtdn?token=rtdn-secret', $this->rtdn([
             'voidedPurchaseNotification' => ['purchaseToken' => 'tok-life', 'orderId' => 'GPA.3333', 'productType' => 2],
@@ -125,9 +125,9 @@ class GooglePlayBillingTest extends TestCase
     public function test_pass_is_consumed_so_it_can_be_bought_again(): void
     {
         $this->playProduct('tok-pass', ['orderId' => 'GPA.4444']);
-        $this->buy('sketyuk_pro_pass_2d', 'tok-pass')->assertOk();
+        $this->buy('ruangin_pro_pass_2d', 'tok-pass')->assertOk();
 
-        $this->assertTrue($this->playCalled('/products/sketyuk_pro_pass_2d/tokens/tok-pass:consume'));
+        $this->assertTrue($this->playCalled('/products/ruangin_pro_pass_2d/tokens/tok-pass:consume'));
         $this->assertTrue($this->user->fresh()->package_expires_at->between(now()->addDays(2)->subMinute(), now()->addDays(2)->addMinute()));
     }
 
@@ -135,15 +135,15 @@ class GooglePlayBillingTest extends TestCase
     {
         // Bought by another SketYuk! account (obfuscated id differs).
         $this->playProduct('tok-other', ['orderId' => 'GPA.5555', 'obfuscatedExternalAccountId' => 'someone-else']);
-        $this->buy('sketyuk_pro_lifetime', 'tok-other')->assertForbidden();
+        $this->buy('ruangin_pro_lifetime', 'tok-other')->assertForbidden();
 
         // Pending cash payment: recorded as pending, no access yet.
         $this->playProduct('tok-pending', ['purchaseState' => 2]);
-        $this->buy('sketyuk_pro_lifetime', 'tok-pending')->assertStatus(202)->assertJsonPath('transaction.status', 'pending');
+        $this->buy('ruangin_pro_lifetime', 'tok-pending')->assertStatus(202)->assertJsonPath('transaction.status', 'pending');
         $this->assertSame('free', $this->user->fresh()->package->code);
 
         // Token Google does not know.
-        $this->buy('sketyuk_pro_lifetime', 'tok-missing')->assertUnprocessable();
+        $this->buy('ruangin_pro_lifetime', 'tok-missing')->assertUnprocessable();
 
         // Product id not mapped to any package.
         $this->buy('unknown_sku', 'tok-x')->assertUnprocessable();
@@ -151,37 +151,37 @@ class GooglePlayBillingTest extends TestCase
         // A token already redeemed by another user.
         $other = User::factory()->create();
         Transaction::create([
-            'user_id' => $other->id, 'package_id' => Package::where('code', 'sketyuk_pro_lifetime')->value('id'),
+            'user_id' => $other->id, 'package_id' => Package::where('code', 'ruangin_pro_lifetime')->value('id'),
             'source' => 'google_play', 'status' => 'approved', 'purchase_token' => 'tok-taken', 'requested_at' => now(),
         ]);
-        $this->buy('sketyuk_pro_lifetime', 'tok-taken')->assertStatus(409);
+        $this->buy('ruangin_pro_lifetime', 'tok-taken')->assertStatus(409);
     }
 
     public function test_test_purchases_do_not_count_as_revenue(): void
     {
         $this->playProduct('tok-test', ['orderId' => 'GPA.6666', 'purchaseType' => 0]);
-        $this->buy('sketyuk_pro_lifetime', 'tok-test')->assertOk();
+        $this->buy('ruangin_pro_lifetime', 'tok-test')->assertOk();
 
         $this->assertSame(0, Transaction::where('purchase_token', 'tok-test')->value('amount_paid_idr'));
-        $this->assertSame('sketyuk_pro_lifetime', $this->user->fresh()->package->code);
+        $this->assertSame('ruangin_pro_lifetime', $this->user->fresh()->package->code);
     }
 
     public function test_expiry_cron_asks_google_before_downgrading_a_subscriber(): void
     {
-        $this->playSubscription('tok-sub', 'sketyuk_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.7777-0000');
-        $this->buy('sketyuk_pro_monthly', 'tok-sub')->assertOk();
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.7777-0000');
+        $this->buy('ruangin_pro_monthly', 'tok-sub')->assertOk();
 
         // Period lapses locally, but Play renewed it (RTDN was missed).
         $this->user->fresh()->update(['package_expires_at' => now()->subMinute()]);
-        $this->playSubscription('tok-sub', 'sketyuk_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.7777-0000..0');
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.7777-0000..0');
 
         Artisan::call('packages:expire-overdue');
-        $this->assertSame('sketyuk_pro_monthly', $this->user->fresh()->package->code);
+        $this->assertSame('ruangin_pro_monthly', $this->user->fresh()->package->code);
         $this->assertTrue($this->user->fresh()->package_expires_at->isFuture());
 
         // Now it really expired on Play.
         $this->user->fresh()->update(['package_expires_at' => now()->subMinute()]);
-        $this->playSubscription('tok-sub', 'sketyuk_pro_monthly', 'SUBSCRIPTION_STATE_EXPIRED', now()->subMinute()->toIso8601ZuluString(), 'GPA.7777-0000..0');
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_EXPIRED', now()->subMinute()->toIso8601ZuluString(), 'GPA.7777-0000..0');
 
         Artisan::call('packages:expire-overdue');
         $this->assertSame('free', $this->user->fresh()->package->code);
@@ -192,14 +192,14 @@ class GooglePlayBillingTest extends TestCase
         config(['services.google_play.service_account_json' => null]);
         $this->app->forgetInstance(\App\Services\GooglePlay\GooglePlayClient::class);
 
-        $this->buy('sketyuk_pro_monthly', 'tok-any')->assertStatus(503);
+        $this->buy('ruangin_pro_monthly', 'tok-any')->assertStatus(503);
     }
 
     private function buyLifetime(string $token, string $orderId)
     {
         $this->playProduct($token, ['orderId' => $orderId, 'obfuscatedExternalAccountId' => $this->user->playAccountId()]);
 
-        return $this->buy('sketyuk_pro_lifetime', $token);
+        return $this->buy('ruangin_pro_lifetime', $token);
     }
 
     public function test_catalog_reports_founder_slots_and_lifetime_founder_package(): void
@@ -208,7 +208,7 @@ class GooglePlayBillingTest extends TestCase
             ->assertJsonPath('founder', ['quota' => 250, 'sold' => 0, 'remaining' => 250, 'sold_out' => false])
             ->assertJsonPath('support_whatsapp_number', '6289638345157');
 
-        $lifetime = collect($res->json('packages'))->firstWhere('code', 'sketyuk_pro_lifetime');
+        $lifetime = collect($res->json('packages'))->firstWhere('code', 'ruangin_pro_lifetime');
         $this->assertSame('Lifetime Founder', $lifetime['name']);
         $this->assertSame(899000, $lifetime['price_idr']);
         $this->assertSame('Rp899.000 (1× bayar)', $lifetime['price_label']);
@@ -216,7 +216,7 @@ class GooglePlayBillingTest extends TestCase
         // A paid purchase takes a slot; license-test purchases and admin grants do not.
         $this->buyLifetime('tok-life', 'GPA.8001')->assertOk();
         $other = User::factory()->create();
-        $other->assignPackageManually(Package::where('code', 'sketyuk_pro_lifetime')->firstOrFail(), amountPaidIdr: 0, paymentMethod: 'promo_admin');
+        $other->assignPackageManually(Package::where('code', 'ruangin_pro_lifetime')->firstOrFail(), amountPaidIdr: 0, paymentMethod: 'promo_admin');
 
         $this->getJson('/api/v1/packages')->assertJsonPath('founder', ['quota' => 250, 'sold' => 1, 'remaining' => 249, 'sold_out' => false]);
     }
@@ -229,8 +229,8 @@ class GooglePlayBillingTest extends TestCase
         $res = $this->getJson('/api/v1/packages')->assertOk()
             ->assertJsonPath('founder', ['quota' => 1, 'sold' => 1, 'remaining' => 0, 'sold_out' => true]);
         $codes = collect($res->json('packages'))->pluck('code');
-        $this->assertNotContains('sketyuk_pro_lifetime', $codes);
-        $this->assertContains('sketyuk_pro_yearly', $codes);
+        $this->assertNotContains('ruangin_pro_lifetime', $codes);
+        $this->assertContains('ruangin_pro_yearly', $codes);
     }
 
     public function test_redeem_refuses_new_lifetime_when_sold_out_but_accepts_the_same_token_again(): void
@@ -239,7 +239,7 @@ class GooglePlayBillingTest extends TestCase
         $this->buyLifetime('tok-life', 'GPA.8003')->assertOk();
 
         // Restore of the token that took the slot still works.
-        $this->buy('sketyuk_pro_lifetime', 'tok-life')->assertOk();
+        $this->buy('ruangin_pro_lifetime', 'tok-life')->assertOk();
         $this->assertSame(1, Transaction::where('purchase_token', 'tok-life')->count());
 
         // A new Lifetime purchase is refused before it is granted or acknowledged.
@@ -247,11 +247,11 @@ class GooglePlayBillingTest extends TestCase
             ->assertStatus(409)
             ->assertJsonPath('message', 'Slot Founder sudah habis.');
         $this->assertDatabaseMissing('transactions', ['purchase_token' => 'tok-late']);
-        $this->assertFalse($this->playCalled('/products/sketyuk_pro_lifetime/tokens/tok-late:acknowledge'));
+        $this->assertFalse($this->playCalled('/products/ruangin_pro_lifetime/tokens/tok-late:acknowledge'));
 
         // Other packages are still on sale.
-        $this->playSubscription('tok-sub', 'sketyuk_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.8005-0000', $this->user->playAccountId());
-        $this->buy('sketyuk_pro_monthly', 'tok-sub')->assertOk();
+        $this->playSubscription('tok-sub', 'ruangin_pro_monthly', 'SUBSCRIPTION_STATE_ACTIVE', now()->addDays(30)->toIso8601ZuluString(), 'GPA.8005-0000', $this->user->playAccountId());
+        $this->buy('ruangin_pro_monthly', 'tok-sub')->assertOk();
 
         // A refund frees the slot again.
         $this->postJson('/api/v1/google-play/rtdn?token=rtdn-secret', $this->rtdn([
@@ -263,13 +263,13 @@ class GooglePlayBillingTest extends TestCase
     public function test_priority_support_is_unlocked_by_lifetime_only(): void
     {
         $packages = collect($this->getJson('/api/v1/packages')->json('packages'))->keyBy('code');
-        $this->assertContains('priority_support', $packages['sketyuk_pro_lifetime']['unlocked_features']);
-        foreach (['free', 'pro_pass_2d', 'quick_calc_unlock', 'sketyuk_pro_monthly', 'sketyuk_pro_yearly'] as $code) {
+        $this->assertContains('priority_support', $packages['ruangin_pro_lifetime']['unlocked_features']);
+        foreach (['free', 'pro_pass_2d', 'quick_calc_unlock', 'ruangin_pro_monthly', 'ruangin_pro_yearly'] as $code) {
             $this->assertNotContains('priority_support', $packages[$code]['unlocked_features'], $code);
         }
 
         $this->buyLifetime('tok-life', 'GPA.8006')->assertOk()
-            ->assertJsonPath('user.entitlement.package_code', 'sketyuk_pro_lifetime')
+            ->assertJsonPath('user.entitlement.package_code', 'ruangin_pro_lifetime')
             ->assertJsonPath('user.entitlement.is_lifetime', true);
         $this->assertContains('priority_support', $this->withToken($this->token)->getJson('/api/v1/auth/me')->json('user.entitlement.unlocked_features'));
     }
@@ -294,12 +294,12 @@ class GooglePlayBillingTest extends TestCase
 
         $rows = $this->actingAs($admin)->getJson('/backend/feedback/table?founder=1')->assertOk()->json('data');
         $this->assertSame([$founderFeedback->id], collect($rows)->pluck('id')->all());
-        $this->assertSame('sketyuk_pro_lifetime', $rows[0]['user']['package']['code']);
+        $this->assertSame('ruangin_pro_lifetime', $rows[0]['user']['package']['code']);
     }
 
     public function test_upgrade_request_endpoints_are_gone(): void
     {
-        $this->withToken($this->token)->postJson('/api/v1/upgrade-requests', ['package_code' => 'sketyuk_pro_monthly'])->assertNotFound();
+        $this->withToken($this->token)->postJson('/api/v1/upgrade-requests', ['package_code' => 'ruangin_pro_monthly'])->assertNotFound();
         $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         $this->actingAs($admin)->get('/backend/upgrade-requests')->assertNotFound();
     }

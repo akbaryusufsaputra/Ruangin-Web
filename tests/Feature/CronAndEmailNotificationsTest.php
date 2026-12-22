@@ -29,7 +29,7 @@ class CronAndEmailNotificationsTest extends TestCase
 
         $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
         $superAdmin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
-        $monthlyPro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
+        $monthlyPro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
 
         // Give staff an expired Pro Monthly subscription
         $staff->update([
@@ -48,7 +48,7 @@ class CronAndEmailNotificationsTest extends TestCase
         // Staff downgraded to Free; Super Admin (Lifetime) untouched
         $this->assertSame('free', $staff->package->code);
         $this->assertNull($staff->package_expires_at);
-        $this->assertSame('sketyuk_pro_lifetime', $superAdmin->package->code);
+        $this->assertSame('ruangin_pro_lifetime', $superAdmin->package->code);
 
         $this->assertDatabaseHas('package_histories', [
             'user_id' => $staff->id,
@@ -63,7 +63,7 @@ class CronAndEmailNotificationsTest extends TestCase
         Mail::fake();
 
         $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
-        $monthlyPro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
+        $monthlyPro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
 
         $staff->update([
             'package_id' => $monthlyPro->id,

@@ -45,7 +45,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'code' => 'sketyuk_pro_monthly',
+                'code' => 'ruangin_pro_monthly',
                 'name' => 'Pro Bulanan',
                 'price_idr' => 39000,
                 'price_label' => 'Rp39.000/bulan',
@@ -66,7 +66,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'sort_order' => 2,
             ],
             [
-                'code' => 'sketyuk_pro_yearly',
+                'code' => 'ruangin_pro_yearly',
                 'name' => 'Pro Tahunan',
                 'price_idr' => 249000,
                 'price_label' => 'Rp249.000/tahun',
@@ -86,7 +86,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
                 'sort_order' => 3,
             ],
             [
-                'code' => 'sketyuk_pro_lifetime',
+                'code' => 'ruangin_pro_lifetime',
                 'name' => 'Lifetime Founder',
                 'price_idr' => 899000,
                 'price_label' => 'Rp899.000 (1× bayar)',
@@ -118,7 +118,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
         $superAdmin = User::where('email', 'admin@sketyuk.local')->first();
         if ($superAdmin && ! $superAdmin->package_id) {
             $superAdmin->update([
-                'package_id' => $packageMap['sketyuk_pro_lifetime']->id,
+                'package_id' => $packageMap['ruangin_pro_lifetime']->id,
                 'package_started_at' => now(),
                 'package_expires_at' => null,
                 'package_note' => 'Akun Owner / Super Admin',
@@ -128,7 +128,7 @@ class MasterPackageAndPricebookSeeder extends Seeder
         $koordinator = User::where('email', 'koordinator@sketyuk.local')->first();
         if ($koordinator && ! $koordinator->package_id) {
             $koordinator->assignPackageManually(
-                newPackage: $packageMap['sketyuk_pro_yearly'],
+                newPackage: $packageMap['ruangin_pro_yearly'],
                 admin: $superAdmin,
                 amountPaidIdr: 0,
                 paymentMethod: 'promo_admin',

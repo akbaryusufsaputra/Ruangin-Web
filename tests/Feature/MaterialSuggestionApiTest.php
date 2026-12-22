@@ -52,7 +52,7 @@ class MaterialSuggestionApiTest extends TestCase
 
     public function test_pro_packages_unlock_custom_materials_and_quick_calc_pro(): void
     {
-        $pro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
+        $pro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
         $this->staff->update(['package_id' => $pro->id, 'package_expires_at' => now()->addMonth()]);
         $token = $this->staff->createToken('hp')->plainTextToken;
 

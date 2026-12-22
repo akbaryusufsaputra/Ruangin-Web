@@ -22,10 +22,8 @@ class RenameRuanginDataTest extends TestCase
 
         $faq = ContentItem::where('title', 'Bagaimana cara upgrade ke SketYuk! Pro?')->firstOrFail();
         $faq->update(['title' => 'Bagaimana cara upgrade ke Ruangin Pro?', 'body' => 'Buka Ruangin.']);
-        $package = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
+        $package = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
         $package->update([
-            'code' => 'ruangin_pro_monthly',
-            'store_product_id' => 'ruangin_pro_monthly',
             'name' => 'Ruangin Pro Bulanan',
             'features' => ['Akses Ruangin Pro'],
         ]);
@@ -37,8 +35,8 @@ class RenameRuanginDataTest extends TestCase
 
         $this->assertSame('Bagaimana cara upgrade ke SketYuk! Pro?', $faq->fresh()->title);
         $this->assertSame('Buka SketYuk!.', $faq->fresh()->body);
-        $this->assertSame('sketyuk_pro_monthly', $package->fresh()->code);
-        $this->assertSame('sketyuk_pro_monthly', $package->fresh()->store_product_id);
+        $this->assertSame('ruangin_pro_monthly', $package->fresh()->code);
+        $this->assertSame('ruangin_pro_monthly', $package->fresh()->store_product_id);
         $this->assertSame('SketYuk! Pro Bulanan', $package->fresh()->name);
         $this->assertSame(['Akses SketYuk! Pro'], $package->fresh()->features);
         $this->assertSame('admin@sketyuk.local', $admin->fresh()->email);

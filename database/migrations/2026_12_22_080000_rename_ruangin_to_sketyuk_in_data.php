@@ -4,11 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Moves rows from before the rebrand to the SketYuk! name: visible text, package codes, Play product
- * ids and the built-in @ruangin.local logins. The code and seeders look rows up by the new values.
- *
- * Deploy only after the sketyuk_* products are active in Play Console: from then on the app buys them.
- * Past transactions keep the product id they were bought with, because Google still knows them by it.
+ * Moves rows from before the rebrand to the SketYuk! name: visible text and the built-in
+ * @ruangin.local logins. The code and seeders look those rows up by the new values.
  */
 return new class extends Migration
 {
@@ -26,8 +23,7 @@ return new class extends Migration
                 }
             }
 
-            $this->replace('packages', 'code', 'ruangin_', 'sketyuk_');
-            $this->replace('packages', 'store_product_id', 'ruangin_', 'sketyuk_');
+            // Package codes and Play product ids stay ruangin_*: users never see them, and Play ids cannot be renamed.
             $this->renameBuiltInLogins();
 
             DB::table('app_settings')

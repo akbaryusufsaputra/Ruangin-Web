@@ -57,9 +57,9 @@ class BrdMvpSeeder extends Seeder
         // 3. Align Master Packages with all 5 paid SKUs + Free from BRD Section 2
         $skuUpdates = [
             'free' => ['product_type' => 'free', 'store_product_id' => null, 'sort_order' => 1],
-            'sketyuk_pro_monthly' => ['product_type' => 'subscription', 'store_product_id' => 'sketyuk_pro_monthly', 'sort_order' => 4],
-            'sketyuk_pro_yearly' => ['product_type' => 'subscription', 'store_product_id' => 'sketyuk_pro_yearly', 'sort_order' => 5],
-            'sketyuk_pro_lifetime' => ['product_type' => 'lifetime', 'store_product_id' => 'sketyuk_pro_lifetime', 'sort_order' => 6],
+            'ruangin_pro_monthly' => ['product_type' => 'subscription', 'store_product_id' => 'ruangin_pro_monthly', 'sort_order' => 4],
+            'ruangin_pro_yearly' => ['product_type' => 'subscription', 'store_product_id' => 'ruangin_pro_yearly', 'sort_order' => 5],
+            'ruangin_pro_lifetime' => ['product_type' => 'lifetime', 'store_product_id' => 'ruangin_pro_lifetime', 'sort_order' => 6],
         ];
 
         foreach ($skuUpdates as $code => $attrs) {
@@ -70,7 +70,7 @@ class BrdMvpSeeder extends Seeder
             ['code' => 'pro_pass_2d'],
             [
                 'product_type' => 'pass',
-                'store_product_id' => 'sketyuk_pro_pass_2d',
+                'store_product_id' => 'ruangin_pro_pass_2d',
                 'name' => 'Pro Pass 2 Hari',
                 'price_idr' => 15000,
                 'price_label' => 'Rp15.000 / 2 hari',
@@ -87,7 +87,7 @@ class BrdMvpSeeder extends Seeder
             ['code' => 'quick_calc_unlock'],
             [
                 'product_type' => 'one_time_unlock',
-                'store_product_id' => 'sketyuk_quick_calc_unlock',
+                'store_product_id' => 'ruangin_quick_calc_unlock',
                 'name' => 'Quick Calc Spesialis Unlock',
                 'price_idr' => 49000,
                 'price_label' => 'Rp49.000 (1× bayar)',
@@ -124,10 +124,10 @@ class BrdMvpSeeder extends Seeder
 
         // Map every feature to the full Pro packages; the lifetime ones also get the priority extras.
         $proFeatureIds = array_values(array_diff_key($featureIdsByCode, array_flip($lifetimeOnly)));
-        foreach (['pro_pass_2d', 'sketyuk_pro_monthly', 'sketyuk_pro_yearly'] as $proCode) {
+        foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly'] as $proCode) {
             Package::where('code', $proCode)->first()?->entitledFeatures()->sync($proFeatureIds);
         }
-        foreach (['sketyuk_pro_lifetime', Package::SAHABAT_SKET_CODE] as $lifetimeCode) {
+        foreach (['ruangin_pro_lifetime', Package::SAHABAT_SKET_CODE] as $lifetimeCode) {
             Package::where('code', $lifetimeCode)->first()?->entitledFeatures()->sync(array_values($featureIdsByCode));
         }
 

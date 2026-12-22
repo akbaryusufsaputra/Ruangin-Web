@@ -29,7 +29,7 @@ class AdminModulesTest extends TestCase
     public function test_assign_package_records_history_and_expiry(): void
     {
         $mobile = User::where('email', 'staff@sketyuk.local')->firstOrFail();
-        $pro = Package::where('code', 'sketyuk_pro_monthly')->firstOrFail();
+        $pro = Package::where('code', 'ruangin_pro_monthly')->firstOrFail();
 
         $this->actingAs($this->superAdmin)->post("/backend/mobile-users/{$mobile->id}/assign-package", [
             'package_id' => $pro->id,

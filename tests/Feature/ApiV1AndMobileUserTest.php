@@ -68,7 +68,7 @@ class ApiV1AndMobileUserTest extends TestCase
         $admin = User::where('email', 'koordinator@sketyuk.local')->firstOrFail();
         $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
         $staff->assignPackageManually(
-            newPackage: \App\Models\Package::where('code', 'sketyuk_pro_monthly')->firstOrFail(),
+            newPackage: \App\Models\Package::where('code', 'ruangin_pro_monthly')->firstOrFail(),
             admin: $admin,
             amountPaidIdr: 39000,
             paymentMethod: 'promo_admin',
@@ -80,7 +80,7 @@ class ApiV1AndMobileUserTest extends TestCase
             ->getJson('/api/v1/auth/me')
             ->assertOk()
             ->assertJsonPath('user.entitlement.is_pro', true)
-            ->assertJsonPath('user.entitlement.package_code', 'sketyuk_pro_monthly');
+            ->assertJsonPath('user.entitlement.package_code', 'ruangin_pro_monthly');
 
         // 5. Kill-switch: Admin deactivates mobile user -> API immediately rejects with 401/403
         $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
