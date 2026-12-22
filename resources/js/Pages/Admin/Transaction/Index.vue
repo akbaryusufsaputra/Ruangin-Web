@@ -48,7 +48,10 @@
     </template>
     <template #cell.user="{ row }">
       <div class="text-left">
-        <p class="font-semibold text-ink-strong">{{ row.user?.name ?? "-" }}</p>
+        <p class="font-semibold text-ink-strong">
+          <Link v-if="canOpenUser(row.user)" :href="route('admin.mobile-users.show', { user: row.user.id })" class="hover:underline">{{ row.user.name }}</Link>
+          <template v-else>{{ row.user?.name ?? "-" }}</template>
+        </p>
         <p class="text-xs text-ink-muted">{{ row.user?.email }}</p>
       </div>
     </template>
@@ -71,8 +74,12 @@
 
 <script setup>
 import { reactive, ref } from "vue";
+import { Link, usePage } from "@inertiajs/vue3";
 import ResourceIndex from "@/Components/Admin/ResourceIndex.vue";
-import { formatDateTime, formatMoney } from "@/mixins";
+import { formatDateTime, formatMoney, hasAccess } from "@/mixins";
+
+const page = usePage();
+const canOpenUser = (user) => user && !user.deleted_at && hasAccess("module.mobile-users.index", page.props.currentUser.role.permissions);
 
 const props = defineProps({ breadcrumbs: Array, statuses: Array, sources: Array, paymentMethods: Array, summary: Object });
 

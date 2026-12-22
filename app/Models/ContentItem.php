@@ -15,6 +15,8 @@ class ContentItem extends Model
     public array $filterable = ['content_type', 'status'];
     protected $fillable = [
         'content_type',
+        'category',
+        'lang',
         'title',
         'body',
         'status',
@@ -43,6 +45,12 @@ class ContentItem extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /** Null lang means the item shows in every app language. */
+    public static function langOptions(): array
+    {
+        return ['id' => 'Indonesia', 'en' => 'English'];
     }
 
     public static function typeOptions(): array

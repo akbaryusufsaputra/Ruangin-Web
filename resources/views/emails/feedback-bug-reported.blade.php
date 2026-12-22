@@ -1,14 +1,21 @@
 <x-mail::message>
-# Laporan bug baru
+# {{ $comment ? 'Balasan baru dari pengirim' : 'Masukan baru' }}: {{ $category }}
 
 **{{ $feedback->title }}**
 
+@if ($comment)
+<x-mail::panel>
+{{ $comment->body }}
+</x-mail::panel>
+@else
 {{ $feedback->description }}
+@endif
 
 <x-mail::table>
 | | |
 |:--|:--|
-| Pelapor | {{ $reporter?->name ?? '-' }} ({{ $reporter?->email ?? '-' }}) |
+| Pengirim | {{ $reporter?->name ?? '-' }} ({{ $reporter?->email ?? '-' }}) |
+| Prioritas | {{ \App\Models\Feedback::PRIORITIES[$feedback->priority] ?? '-' }} |
 | Versi app | {{ $feedback->app_version ?? '-' }} |
 | Perangkat | {{ $feedback->device_model ?? '-' }} ({{ $feedback->platform ?? '-' }}) |
 | Lampiran | {{ count($feedback->attachments ?? []) }} screenshot |

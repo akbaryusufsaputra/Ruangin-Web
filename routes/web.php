@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AhspLibraryController;
 use App\Http\Controllers\Admin\AnalyticsEventController;
 use App\Http\Controllers\Admin\AppConfigController;
+use App\Http\Controllers\Admin\AppErrorController;
 use App\Http\Controllers\Admin\AppVersionController;
 use App\Http\Controllers\Admin\ContentItemController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -50,6 +51,8 @@ Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name(
  */
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy');
+Route::get('/syarat-ketentuan', [LegalController::class, 'terms'])->name('terms');
+Route::get('/password-diganti', [LegalController::class, 'passwordChanged'])->name('password.changed');
 Route::get('/hapus-akun', [LegalController::class, 'deleteAccountPage'])->name('account-deletion');
 Route::post('/hapus-akun', [LegalController::class, 'deleteAccount'])->name('account-deletion.store')->middleware('throttle:5,1');
 
@@ -96,6 +99,7 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
     Route::controller(MobileUserController::class)->prefix('mobile-users')->name('mobile-users.')->group(function () {
         Route::post('/{user}/assign-package', 'assignPackage')->name('assign-package')->middleware('has_access:module.packages.assign');
         Route::post('/{user}/toggle-active', 'toggleActive')->name('toggle-active')->middleware('has_access:module.mobile-users.edit');
+        Route::get('/{user}', 'show')->name('show')->middleware('has_access:module.mobile-users.index');
     });
     $crud('installations', InstallationController::class, 'installations', 'installation', ['index', 'delete']);
     $crud('analytics-events', AnalyticsEventController::class, 'analytics-events', 'analyticsEvent', ['index']);
@@ -119,11 +123,17 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
     Route::controller(FeedbackController::class)->prefix('feedback')->name('feedback.')->group(function () {
         Route::get('/{feedback}', 'show')->name('show')->middleware('has_access:module.feedback.index');
         Route::put('/{feedback}/status', 'updateStatus')->name('status')->middleware('has_access:module.feedback.edit');
+        Route::put('/{feedback}/triage', 'triage')->name('triage')->middleware('has_access:module.feedback.edit');
         Route::post('/{feedback}/toggle-hidden', 'toggleHidden')->name('toggle-hidden')->middleware('has_access:module.feedback.edit');
         Route::post('/{feedback}/reports/resolve', 'resolveReports')->name('reports.resolve')->middleware('has_access:module.feedback.edit');
         Route::post('/{feedback}/comments', 'storeComment')->name('comments.store')->middleware('has_access:module.feedback.edit');
         Route::post('/{feedback}/comments/{comment}/toggle-hidden', 'toggleCommentHidden')->name('comments.toggle-hidden')->middleware('has_access:module.feedback.edit');
     });
+    Route::controller(AppErrorController::class)->prefix('app-errors')->name('app-errors.')
+        ->middleware('has_access:module.app-errors.index')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/{analyticsEvent}', 'show')->name('show');
+        });
 
     // Master Data
     $crud('projects', ProjectController::class, 'projects', 'project', ['index', 'delete']);

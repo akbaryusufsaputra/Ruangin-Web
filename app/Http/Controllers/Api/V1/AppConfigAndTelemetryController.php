@@ -42,6 +42,8 @@ class AppConfigAndTelemetryController extends Controller
                 'title' => $item->title,
                 'body' => $item->body,
                 'publish_at' => $item->publish_at?->toIso8601String(),
+                'category' => $item->category,
+                'lang' => $item->lang,
             ])
             ->values();
 
@@ -104,7 +106,7 @@ class AppConfigAndTelemetryController extends Controller
                 'event_name' => $ev['event_name'],
                 'app_version' => $validated['app_version'] ?? null,
                 'channel' => $ev['channel'] ?? 'android_app',
-                'properties_json' => $ev['properties'] ?? null,
+                'properties_json' => self::capProperties($ev['properties'] ?? null),
                 'event_time' => ! empty($ev['event_time']) ? Carbon::parse($ev['event_time']) : $now,
                 'created_at' => $now,
             ]);
@@ -115,5 +117,33 @@ class AppConfigAndTelemetryController extends Controller
             'message' => 'Telemetry events diterima.',
             'ingested_count' => $inserted,
         ], 201);
+    }
+
+    private const MAX_PROPERTIES_BYTES = 8192;
+
+    /**
+     * Public endpoint: keep each event's properties under ~8 KB by trimming the largest
+     * value (strings are cut, anything else dropped) instead of rejecting the batch.
+     */
+    private static function capProperties(?array $properties): ?array
+    {
+        for ($i = 0; $properties && $i < 20; $i++) {
+            $over = strlen(json_encode($properties)) - self::MAX_PROPERTIES_BYTES;
+            if ($over <= 0) {
+                return $properties;
+            }
+            $sizes = array_map(fn ($v) => strlen(json_encode($v)), $properties);
+            $key = array_search(max($sizes), $sizes, true);
+            if (is_string($properties[$key]) && $properties[$key] !== '') {
+                // Escaping (\n, \uXXXX) inflates the encoded size, so cut in proportion; the loop re-checks.
+                $keep = (int) floor(strlen($properties[$key]) * max(0, $sizes[$key] - $over) / $sizes[$key]);
+                $properties[$key] = mb_strcut($properties[$key], 0, $keep);
+            } else {
+                unset($properties[$key]);
+            }
+        }
+
+        // Still oversized after 20 rounds (thousands of tiny keys): not worth keeping.
+        return $properties && strlen(json_encode($properties)) > self::MAX_PROPERTIES_BYTES ? null : $properties;
     }
 }

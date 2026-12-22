@@ -22,6 +22,17 @@ class LegalController extends Controller
         return Inertia::render('Legal/Privacy', $this->contact());
     }
 
+    public function terms(): Response
+    {
+        return Inertia::render('Legal/Terms', $this->contact());
+    }
+
+    /** Where app users land after resetting their password (FortifyServiceProvider); they sign in from the app, not here. */
+    public function passwordChanged(): Response
+    {
+        return Inertia::render('Admin/Auth/PasswordChanged', $this->contact());
+    }
+
     public function deleteAccountPage(Request $request): Response
     {
         return Inertia::render('Legal/DeleteAccount', [
@@ -58,7 +69,7 @@ class LegalController extends Controller
     {
         return [
             'appName' => 'SketYuk!',
-            'contactEmail' => AppSetting::getValue('admin_notification_email') ?: null,
+            'contactEmail' => AppSetting::getValue('support_email') ?: null,
             'whatsappNumber' => AppSetting::adminWhatsappNumber(),
             'playStoreUrl' => AppSetting::playStoreUrl(),
         ];

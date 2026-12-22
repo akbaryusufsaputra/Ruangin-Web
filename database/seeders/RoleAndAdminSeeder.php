@@ -26,7 +26,7 @@ class RoleAndAdminSeeder extends Seeder
                 ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
                 ...$crud('features'),
                 'module.transactions.index',
-                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish', 'module.app-version.index', 'module.app-version.edit',
+                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish', 'module.app-version.index', 'module.app-version.edit', 'module.app-errors.index',
                 ...$crud('content-items'),
                 ...$crud('feedback', ['index', 'edit', 'delete']),
                 ...$crud('pricebook'),
@@ -40,7 +40,7 @@ class RoleAndAdminSeeder extends Seeder
             'product-manager' => ['Product Manager', [
                 ...$crud('features'), ...$crud('packages'), 'module.packages.assign', 'module.packages.run-expire',
                 'module.transactions.index',
-                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish', 'module.app-version.index', 'module.app-version.edit',
+                ...$crud('app-configs', ['index', 'create', 'edit']), 'module.app-configs.publish', 'module.app-version.index', 'module.app-version.edit', 'module.app-errors.index',
                 ...$crud('content-items'), ...$crud('pricebook'), ...$crud('material-suggestions', ['index', 'edit']),
                 'module.regions.index', 'module.regions.edit',
                 ...$crud('ahsp'), 'module.ahsp.publish', ...$crud('price-lists'), 'module.price-lists.publish',

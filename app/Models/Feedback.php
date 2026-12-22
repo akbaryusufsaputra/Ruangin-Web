@@ -30,6 +30,7 @@ class Feedback extends Model
         'bug_report' => 'Lapor Bug',
         'material_formula' => 'Rumus Material',
         'ui_ux' => 'Tampilan & UX',
+        'account_payment' => 'Akun & Pembayaran',
     ];
 
     public const STATUSES = [
@@ -37,6 +38,12 @@ class Feedback extends Model
         'reviewing' => 'Ditinjau',
         'in_progress' => 'Dikerjakan',
         'done' => 'Selesai',
+    ];
+
+    public const PRIORITIES = [
+        'low' => 'Rendah',
+        'normal' => 'Normal',
+        'high' => 'Tinggi',
     ];
 
     public const REPORTER_ROLES = [
@@ -48,9 +55,10 @@ class Feedback extends Model
 
     public array $searchable = ['title', 'description', 'user.name', 'user.email'];
 
-    public array $filterable = ['status', 'category', 'is_hidden'];
+    public array $filterable = ['status', 'category', 'is_hidden', 'priority', 'assigned_to'];
 
-    public const PRIVATE_CATEGORIES = ['bug_report'];
+    /** Readable only by their author and the admins; attachments live on the private `local` disk. */
+    public const PRIVATE_CATEGORIES = ['bug_report', 'account_payment'];
 
     public const MAX_ATTACHMENTS = 3;
 
@@ -68,11 +76,15 @@ class Feedback extends Model
         'platform',
         'device_model',
         'status_changed_at',
+        'priority',
+        'assigned_to',
+        'internal_note',
     ];
 
     protected $attributes = [
         'status' => 'new',
         'is_hidden' => false,
+        'priority' => 'normal',
         'upvotes_count' => 0,
         'comments_count' => 0,
     ];
@@ -91,6 +103,12 @@ class Feedback extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class)->withTrashed();
+    }
+
+    /** Admin in charge (PIC). */
+    public function assignee(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 
     public function comments(): HasMany
@@ -163,10 +181,20 @@ class Feedback extends Model
         return in_array($this->category, self::PRIVATE_CATEGORIES, true);
     }
 
-    /** @return list<string> public URLs of the attached screenshots */
+    public function attachmentDisk(): string
+    {
+        return $this->isPrivate() ? 'local' : 'public';
+    }
+
+    /** @return list<string> URLs of the attached screenshots; private ones are signed and expire in 30 minutes */
     public function attachmentUrls(): array
     {
-        return array_map(fn (string $path) => Storage::disk('public')->url($path), $this->attachments ?? []);
+        $disk = Storage::disk($this->attachmentDisk());
+
+        return array_map(
+            fn (string $path) => $this->isPrivate() ? $disk->temporaryUrl($path, now()->addMinutes(30)) : $disk->url($path),
+            $this->attachments ?? []
+        );
     }
 
     public function upvote(User $user): void

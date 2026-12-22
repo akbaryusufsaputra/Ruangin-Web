@@ -27,6 +27,7 @@ class ContentItemController extends CrudController
         return [
             'types' => self::options(ContentItem::typeOptions()),
             'statuses' => self::options(self::STATUSES),
+            'langs' => self::options(ContentItem::langOptions()),
         ];
     }
 
@@ -35,6 +36,8 @@ class ContentItemController extends CrudController
         return [
             'content_type' => ['required', Rule::in(array_keys(ContentItem::typeOptions()))],
             'status' => ['required', Rule::in(array_keys(self::STATUSES))],
+            'category' => ['nullable', 'string', 'max:100'],
+            'lang' => ['nullable', Rule::in(array_keys(ContentItem::langOptions()))],
             'title' => ['required', 'string', 'max:255'],
             'body' => ['nullable', 'string'],
             'publish_at' => ['nullable', 'date'],

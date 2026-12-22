@@ -65,6 +65,9 @@ return [
                     ['label' => 'Ubah Status, Balas & Sembunyikan Masukan', 'value' => 'module.feedback.edit'],
                     ['label' => 'Hapus Masukan', 'value' => 'module.feedback.delete'],
                 ]],
+                ['module' => 'Laporan Error', 'activities' => [
+                    ['label' => 'Menu Laporan Error Aplikasi', 'value' => 'module.app-errors.index'],
+                ]],
             ],
         ],
         [

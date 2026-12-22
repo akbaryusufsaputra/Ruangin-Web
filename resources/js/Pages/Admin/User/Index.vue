@@ -36,7 +36,10 @@
 
     <template #cell.name="{ row }">
       <div class="text-left">
-        <p class="font-semibold text-ink-strong">{{ row.name }}</p>
+        <p class="font-semibold text-ink-strong">
+          <Link v-if="!kind.withRoles" :href="route('admin.mobile-users.show', { user: row.id })" class="hover:underline">{{ row.name }}</Link>
+          <template v-else>{{ row.name }}</template>
+        </p>
         <p class="text-xs text-ink-muted">{{ row.email }}</p>
       </div>
     </template>
@@ -108,7 +111,7 @@
 
 <script setup>
 import { reactive, ref, watch } from "vue";
-import { useForm, usePage } from "@inertiajs/vue3";
+import { Link, useForm, usePage } from "@inertiajs/vue3";
 import ResourceIndex from "@/Components/Admin/ResourceIndex.vue";
 import DialogModal from "@/Components/Modal/DialogModal.vue";
 import Field from "@/Components/Admin/Field.vue";

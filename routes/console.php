@@ -24,3 +24,8 @@ Schedule::command('packages:remind-expiring --days=3')
     ->dailyAt('08:00')
     ->timezone('Asia/Jakarta')
     ->withoutOverlapping();
+
+// Hapus laporan error aplikasi (app_error) yang lebih tua dari 90 hari (AnalyticsEvent::prunable)
+Schedule::command('model:prune', ['--model' => [\App\Models\AnalyticsEvent::class]])
+    ->daily()
+    ->withoutOverlapping();

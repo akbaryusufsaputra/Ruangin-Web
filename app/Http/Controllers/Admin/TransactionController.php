@@ -33,7 +33,7 @@ class TransactionController extends CrudController
     protected function tableQuery(): Builder
     {
         return Transaction::with([
-            'user:id,name,email',
+            'user:id,name,email,deleted_at',
             'package:id,name,code',
             'processor:id,name',
         ])->orderByRaw("status = 'pending' desc")->latest('requested_at')->latest('id');

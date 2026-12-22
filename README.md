@@ -1,59 +1,74 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SketYuk! Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Backend API untuk aplikasi SketYuk! dan panel admin (`/backend`). Laravel 12, Inertia + Vue, PHP 8.2 ke atas.
 
-## About Laravel
+## Menjalankan di lokal
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Butuh PHP 8.2+ (dengan ekstensi `sodium`, `pdo_sqlite` atau `pdo_mysql`), Composer, dan Node 22.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan db:seed        # hanya di lokal: membuat role, paket, dan akun contoh
+npm ci
+npm run dev                # atau: composer dev (server, queue, log, dan Vite sekaligus)
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Login panel di `/login` dengan akun dari `RoleAndAdminSeeder` (password `password123`).
 
-## Learning Laravel
+Tes: `php artisan test`. Format kode: `vendor/bin/pint`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Hasil `npm run build` (`public/build`) ikut di-commit. Setelah mengubah file Vue/CSS, jalankan `npm run build` sebelum commit.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Isi `.env` yang wajib di produksi
 
-## Laravel Sponsors
+| Kunci | Isi |
+|---|---|
+| `APP_ENV`, `APP_DEBUG`, `LOG_LEVEL` | `production`, `false`, `warning` |
+| `APP_KEY` | dari `php artisan key:generate` (sekali saja, jangan diganti) |
+| `APP_URL` | `https://sketyuk.my.id` |
+| `DB_*` | koneksi database produksi |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_SCHEME`, `MAIL_USERNAME`, `MAIL_PASSWORD` | SMTP asli. Bawaan `MAIL_MAILER=log` hanya menulis email ke log, tidak mengirim |
+| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | alamat pengirim email |
+| `GOOGLE_CLIENT_ID` | Web OAuth client ID untuk "Masuk dengan Google" |
+| `GOOGLE_PLAY_PACKAGE_NAME` | applicationId aplikasi Android |
+| `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | path **absolut** ke file kunci service account Google Play. Simpan di luar folder web (bukan di `public/`) |
+| `GOOGLE_PLAY_RTDN_TOKEN` | token rahasia di URL push Pub/Sub: `/api/v1/google-play/rtdn?token=...` |
+| `GOOGLE_PLAY_REQUIRE_ACCOUNT_ID` | `true` |
+| `ENTITLEMENT_SIGNING_KEY` | dari `php artisan security:entitlement-keygen` (sekali saja) |
+| `CORS_ALLOWED_ORIGINS`, `SESSION_SECURE_COOKIE` | domain admin, dan `true` di HTTPS |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Penjelasan tiap kunci ada di `.env.example`, `config/services.php`, dan `config/security.php`.
 
-### Premium Partners
+## Deploy
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+php artisan down
+git pull
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan config:cache
+php artisan queue:restart
+php artisan up
+```
 
-## Contributing
+- `migrate --force` hanya menjalankan migrasi baru, tidak menghapus data. `--force` diperlukan karena di produksi Laravel meminta konfirmasi.
+- **Jangan pernah menjalankan `db:seed` di produksi.** Seeder membuat akun dengan password contoh.
+- Setelah mengubah `.env`, jalankan lagi `php artisan config:cache`.
+- Sekali saja di server baru: `php artisan storage:link` (lampiran publik).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Yang harus selalu hidup di server
 
-## Code of Conduct
+**Cron** untuk scheduler (expire paket tiap jam, hapus token kedaluwarsa, email pengingat H-3; lihat `routes/console.php`):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```
+* * * * * cd /path/ke/proyek && php artisan schedule:run >> /dev/null 2>&1
+```
 
-## Security Vulnerabilities
+**Queue worker** (`QUEUE_CONNECTION=database`), dijaga oleh Supervisor atau systemd agar hidup lagi kalau mati:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan queue:work --tries=3
+```

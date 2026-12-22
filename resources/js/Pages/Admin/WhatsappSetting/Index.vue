@@ -9,6 +9,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <Field v-model="form.admin_whatsapp_number" name="admin_whatsapp_number" label="Nomor WhatsApp Support" placeholder="Contoh: 6281234567890" hint="Awalan 62 atau 08; otomatis diformat ke tautan wa.me." :disabled="!canEdit" :form="form" required />
       <Field v-model="form.admin_notification_email" name="admin_notification_email" label="Email Admin Penerima Notifikasi" type="email" :hint="`Driver email aktif: ${mailDriver} (atur SMTP di .env).`" :disabled="!canEdit" :form="form" required />
+      <Field v-model="form.support_email" name="support_email" label="Email Support (Publik)" type="email" hint="Kontak yang tampil di halaman Kebijakan Privasi dan Hapus Akun. Kosongkan untuk menyembunyikan." :disabled="!canEdit" :form="form" />
       <Field v-model="form.founder_quota" name="founder_quota" label="Kuota Slot Lifetime Founder" type="number" min="0" hint="Setelah slot habis, paket Lifetime otomatis disembunyikan dari aplikasi dan pembelian baru ditolak." :disabled="!canEdit" :form="form" required />
     </div>
 

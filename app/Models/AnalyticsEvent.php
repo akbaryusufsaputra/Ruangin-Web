@@ -3,12 +3,17 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasDatatable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AnalyticsEvent extends Model
 {
-    use HasDatatable;
+    use HasDatatable, MassPrunable;
+
+    /** Crash reports from the app (Laporan Error); kept 90 days, see prunable(). */
+    public const APP_ERROR = 'app_error';
 
     public array $searchable = ['event_name', 'app_version', 'channel', 'user.name'];
 
@@ -34,6 +39,12 @@ class AnalyticsEvent extends Model
             'event_time' => 'datetime',
             'created_at' => 'datetime',
         ];
+    }
+
+    /** `php artisan model:prune` (scheduled daily in routes/console.php). */
+    public function prunable(): Builder
+    {
+        return static::where('event_name', self::APP_ERROR)->where('created_at', '<', now()->subDays(90));
     }
 
     public function installation(): BelongsTo

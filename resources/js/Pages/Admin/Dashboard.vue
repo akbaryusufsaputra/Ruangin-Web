@@ -175,5 +175,27 @@ const cards = computed(() => [
     meta: "Siap disinkronkan ke aplikasi Mobile",
     link: { label: "Kelola pricebook", route: "admin.pricebook.index", access: "module.pricebook.index" },
   },
+  {
+    label: "Masukan Baru",
+    value: `${num(s.newFeedback)} Masukan`,
+    meta: "Berstatus Baru, belum ditinjau",
+    badge: s.newFeedback ? "Perlu dicek" : null,
+    badgeClass: "badge-warning",
+    link: { label: "Buka Masukan & Bug", route: "admin.feedback.index", access: "module.feedback.index" },
+  },
+  {
+    label: "Laporan Bug Belum Selesai",
+    value: `${num(s.openBugReports)} Laporan`,
+    meta: "Semua status selain Selesai",
+    link: { label: "Buka Masukan & Bug", route: "admin.feedback.index", access: "module.feedback.index" },
+  },
+  {
+    label: "Error Fatal 7 Hari",
+    value: `${num(s.fatalErrors7d)} Kejadian`,
+    meta: "Error fatal dari aplikasi, 7 hari terakhir",
+    badge: s.fatalErrors7d ? "Fatal" : null,
+    badgeClass: "badge-danger",
+    link: { label: "Buka Laporan Error", route: "admin.app-errors.index", access: "module.app-errors.index" },
+  },
 ]);
 </script>

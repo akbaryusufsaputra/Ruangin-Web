@@ -43,6 +43,7 @@ return [
         $item('menuAppVersion', 'Versi Aplikasi', 'admin.app-version.index', 'module.app-version.index'),
         $item('menuContent', 'Content', 'admin.content-items.index', 'module.content-items.index'),
         $item('menuFeedback', 'Masukan & Bug', 'admin.feedback.index', 'module.feedback.index'),
+        $item('menuAppError', 'Laporan Error', 'admin.app-errors.index', 'module.app-errors.index'),
 
         $section('sectionMasterData', 'Master Data'),
         $item('menuProject', 'Projects', 'admin.projects.index', 'module.projects.index'),

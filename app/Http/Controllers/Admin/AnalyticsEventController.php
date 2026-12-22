@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 /** Read-only telemetry list. */
 class AnalyticsEventController extends CrudController
 {
-    public const EVENTS = ['first_open', 'app_open', 'project_created', 'calculation_completed', 'share_whatsapp_clicked', 'paywall_viewed', 'purchase_started', 'purchase_succeeded'];
+    public const EVENTS = ['first_open', 'app_open', 'project_created', 'calculation_completed', 'share_whatsapp_clicked', 'paywall_viewed', 'purchase_started', 'purchase_succeeded', 'app_error'];
 
     protected string $model = AnalyticsEvent::class;
 

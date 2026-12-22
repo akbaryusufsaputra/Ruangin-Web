@@ -8,6 +8,7 @@ use App\Models\AppSetting;
 use App\Models\ContentReport;
 use App\Models\Feedback;
 use App\Models\FeedbackComment;
+use App\Services\FounderSlots;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -84,10 +85,14 @@ class FeedbackController extends Controller
             }
         }
 
-        $feedback = Feedback::create([...Arr::except($data, 'screenshots'), 'user_id' => $user->id]);
+        $feedback = Feedback::create([
+            ...Arr::except($data, 'screenshots'),
+            'user_id' => $user->id,
+            'priority' => $user->package?->code === FounderSlots::PACKAGE_CODE ? 'high' : 'normal',
+        ]);
 
         $paths = array_map(
-            fn (UploadedFile $file) => $file->store("feedback/{$feedback->id}", 'public'),
+            fn (UploadedFile $file) => $file->store("feedback/{$feedback->id}", $feedback->attachmentDisk()),
             $request->file('screenshots', [])
         );
         if ($paths) {
@@ -95,9 +100,7 @@ class FeedbackController extends Controller
         }
         $feedback->load('user:id,name,deleted_at');
 
-        if ($feedback->category === 'bug_report') {
-            $this->notifyAdmin($feedback);
-        }
+        $this->notifyAdmin($feedback);
 
         return response()->json([
             'message' => 'Terima kasih! Masukan kamu sudah masuk ke tim pengembang.',
@@ -105,7 +108,7 @@ class FeedbackController extends Controller
         ], 201);
     }
 
-    private function notifyAdmin(Feedback $feedback): void
+    private function notifyAdmin(Feedback $feedback, ?FeedbackComment $comment = null): void
     {
         $to = AppSetting::getValue('admin_notification_email');
         if (! $to) {
@@ -113,9 +116,9 @@ class FeedbackController extends Controller
         }
 
         try {
-            Mail::to($to)->send(new FeedbackBugReportedMail($feedback));
+            Mail::to($to)->send(new FeedbackBugReportedMail($feedback, $comment));
         } catch (\Throwable $e) {
-            Log::warning("Gagal mengirim email laporan bug #{$feedback->id} ke {$to}: {$e->getMessage()}");
+            Log::warning("Gagal mengirim email masukan #{$feedback->id} ke {$to}: {$e->getMessage()}");
         }
     }
 
@@ -148,6 +151,9 @@ class FeedbackController extends Controller
         $data = $request->validate(['body' => ['required', 'string', 'max:1000']]);
         $item = $this->find($request, $feedback, visibleOnly: true);
         $comment = $item->addComment($request->user(), trim($data['body']))->load('user:id,name,deleted_at');
+        if ($item->user_id === $request->user()->id) {
+            $this->notifyAdmin($item, $comment);
+        }
 
         return response()->json([
             'comment' => $comment->toApiArray($request->user()),

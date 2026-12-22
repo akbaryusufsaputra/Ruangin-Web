@@ -33,6 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
+            // Signed temporaryUrl() links are served by Laravel at /private-files/... (not /storage, which is the public symlink).
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/private-files',
             'serve' => true,
             'throw' => false,
             'report' => false,

@@ -1,201 +1,58 @@
-﻿<template>
-  <Head title="Forgot Password" />
+<template>
+  <Head title="Lupa Password" />
 
-  <AuthLayout>
-    <div class="mb-8">
-      <div
-        class="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 bg-primary-wash"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="22"
-          height="22"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          viewBox="0 0 24 24"
-        >
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 9.9-1" />
-        </svg>
+  <!-- Shared by app users and admins, so it uses the public shell and never mentions the panel. -->
+  <LegalShell :whatsapp-number="whatsappNumber">
+    <div class="mx-auto max-w-md space-y-6">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-slate-950">Lupa password?</h1>
+        <p class="mt-3">
+          Masukkan email akun SketYuk! kamu. Kami kirim link untuk membuat password baru.
+        </p>
       </div>
-      <h2 class="text-2xl font-bold text-ink-strong">Forgot password?</h2>
-      <p class="text-sm text-ink-muted mt-1">
-        No worries, we'll send you reset instructions.
-      </p>
-    </div>
 
-    <div
-      v-if="status"
-      role="status"
-      class="flex items-start gap-3 p-4 rounded-xl mb-5 bg-accent-wash border border-accent/20"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        viewBox="0 0 24 24"
-        class="mt-0.5 flex-shrink-0"
-      >
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-        <polyline points="22 4 12 14.01 9 11.01" />
-      </svg>
-      <p class="text-sm text-primary">{{ status }}</p>
-    </div>
+      <div v-if="status" class="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900" role="status">
+        {{ status }}
+      </div>
 
-    <form @submit.prevent="submit()" class="flex flex-col space-y-5">
-      <div class="flex flex-col space-y-1.5">
-        <label class="text-sm font-medium text-ink">
-          Email Address <span class="text-red-400">*</span>
-        </label>
-        <div class="relative">
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-              />
-              <polyline points="22,6 12,13 2,6" />
-            </svg>
-          </span>
+      <form class="space-y-4 rounded-xl border border-slate-200 bg-white p-5" @submit.prevent="submit">
+        <div>
+          <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
           <input
-            type="email"
-            placeholder="Enter your email address"
-            class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border transition-shadow"
-            :class="
-              form.errors.email
-                ? 'border-red-400 focus:ring-2 focus:ring-red-200 focus:border-red-400'
-                : 'border-hairline focus:ring-2 focus:ring-primary/20 focus:border-primary placeholder-ink-faint text-ink'
-            "
+            id="email"
             v-model="form.email"
-            :disabled="form.processing"
+            type="email"
+            autocomplete="email"
+            required
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
+            :aria-invalid="!!form.errors.email"
+            aria-describedby="email-error"
           />
+          <p v-if="form.errors.email" id="email-error" class="mt-1 text-sm text-red-600">{{ form.errors.email }}</p>
         </div>
-        <span
-          v-if="form.errors.email"
-          class="text-xs text-red-500 flex items-center gap-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="12"
-            height="12"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-          {{ form.errors.email }}
-        </span>
-      </div>
 
-      <button
-        type="submit"
-        class="btn-primary w-full py-3"
-        :disabled="form.processing"
-      >
-        <svg
-          v-if="form.processing"
-          class="animate-spin"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <circle
-            class="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            stroke-width="4"
-          />
-          <path
-            class="opacity-75"
-            fill="currentColor"
-            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-          />
-        </svg>
-        <span>{{
-          form.processing ? "Sending..." : "Send Reset Instructions"
-        }}</span>
-      </button>
-
-      <div class="text-center">
-        <Link
-          :href="route('login')"
-          class="text-sm text-ink-muted hover:text-ink flex items-center justify-center gap-1.5 transition-colors"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            viewBox="0 0 24 24"
-          >
-            <path d="M19 12H5" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
-          Back to sign in
-        </Link>
-      </div>
-    </form>
-  </AuthLayout>
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-slate-950 px-4 py-2.5 font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+          :disabled="form.processing"
+        >{{ form.processing ? "Mengirim..." : "Kirim link ganti password" }}</button>
+      </form>
+    </div>
+  </LegalShell>
 </template>
 
-<script>
-import AuthLayout from "@/Layouts/AuthLayout.vue";
-import { Head, Link, useForm } from "@inertiajs/vue3";
+<script setup>
+import { Head, useForm } from "@inertiajs/vue3";
+import LegalShell from "@/Components/LegalShell.vue";
 
-export default {
-  name: "ForgotPasswordForm",
-  components: {
-    AuthLayout,
-    Link,
-    Head,
-  },
-  props: {
-    status: String,
-  },
-  setup() {
-    const form = useForm({
-      email: "",
-    });
+defineProps({
+  status: { type: String, default: "" },
+  whatsappNumber: { type: String, required: true },
+});
 
-    function submit() {
-      form.post(route("password.email"));
-    }
+const form = useForm({ email: "" });
 
-    return {
-      form,
-      submit,
-    };
-  },
-};
+function submit() {
+  form.post(route("password.email"), { preserveScroll: true });
+}
 </script>

@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Mail\FeedbackRepliedMail;
 use App\Models\Feedback;
 use App\Models\FeedbackComment;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -30,7 +34,7 @@ class FeedbackController extends CrudController
 
     protected function tableQuery(): Builder
     {
-        return Feedback::with(['user:id,name,email,package_id,deleted_at', 'user.package:id,code'])
+        return Feedback::with(['user:id,name,email,package_id,deleted_at', 'user.package:id,code', 'assignee:id,name'])
             ->select('feedback.*')->withOpenReportsCount()
             ->orderByRaw("status = 'new' desc")->latest()->latest('id');
     }
@@ -68,6 +72,7 @@ class FeedbackController extends CrudController
         $reports = fn ($q) => $q->with('user:id,name,email,deleted_at')->latest();
         $feedback->load([
             'user:id,name,email,deleted_at',
+            'assignee:id,name',
             'reports' => $reports,
             'comments' => fn ($q) => $q->with(['user:id,name,email,deleted_at', 'reports' => $reports])->oldest()->oldest('id'),
         ]);
@@ -107,6 +112,9 @@ class FeedbackController extends CrudController
             $from = Feedback::STATUSES[$feedback->status] ?? $feedback->status;
             $feedback->update(['status' => $data['status'], 'status_changed_at' => now()]);
             log_activity("Ubah status masukan \"{$feedback->title}\": {$from} → ".Feedback::STATUSES[$data['status']], $feedback, action: 'feedback.status');
+            if ($data['status'] === 'done') {
+                $this->notifyReporter($feedback);
+            }
         }
 
         return $this->done('admin.feedback.show', 'Status masukan diperbarui.', [$feedback]);
@@ -126,8 +134,38 @@ class FeedbackController extends CrudController
         $data = $request->validate(['body' => ['required', 'string', 'max:1000']]);
         $feedback->addComment($request->user(), trim($data['body']), staff: true);
         log_activity("Balas masukan \"{$feedback->title}\"", $feedback, action: 'feedback.reply');
+        $this->notifyReporter($feedback, trim($data['body']));
 
         return $this->done('admin.feedback.show', 'Balasan terkirim sebagai '.FeedbackComment::STAFF_NAME.'.', [$feedback]);
+    }
+
+    /** PIC, priority and the internal note: admin panel only, never sent to the app. */
+    public function triage(Request $request, Feedback $feedback): RedirectResponse
+    {
+        $data = $request->validate([
+            'priority' => ['required', Rule::in(array_keys(Feedback::PRIORITIES))],
+            'assigned_to' => ['nullable', Rule::exists('users', 'id')->where('user_type', 'admin')->whereNull('deleted_at')],
+            'internal_note' => ['nullable', 'string', 'max:5000'],
+        ]);
+        $feedback->update($data);
+        log_activity("Ubah PIC, prioritas & catatan internal masukan \"{$feedback->title}\"", $feedback, action: 'feedback.triage');
+
+        return $this->done('admin.feedback.show', 'PIC, prioritas & catatan internal disimpan.', [$feedback]);
+    }
+
+    /** Email the author about a team reply ($reply) or that the item is done; a mail failure never fails the action. */
+    private function notifyReporter(Feedback $feedback, ?string $reply = null): void
+    {
+        $user = $feedback->user;
+        if (! $user || $user->trashed() || ! $user->is_active || $feedback->is_hidden) {
+            return;
+        }
+
+        try {
+            Mail::to($user->email)->send(new FeedbackRepliedMail($feedback, $reply));
+        } catch (\Throwable $e) {
+            Log::warning("Gagal mengirim email balasan masukan #{$feedback->id} ke {$user->email}: {$e->getMessage()}");
+        }
     }
 
     public function toggleCommentHidden(Feedback $feedback, FeedbackComment $comment): RedirectResponse
@@ -145,6 +183,9 @@ class FeedbackController extends CrudController
             'statuses' => self::options(Feedback::STATUSES),
             'categories' => self::options(Feedback::CATEGORIES),
             'reporterRoles' => self::options(Feedback::REPORTER_ROLES),
+            'priorities' => self::options(Feedback::PRIORITIES),
+            'admins' => User::where('user_type', 'admin')->where('is_active', true)->orderBy('name')->get(['id', 'name'])
+                ->map(fn (User $u) => ['label' => $u->name, 'value' => $u->id]),
         ];
     }
 

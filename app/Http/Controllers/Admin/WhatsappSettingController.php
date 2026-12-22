@@ -13,12 +13,16 @@ use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** Support WhatsApp number (shown in the app), the admin notification email and the Lifetime Founder quota. */
+/**
+ * Support WhatsApp number (shown in the app), the admin notification email (internal), the public
+ * support email (privacy and account-deletion pages) and the Lifetime Founder quota.
+ */
 class WhatsappSettingController extends Controller
 {
     private const DEFAULTS = [
         'admin_whatsapp_number' => AppSetting::DEFAULT_SUPPORT_WHATSAPP,
         'admin_notification_email' => 'admin@sketyuk.local',
+        'support_email' => '',
         'founder_quota' => FounderSlots::DEFAULT_QUOTA,
     ];
 
@@ -37,6 +41,7 @@ class WhatsappSettingController extends Controller
         $data = $request->validate([
             'admin_whatsapp_number' => ['required', 'string', 'max:30'],
             'admin_notification_email' => ['required', 'email', 'max:255'],
+            'support_email' => ['nullable', 'email', 'max:255'],
             'founder_quota' => ['required', 'integer', 'min:0', 'max:100000'],
         ]);
 
@@ -44,7 +49,7 @@ class WhatsappSettingController extends Controller
             AppSetting::setValue($key, (string) $value);
         }
 
-        log_activity("Memperbarui nomor WhatsApp support, email notifikasi admin & kuota Founder ({$data['founder_quota']}).", action: 'settings.whatsapp_updated');
+        log_activity("Memperbarui nomor WhatsApp support, email notifikasi admin, email support & kuota Founder ({$data['founder_quota']}).", action: 'settings.whatsapp_updated');
 
         return $this->done('admin.whatsapp-settings.index', 'Pengaturan WhatsApp & Email berhasil disimpan.');
     }

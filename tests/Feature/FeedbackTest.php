@@ -2,13 +2,21 @@
 
 namespace Tests\Feature;
 
+use App\Mail\FeedbackBugReportedMail;
+use App\Mail\FeedbackRepliedMail;
+use App\Models\AppSetting;
+use App\Models\ContentReport;
 use App\Models\Feedback;
 use App\Models\FeedbackComment;
+use App\Models\Package;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -101,7 +109,7 @@ class FeedbackTest extends TestCase
             ->assertJsonPath('feedback.0.is_mine', false)
             ->assertJsonPath('feedback.1.id', $idea)
             ->assertJsonPath('feedback.1.has_upvoted', false);
-        $this->assertCount(4, $res->json('filters.categories'));
+        $this->assertCount(5, $res->json('filters.categories'));
         $this->assertSame(['new', 'reviewing', 'in_progress', 'done'], array_column($res->json('filters.statuses'), 'code'));
 
         $this->as($this->rina)->getJson('/api/v1/feedback?sort=new')->assertJsonPath('feedback.0.id', $bug);
@@ -115,13 +123,13 @@ class FeedbackTest extends TestCase
 
     public function test_bug_reports_are_private_and_notify_the_admin(): void
     {
-        \App\Models\AppSetting::setValue('admin_notification_email', 'tim@example.test');
+        AppSetting::setValue('admin_notification_email', 'tim@example.test');
 
         $bug = $this->submit($this->budi, ['category' => 'bug_report', 'title' => 'Tombol simpan tidak merespons']);
         $this->submit($this->budi);
 
-        Mail::assertSent(\App\Mail\FeedbackBugReportedMail::class, fn ($m) => $m->hasTo('tim@example.test') && $m->feedback->id === $bug);
-        Mail::assertSent(\App\Mail\FeedbackBugReportedMail::class, 1);
+        Mail::assertSent(FeedbackBugReportedMail::class, fn ($m) => $m->hasTo('tim@example.test') && $m->feedback->id === $bug);
+        Mail::assertSent(FeedbackBugReportedMail::class, 2); // every category notifies the admin
 
         // Others see only the public idea; the author sees both, flagged private.
         $this->as($this->rina)->getJson('/api/v1/feedback')->assertJsonPath('meta.total', 1);
@@ -132,6 +140,99 @@ class FeedbackTest extends TestCase
         $this->as($this->budi)->getJson('/api/v1/feedback')->assertJsonPath('meta.total', 2);
         $this->as($this->budi)->getJson("/api/v1/feedback/{$bug}")->assertOk()->assertJsonPath('feedback.is_private', true);
         $this->as($this->budi)->postJson("/api/v1/feedback/{$bug}/comments", ['body' => 'Terjadi di Android 15'])->assertCreated();
+        Mail::assertSent(FeedbackBugReportedMail::class, fn ($m) => $m->feedback->id === $bug && $m->comment?->body === 'Terjadi di Android 15');
+        Mail::assertSent(FeedbackBugReportedMail::class, 3);
+    }
+
+    public function test_only_the_authors_own_comment_notifies_the_admin(): void
+    {
+        AppSetting::setValue('admin_notification_email', 'tim@example.test');
+        $id = $this->submit($this->rina);
+        Mail::assertSent(FeedbackBugReportedMail::class, fn ($m) => $m->comment === null && $m->envelope()->subject === 'Masukan baru (Ide Fitur): Katalog Furnitur & Sanitari 3D');
+
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/comments", ['body' => 'Setuju!'])->assertCreated();
+        Mail::assertSent(FeedbackBugReportedMail::class, 1);
+
+        $this->as($this->rina)->postJson("/api/v1/feedback/{$id}/comments", ['body' => 'Tambahan: kitchen set juga'])->assertCreated();
+        Mail::assertSent(FeedbackBugReportedMail::class, 2);
+    }
+
+    public function test_team_reply_and_done_status_email_the_author(): void
+    {
+        $id = $this->submit($this->rina);
+
+        $this->asAdmin()->post("/backend/feedback/{$id}/comments", ['body' => 'Sedang kami kerjakan.'])->assertSessionHas('alertState', 'success');
+        Mail::assertSent(FeedbackRepliedMail::class, fn ($m) => $m->hasTo('rina@example.test') && $m->reply === 'Sedang kami kerjakan.');
+
+        $this->asAdmin()->put("/backend/feedback/{$id}/status", ['status' => 'in_progress']);
+        Mail::assertSent(FeedbackRepliedMail::class, 1);
+        $this->asAdmin()->put("/backend/feedback/{$id}/status", ['status' => 'done']);
+        Mail::assertSent(FeedbackRepliedMail::class, fn ($m) => $m->hasTo('rina@example.test') && $m->reply === null);
+        Mail::assertSent(FeedbackRepliedMail::class, 2);
+        (new FeedbackRepliedMail(Feedback::find($id), 'Halo'))->render(); // template renders
+
+        // Hidden item, deactivated or deleted account: no email, but the reply is still saved.
+        $this->asAdmin()->post("/backend/feedback/{$id}/toggle-hidden");
+        $this->asAdmin()->post("/backend/feedback/{$id}/comments", ['body' => 'Disembunyikan'])->assertSessionHas('alertState', 'success');
+        $this->asAdmin()->post("/backend/feedback/{$id}/toggle-hidden");
+        $this->rina->update(['is_active' => false]);
+        $this->asAdmin()->post("/backend/feedback/{$id}/comments", ['body' => 'Nonaktif'])->assertSessionHas('alertState', 'success');
+        $this->rina->update(['is_active' => true]);
+        $this->rina->deleteAccount('app');
+        $this->asAdmin()->post("/backend/feedback/{$id}/comments", ['body' => 'Terhapus'])->assertSessionHas('alertState', 'success');
+        Mail::assertSent(FeedbackRepliedMail::class, 2);
+        $this->assertSame(4, FeedbackComment::where('feedback_id', $id)->where('is_staff', true)->count());
+    }
+
+    public function test_privacy_page_shows_the_support_email_not_the_admin_one(): void
+    {
+        $this->asAdmin()->put('/backend/whatsapp-settings', [
+            'admin_whatsapp_number' => '6281234567890', 'admin_notification_email' => 'internal@example.test',
+            'support_email' => 'bantuan@example.test', 'founder_quota' => 250,
+        ])->assertRedirect();
+
+        $this->app['auth']->forgetGuards();
+        $this->get('/privacy')->assertInertia(fn (Assert $page) => $page->where('contactEmail', 'bantuan@example.test'));
+    }
+
+    public function test_account_payment_is_private_and_founder_reports_start_high(): void
+    {
+        $this->rina->update(['package_id' => Package::where('code', 'ruangin_pro_lifetime')->value('id')]);
+        $pay = $this->submit($this->rina, ['category' => 'account_payment', 'title' => 'Pro belum aktif setelah bayar']);
+        $idea = $this->submit($this->budi);
+
+        $this->as($this->rina)->getJson("/api/v1/feedback/{$pay}")->assertOk()
+            ->assertJsonPath('feedback.is_private', true)
+            ->assertJsonPath('feedback.category.label', 'Akun & Pembayaran');
+        $this->as($this->budi)->getJson("/api/v1/feedback/{$pay}")->assertNotFound();
+        $this->assertSame('high', Feedback::find($pay)->priority);
+        $this->assertSame('normal', Feedback::find($idea)->priority);
+    }
+
+    public function test_admin_sets_pic_priority_and_internal_note_never_sent_to_the_app(): void
+    {
+        $id = $this->submit($this->rina);
+        $this->submit($this->budi);
+
+        $this->asAdmin()->put("/backend/feedback/{$id}/triage", ['priority' => 'urgent', 'assigned_to' => $this->rina->id])
+            ->assertSessionHasErrors(['priority', 'assigned_to']);
+        $this->asAdmin()->put("/backend/feedback/{$id}/triage", [
+            'priority' => 'high', 'assigned_to' => $this->admin->id, 'internal_note' => 'Rahasia: cek log Play Console',
+        ])->assertRedirect("/backend/feedback/{$id}");
+        $this->assertDatabaseHas('activity_logs', ['action' => 'feedback.triage']);
+
+        $this->asAdmin()->getJson('/backend/feedback/table?filters[priority]=high')->assertJsonPath('total', 1)
+            ->assertJsonPath('data.0.assignee.name', $this->admin->name);
+        $this->asAdmin()->getJson("/backend/feedback/table?filters[assigned_to]={$this->admin->id}")->assertJsonPath('total', 1);
+        $this->asAdmin()->get("/backend/feedback/{$id}")->assertInertia(fn (Assert $page) => $page
+            ->where('feedback.internal_note', 'Rahasia: cek log Play Console')
+            ->has('admins'));
+
+        foreach (['/api/v1/feedback', "/api/v1/feedback/{$id}"] as $url) {
+            $body = $this->as($this->rina)->getJson($url)->assertOk()->getContent();
+            $this->assertStringNotContainsString('Rahasia', $body);
+            $this->assertStringNotContainsString('assigned_to', $body);
+        }
     }
 
     public function test_offline_resend_with_same_client_uuid_creates_one_item(): void
@@ -148,10 +249,20 @@ class FeedbackTest extends TestCase
         $this->assertSame(2, Feedback::count());
     }
 
+    /** Fake public disk; a real `local` disk on a test root so its signed URLs are served for real. */
+    private function fakeDisks(): void
+    {
+        Storage::fake('public');
+        $root = storage_path('framework/testing/disks/private');
+        (new Filesystem)->cleanDirectory($root);
+        config(['filesystems.disks.local.root' => $root]);
+        Storage::forgetDisk('local');
+    }
+
     public function test_screenshots_are_stored_and_returned(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('public');
-        $file = fn ($n) => \Illuminate\Http\UploadedFile::fake()->image("shot{$n}.jpg", 720, 1280);
+        $this->fakeDisks();
+        $file = fn ($n) => UploadedFile::fake()->image("shot{$n}.jpg", 720, 1280);
 
         $this->as($this->rina)->post('/api/v1/feedback', [
             'category' => 'bug_report', 'title' => 'Crash saat ekspor', 'description' => 'Aplikasi tertutup saat ekspor PDF.',
@@ -163,14 +274,50 @@ class FeedbackTest extends TestCase
             'screenshots' => [$file(1), $file(2)],
         ], ['Accept' => 'application/json'])->assertCreated();
 
-        $this->assertCount(2, $res->json('feedback.attachments'));
+        $this->assertCount(2, $urls = $res->json('feedback.attachments'));
         $item = Feedback::findOrFail($res->json('feedback.id'));
         foreach ($item->attachments as $path) {
-            \Illuminate\Support\Facades\Storage::disk('public')->assertExists($path);
+            Storage::disk('local')->assertExists($path);
+            Storage::disk('public')->assertMissing($path);
         }
+
+        // Bug report screenshots: signed URL that opens without a token, expires after 30 minutes.
+        $this->app['auth']->forgetGuards();
+        $this->assertStringContainsString('/private-files/feedback/', $urls[0]);
+        $this->get($urls[0])->assertOk();
+        $this->get(strtok($urls[0], '?'))->assertForbidden();
+        $this->travel(31)->minutes();
+        $this->get($urls[0])->assertForbidden();
+        $this->travelBack();
 
         $this->asAdmin()->get(route('admin.feedback.show', $item))->assertOk()
             ->assertInertia(fn (Assert $page) => $page->has('attachments', 2));
+
+        // Public ideas keep plain public URLs.
+        $idea = $this->as($this->rina)->post('/api/v1/feedback', [
+            'category' => 'feature_idea', 'title' => 'Mode gelap', 'description' => 'Tolong tambahkan mode gelap.', 'screenshots' => [$file(1)],
+        ], ['Accept' => 'application/json'])->assertCreated();
+        Storage::disk('public')->assertExists(Feedback::findOrFail($idea->json('feedback.id'))->attachments[0]);
+        $this->assertStringContainsString('/storage/feedback/', $idea->json('feedback.attachments.0'));
+    }
+
+    public function test_privatize_command_moves_old_private_attachments_and_is_rerunnable(): void
+    {
+        $this->fakeDisks();
+        $bug = Feedback::create(['user_id' => $this->rina->id, 'category' => 'bug_report', 'title' => 'Lama', 'description' => 'Laporan lama', 'attachments' => ['feedback/1/a.jpg', 'feedback/1/gone.jpg']]);
+        $idea = Feedback::create(['user_id' => $this->rina->id, 'category' => 'feature_idea', 'title' => 'Ide', 'description' => 'Ide publik', 'attachments' => ['feedback/2/b.jpg']]);
+        Storage::disk('public')->put('feedback/1/a.jpg', 'bug-bytes');
+        Storage::disk('public')->put('feedback/2/b.jpg', 'idea-bytes');
+
+        $this->artisan('feedback:privatize-attachments')->assertSuccessful();
+        $this->assertSame('bug-bytes', Storage::disk('local')->get('feedback/1/a.jpg'));
+        Storage::disk('public')->assertMissing('feedback/1/a.jpg');
+        Storage::disk('public')->assertExists('feedback/2/b.jpg');
+
+        $this->artisan('feedback:privatize-attachments')->assertSuccessful();
+        Storage::disk('local')->assertExists('feedback/1/a.jpg');
+        $this->assertCount(2, $bug->fresh()->attachmentUrls());
+        $this->assertStringContainsString('/storage/feedback/2/b.jpg', $idea->attachmentUrls()[0]);
     }
 
     public function test_users_report_feedback_and_comments_and_admin_reviews(): void
@@ -184,7 +331,7 @@ class FeedbackTest extends TestCase
         $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/report", ['reason' => 'abusive', 'note' => 'kasar'])->assertCreated();
         $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/comments/{$commentId}/report", ['reason' => 'spam'])->assertCreated();
         $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/comments/999999/report", ['reason' => 'spam'])->assertNotFound();
-        $this->assertSame(2, \App\Models\ContentReport::count());
+        $this->assertSame(2, ContentReport::count());
 
         $this->asAdmin()->get(route('admin.feedback.index'))->assertInertia(fn (Assert $page) => $page->where('reportedCount', 1));
         $this->asAdmin()->getJson(route('admin.feedback.table', ['reported' => 1]))->assertOk()
@@ -195,7 +342,7 @@ class FeedbackTest extends TestCase
             ->where('comments.0.reports.0.reason', 'Spam / iklan'));
 
         $this->asAdmin()->post(route('admin.feedback.reports.resolve', $id))->assertRedirect();
-        $this->assertSame(0, \App\Models\ContentReport::whereNull('resolved_at')->count());
+        $this->assertSame(0, ContentReport::whereNull('resolved_at')->count());
         $this->asAdmin()->getJson(route('admin.feedback.table', ['reported' => 1]))->assertJsonPath('total', 0);
     }
 

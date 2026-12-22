@@ -47,6 +47,14 @@
         <option value="">Semua topik</option>
         <option v-for="c in categories" :key="c.value" :value="c.value">{{ c.label }}</option>
       </select>
+      <select v-model="query['filters[priority]']" class="admin-input w-auto" @change="index.reload(true)">
+        <option value="">Semua prioritas</option>
+        <option v-for="p in priorities" :key="p.value" :value="p.value">{{ p.label }}</option>
+      </select>
+      <select v-model="query['filters[assigned_to]']" class="admin-input w-auto" @change="index.reload(true)">
+        <option value="">Semua PIC</option>
+        <option v-for="a in admins" :key="a.value" :value="a.value">{{ a.label }}</option>
+      </select>
       <select v-model="query['filters[is_hidden]']" class="admin-input w-auto" @change="index.reload(true)">
         <option value="">Semua visibilitas</option>
         <option value="0">Tampil di aplikasi</option>
@@ -68,6 +76,8 @@
         <p class="text-xs text-ink-muted line-clamp-2">{{ row.description }}</p>
         <div class="flex flex-wrap gap-1 mt-1">
           <span class="badge badge-info">{{ label(categories, row.category) }}</span>
+          <span v-if="row.priority !== 'normal'" class="badge" :class="row.priority === 'high' ? 'badge-danger' : 'badge-neutral'">Prioritas {{ label(priorities, row.priority) }}</span>
+          <span v-if="row.assignee" class="badge badge-neutral">PIC: {{ row.assignee.name }}</span>
           <span v-if="row.is_hidden" class="badge badge-neutral">Disembunyikan</span>
           <span v-if="row.open_reports_count" class="badge badge-danger">{{ row.open_reports_count }} laporan</span>
           <span v-if="row.attachments?.length" class="badge badge-neutral">{{ row.attachments.length }} screenshot</span>
@@ -77,7 +87,8 @@
     <template #cell.user="{ row }">
       <div class="text-left">
         <p class="font-semibold text-ink-strong">
-          {{ row.user?.name ?? "-" }}
+          <Link v-if="canOpenUser(row.user)" :href="route('admin.mobile-users.show', { user: row.user.id })" class="hover:underline">{{ row.user.name }}</Link>
+          <template v-else>{{ row.user?.name ?? "-" }}</template>
           <span v-if="isFounder(row.user)" class="badge badge-warning ml-1" title="Pemilik Lifetime Founder (Bantuan Prioritas)">Founder</span>
         </p>
         <p class="text-xs text-ink-muted">{{ row.user?.email }}</p>
@@ -104,17 +115,20 @@
 
 <script setup>
 import { reactive, ref } from "vue";
-import { Link } from "@inertiajs/vue3";
+import { Link, usePage } from "@inertiajs/vue3";
 import ResourceIndex from "@/Components/Admin/ResourceIndex.vue";
-import { formatDateTime } from "@/mixins";
+import { formatDateTime, hasAccess } from "@/mixins";
 import { isFounder } from "@/Pages/Admin/User/helpers";
 
-defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, summary: Array, reportedCount: Number, founderCount: Number });
+const page = usePage();
+const canOpenUser = (user) => user && !user.deleted_at && hasAccess("module.mobile-users.index", page.props.currentUser.role.permissions);
+
+defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, priorities: Array, admins: Array, summary: Array, reportedCount: Number, founderCount: Number });
 
 const STATUS_BADGE = { new: "badge-warning", reviewing: "badge-info", in_progress: "badge-indigo", done: "badge-success" };
 
 const index = ref(null);
-const query = reactive({ "filters[status]": "", "filters[category]": "", "filters[is_hidden]": "", reported: "", founder: "" });
+const query = reactive({ "filters[status]": "", "filters[category]": "", "filters[is_hidden]": "", "filters[priority]": "", "filters[assigned_to]": "", reported: "", founder: "" });
 const label = (options, value) => options.find((o) => o.value === value)?.label ?? value ?? "-";
 
 function filterStatus(code) {

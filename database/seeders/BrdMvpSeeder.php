@@ -191,7 +191,7 @@ class BrdMvpSeeder extends Seeder
             ['title' => 'Bagaimana cara upgrade ke SketYuk! Pro?'],
             [
                 'content_type' => 'faq',
-                'body' => 'Pilih paket yang diinginkan di menu Upgrade aplikasi, lalu klik tombol Request via WhatsApp Admin. Setelah konfirmasi pembayaran diterima, Admin akan langsung mengaktifkan paket Pro Anda.',
+                'body' => 'Buka menu Upgrade di aplikasi, pilih paket, lalu bayar lewat Google Play. Paket Pro aktif otomatis setelah pembayaran berhasil. Kalau Pro belum aktif setelah pembayaran, hubungi kami lewat menu Bantuan.',
                 'status' => 'published',
                 'publish_at' => now(),
                 'sort_order' => 2,

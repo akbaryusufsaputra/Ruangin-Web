@@ -103,6 +103,33 @@
         </section>
 
         <section class="admin-card space-y-3">
+          <h2 class="font-semibold text-ink-strong">Penanganan</h2>
+          <form class="space-y-3" @submit.prevent="triageForm.put(route('admin.feedback.triage', id), { preserveScroll: true })">
+            <div>
+              <label class="admin-label" for="priority">Prioritas</label>
+              <select id="priority" v-model="triageForm.priority" class="admin-input w-full" :disabled="!canEdit">
+                <option v-for="p in priorities" :key="p.value" :value="p.value">{{ p.label }}</option>
+              </select>
+            </div>
+            <div>
+              <label class="admin-label" for="assigned_to">PIC</label>
+              <select id="assigned_to" v-model="triageForm.assigned_to" class="admin-input w-full" :disabled="!canEdit">
+                <option :value="null">Belum ada PIC</option>
+                <option v-for="a in admins" :key="a.value" :value="a.value">{{ a.label }}</option>
+              </select>
+              <p v-if="triageForm.errors.assigned_to" class="text-sm text-danger">{{ triageForm.errors.assigned_to }}</p>
+            </div>
+            <div>
+              <label class="admin-label" for="internal_note">Catatan internal</label>
+              <textarea id="internal_note" v-model="triageForm.internal_note" rows="4" maxlength="5000" class="admin-input w-full" :disabled="!canEdit" placeholder="Hanya terlihat di panel admin" />
+              <p v-if="triageForm.errors.internal_note" class="text-sm text-danger">{{ triageForm.errors.internal_note }}</p>
+            </div>
+            <p class="text-xs text-ink-muted">Hanya untuk tim. Tidak pernah dikirim ke aplikasi.</p>
+            <button v-if="canEdit" type="submit" class="btn-primary w-full" :disabled="triageForm.processing || !triageForm.isDirty">Simpan</button>
+          </form>
+        </section>
+
+        <section class="admin-card space-y-3">
           <h2 class="font-semibold text-ink-strong">Interaksi</h2>
           <p class="text-sm text-ink-muted"><span class="font-semibold text-ink-strong">{{ feedback.upvotes_count }}</span> upvote · <span class="font-semibold text-ink-strong">{{ feedback.comments_count }}</span> komentar tampil</p>
         </section>
@@ -142,6 +169,8 @@ const props = defineProps({
   statuses: Array,
   categories: Array,
   reporterRoles: Array,
+  priorities: Array,
+  admins: Array,
 });
 
 // One line per user report: reason, note, who, when; resolved ones are greyed out.
@@ -188,6 +217,7 @@ const items = [
 ];
 
 const statusForm = useForm({ status: f.status });
+const triageForm = useForm({ priority: f.priority, assigned_to: f.assigned_to, internal_note: f.internal_note ?? "" });
 const replyForm = useForm({ body: "" });
 const id = { feedback: f.id };
 

@@ -17,6 +17,7 @@
     <footer class="border-t border-slate-200 bg-white">
       <div class="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-2 px-5 py-6 text-sm text-slate-500">
         <Link :href="route('privacy')" class="hover:text-slate-900">Kebijakan Privasi</Link>
+        <Link :href="route('terms')" class="hover:text-slate-900">Syarat &amp; Ketentuan</Link>
         <Link :href="route('account-deletion')" class="hover:text-slate-900">Hapus Akun</Link>
         <a :href="`https://wa.me/${whatsappNumber}`" target="_blank" rel="noopener" class="hover:text-slate-900">WhatsApp</a>
       </div>

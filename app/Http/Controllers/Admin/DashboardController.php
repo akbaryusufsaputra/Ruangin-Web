@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AnalyticsEvent;
+use App\Models\Feedback;
 use App\Models\Package;
 use App\Models\PackageHistory;
 use App\Models\PricebookEntry;
@@ -41,6 +43,13 @@ class DashboardController extends Controller
                 'totalArea' => (float) Project::sum('total_area_m2'),
                 'totalRab' => (int) Project::sum('estimated_budget_idr') + (int) QuickCalcItem::sum('total_estimated_idr'),
                 'pricebookCount' => PricebookEntry::where('is_active', true)->count(),
+                // Same rule as the "Masukan & Bug" menu badge (HandleInertiaRequests).
+                'newFeedback' => Feedback::where('status', 'new')->where('is_hidden', false)->count(),
+                'openBugReports' => Feedback::where('category', 'bug_report')->where('status', '!=', 'done')->count(),
+                'fatalErrors7d' => AnalyticsEvent::where('event_name', AnalyticsEvent::APP_ERROR)
+                    ->where('properties_json->fatal', true)
+                    ->where('created_at', '>=', now()->subDays(7))
+                    ->count(),
             ],
             'revenue' => $this->monthlyRevenue($month),
             'latestUpgrades' => auth()->user()->hasAccess('module.packages.index')
