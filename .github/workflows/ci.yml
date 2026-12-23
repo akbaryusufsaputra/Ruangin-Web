@@ -4,6 +4,15 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      migrate:
+        description: "Jalankan migrasi database (backup dulu)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -44,3 +53,44 @@ jobs:
       - name: Pint
         run: vendor/bin/pint --test
         continue-on-error: true
+
+  # Deploys the tested commit to Hostinger over SSH. The steps on the server are in
+  # .github/scripts/deploy.sh. This repo's logs are public: never print secrets here.
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://sketyuk.my.id
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_PORT: ${{ secrets.DEPLOY_PORT }}
+          SSH_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_MIGRATE: ${{ inputs.migrate || false }}
+        run: |
+          for name in SSH_KEY SSH_KNOWN_HOSTS SSH_HOST SSH_PORT SSH_USER DEPLOY_PATH; do
+            if [ -z "${!name}" ]; then echo "::error::Secret untuk $name belum diisi (Settings > Secrets and variables > Actions)."; exit 1; fi
+          done
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy)
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 \
+            "$SSH_USER@$SSH_HOST" \
+            "DEPLOY_PATH=$(printf %q "$DEPLOY_PATH") DEPLOY_SHA=$GITHUB_SHA DEPLOY_MIGRATE=$DEPLOY_MIGRATE bash -l -s" \
+            < .github/scripts/deploy.sh
+
+      - name: Situs merespons
+        run: curl -fsS --retry 5 --retry-delay 5 --retry-all-errors --max-time 20 -o /dev/null https://sketyuk.my.id/up
