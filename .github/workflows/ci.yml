@@ -89,7 +89,7 @@ jobs:
           ssh -i ~/.ssh/deploy -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes \
             -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 \
             "$SSH_USER@$SSH_HOST" \
-            "DEPLOY_PATH=$(printf %q "$DEPLOY_PATH") DEPLOY_SHA=$GITHUB_SHA DEPLOY_MIGRATE=$DEPLOY_MIGRATE bash -l -s" \
+            "DEPLOY_PATH=$(printf %q "$DEPLOY_PATH") DEPLOY_SHA=$GITHUB_SHA DEPLOY_MIGRATE=$DEPLOY_MIGRATE bash -s" \
             < .github/scripts/deploy.sh
 
       - name: Situs merespons

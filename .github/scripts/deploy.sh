@@ -10,9 +10,9 @@ set -euo pipefail
 main() {
   cd "$DEPLOY_PATH"
   [ -f artisan ] || { echo "Folder deploy salah: tidak ada berkas artisan."; exit 1; }
-  [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || { echo "Server tidak berada di branch main."; exit 1; }
 
   export GIT_TERMINAL_PROMPT=0
+  # The server's own branch is called "master" and has no upstream, so name main explicitly.
   git fetch --quiet origin main
 
   if [ "$DEPLOY_MIGRATE" != true ]; then
