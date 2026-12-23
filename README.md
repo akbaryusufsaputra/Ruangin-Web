@@ -44,15 +44,9 @@ Penjelasan tiap kunci ada di `.env.example`, `config/services.php`, dan `config/
 
 ## Deploy
 
-```bash
-php artisan down
-git pull
-composer install --no-dev --optimize-autoloader
-php artisan migrate --force
-php artisan config:cache
-php artisan queue:restart
-php artisan up
-```
+Otomatis: setiap push ke `main` dites, lalu dipasang di server lewat GitHub Actions (`.github/workflows/ci.yml` dan `.github/scripts/deploy.sh`), termasuk migrasi baru. **Baca [CONTRIBUTING.md](CONTRIBUTING.md) sebelum push.**
+
+Job deploy butuh Secrets `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PATH`, `DEPLOY_KNOWN_HOSTS`, dan `DEPLOY_SSH_KEY`.
 
 - `migrate --force` hanya menjalankan migrasi baru, tidak menghapus data. `--force` diperlukan karena di produksi Laravel meminta konfirmasi.
 - **Jangan pernah menjalankan `db:seed` di produksi.** Seeder membuat akun dengan password contoh.
