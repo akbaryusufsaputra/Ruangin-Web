@@ -21,7 +21,8 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
         @vite('resources/js/app.js')
-        @routes
+        {{-- Guests get only the public routes (config/ziggy.php). --}}
+        @routes(auth()->check() ? null : 'guest')
     </head>
     <body class="font-sans antialiased overflow-x-hidden font-roboto text-sm bg-no-repeat bg-fixed">
         @inertia

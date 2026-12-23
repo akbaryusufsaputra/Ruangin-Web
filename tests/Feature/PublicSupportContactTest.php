@@ -65,6 +65,28 @@ class PublicSupportContactTest extends TestCase
         }
     }
 
+    public function test_public_pages_do_not_reveal_the_admin_panel(): void
+    {
+        foreach (self::PUBLIC_PAGES as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringNotContainsString('backend', $html, $url);
+            $this->assertStringNotContainsString('Panel admin', $html, $url);
+        }
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('mainMenu', []));
+        $this->assertStringNotContainsString('Panel admin', file_get_contents(resource_path('js/Pages/Landing/Index.vue')));
+
+        // The login page keeps working; signing in is a full page load, so the panel gets every route.
+        $this->get('/login')->assertOk();
+        $this->withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => ''])
+            ->post('/login', ['email' => 'admin@sketyuk.local', 'password' => 'password123'])
+            ->assertStatus(409)->assertHeader('X-Inertia-Location', url('/backend/dashboard'));
+
+        $this->flushHeaders();
+        $html = $this->get('/backend/dashboard')->assertOk()->getContent();
+        $this->assertStringContainsString('backend\\/users', $html);
+        $this->get('/backend/dashboard')->assertInertia(fn (Assert $page) => $page->has('mainMenu.1'));
+    }
+
     public function test_help_faqs_arrive_as_drafts_in_both_languages(): void
     {
         $migration = require database_path('migrations/2026_12_23_100000_add_draft_help_faqs.php');

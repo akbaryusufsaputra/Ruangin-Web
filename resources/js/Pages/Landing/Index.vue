@@ -543,7 +543,6 @@
             <li><Link :href="route('privacy')" class="text-slate-600 hover:text-slate-950">Kebijakan Privasi</Link></li>
             <li><Link :href="route('terms')" class="text-slate-600 hover:text-slate-950">Syarat &amp; Ketentuan</Link></li>
             <li><Link :href="route('account-deletion')" class="text-slate-600 hover:text-slate-950">Hapus akun</Link></li>
-            <li><Link :href="route('login')" class="text-slate-600 hover:text-slate-950">Panel admin</Link></li>
           </ul>
         </div>
       </div>

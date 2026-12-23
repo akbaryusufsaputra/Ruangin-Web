@@ -15,14 +15,15 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         return array_merge(parent::share($request), [
-            'mainMenu' => fn () => prepare_main_menu(),
+            /* Admin sidebar; public pages (no signed-in user) get none, so they do not reveal the panel. */
+            'mainMenu' => fn () => $request->user() ? prepare_main_menu() : [],
             /* Read by SiteLogo.vue; no logo_url, so it draws med-expo's initial tile + name. */
             'site' => fn () => [
-                'name' => 'Sketyuk Control Panel',
+                'name' => $request->user() ? 'Sketyuk Control Panel' : 'SketYuk!',
                 'short_name' => 'Sketyuk',
             ],
             'currentRoute' => Route::currentRouteName(),
-            'homeRoute' => fn () => home_for($request->user()),
+            'homeRoute' => fn () => $request->user() ? home_for($request->user()) : null,
             'flash' => [
                 'alertState' => fn () => $request->session()->get('alertState'),
                 'alertMessage' => fn () => $request->session()->get('alertMessage'),

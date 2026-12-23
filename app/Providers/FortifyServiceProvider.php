@@ -112,9 +112,13 @@ class FortifyServiceProvider extends ServiceProvider
         {
             public function toResponse($request)
             {
-                return $request->wantsJson()
-                    ? response()->json(['two_factor' => false])
-                    : redirect_home_or_intended($request->user());
+                if ($request->wantsJson()) {
+                    return response()->json(['two_factor' => false]);
+                }
+
+                // A full page load, not an Inertia visit: the login page only carries the public
+                // routes (config/ziggy.php), and the panel needs the rest.
+                return Inertia::location(redirect_home_or_intended($request->user())->getTargetUrl());
             }
         });
 
