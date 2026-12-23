@@ -14,7 +14,7 @@ class FeedbackComment extends Model
 
     public const STAFF_NAME = 'Tim SketYuk!';
 
-    protected $fillable = ['feedback_id', 'user_id', 'is_staff', 'body', 'is_hidden'];
+    protected $fillable = ['feedback_id', 'user_id', 'client_uuid', 'is_staff', 'body', 'is_hidden'];
 
     protected $attributes = ['is_staff' => false, 'is_hidden' => false];
 

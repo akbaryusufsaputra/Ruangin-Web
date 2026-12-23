@@ -109,7 +109,7 @@ class FeedbackTest extends TestCase
             ->assertJsonPath('feedback.0.is_mine', false)
             ->assertJsonPath('feedback.1.id', $idea)
             ->assertJsonPath('feedback.1.has_upvoted', false);
-        $this->assertCount(5, $res->json('filters.categories'));
+        $this->assertCount(6, $res->json('filters.categories'));
         $this->assertSame(['new', 'reviewing', 'in_progress', 'done'], array_column($res->json('filters.statuses'), 'code'));
 
         $this->as($this->rina)->getJson('/api/v1/feedback?sort=new')->assertJsonPath('feedback.0.id', $bug);
@@ -454,5 +454,99 @@ class FeedbackTest extends TestCase
         $this->asAdmin($finance)->get('/backend/feedback')->assertForbidden();
         $this->asAdmin($finance)->get('/backend/dashboard')
             ->assertInertia(fn (Assert $page) => $page->missing('menuBadges.menuFeedback'));
+    }
+
+    public function test_support_tickets_are_private_with_private_screenshots(): void
+    {
+        $this->fakeDisks();
+        $res = $this->as($this->rina)->post('/api/v1/feedback', [
+            'category' => 'support_ticket', 'title' => 'Pro belum aktif', 'description' => 'Sudah bayar tapi masih paket gratis.',
+            'screenshots' => [UploadedFile::fake()->image('bukti.jpg', 720, 1280)],
+        ], ['Accept' => 'application/json'])->assertCreated()
+            ->assertJsonPath('feedback.category.code', 'support_ticket')
+            ->assertJsonPath('feedback.category.label', 'Tiket Pribadi')
+            ->assertJsonPath('feedback.is_private', true);
+        $ticket = Feedback::findOrFail($res->json('feedback.id'));
+        Storage::disk('local')->assertExists($ticket->attachments[0]);
+        Storage::disk('public')->assertMissing($ticket->attachments[0]);
+
+        $this->as($this->budi)->getJson("/api/v1/feedback/{$ticket->id}")->assertNotFound();
+        $this->as($this->budi)->getJson('/api/v1/feedback')->assertJsonPath('meta.total', 0);
+        $this->as($this->budi)->getJson('/api/v1/feedback?category=support_ticket')->assertJsonPath('meta.total', 0);
+        $this->as($this->rina)->getJson('/api/v1/feedback?category=support_ticket')
+            ->assertJsonPath('meta.total', 1)->assertJsonPath('feedback.0.id', $ticket->id);
+
+        $this->asAdmin()->get('/backend/dashboard')
+            ->assertInertia(fn (Assert $page) => $page->where('stats.openTickets', 1)->where('stats.openBugReports', 0));
+    }
+
+    public function test_old_tagged_bug_reports_move_to_support_tickets(): void
+    {
+        $tagged = Feedback::create(['user_id' => $this->rina->id, 'category' => 'bug_report', 'title' => '[Tiket] Lupa password', 'description' => 'Tidak bisa masuk akun.']);
+        $bug = Feedback::create(['user_id' => $this->rina->id, 'category' => 'bug_report', 'title' => 'Crash saat ekspor', 'description' => 'Aplikasi tertutup.']);
+
+        (require database_path('migrations/2026_12_23_090000_move_tagged_bug_reports_to_support_tickets.php'))->up();
+
+        $this->assertSame(['support_ticket', 'Lupa password'], [$tagged->fresh()->category, $tagged->fresh()->title]);
+        $this->assertSame(['bug_report', 'Crash saat ekspor'], [$bug->fresh()->category, $bug->fresh()->title]);
+    }
+
+    public function test_resent_comment_with_same_client_uuid_is_saved_and_emailed_once(): void
+    {
+        AppSetting::setValue('admin_notification_email', 'tim@example.test');
+        $id = $this->submit($this->rina);
+        Mail::assertSent(FeedbackBugReportedMail::class, 1);
+        $send = fn (array $extra = []) => $this->as($this->rina)
+            ->postJson("/api/v1/feedback/{$id}/comments", ['body' => 'Tambahan: kitchen set juga'] + $extra);
+
+        $first = $send(['client_uuid' => 'cm-1'])->assertCreated()->assertJsonPath('comments_count', 1);
+        $send(['client_uuid' => 'cm-1'])->assertOk()
+            ->assertJsonPath('comment.id', $first->json('comment.id'))
+            ->assertJsonPath('comments_count', 1);
+        $this->assertSame(1, FeedbackComment::count());
+        Mail::assertSent(FeedbackBugReportedMail::class, 2);
+
+        // Older apps send no client_uuid: every comment is kept.
+        $send()->assertCreated();
+        $send()->assertCreated()->assertJsonPath('comments_count', 3);
+
+        // A deleted comment still answers its resend, and nothing is added.
+        FeedbackComment::findOrFail($first->json('comment.id'))->delete();
+        $send(['client_uuid' => 'cm-1'])->assertOk()->assertJsonPath('comment.id', $first->json('comment.id'));
+        $this->assertSame(3, FeedbackComment::withTrashed()->count());
+
+        // The same uuid on another item is a client bug, not a resend.
+        $other = $this->submit($this->rina, ['title' => 'Mode gelap untuk Canvas']);
+        $this->as($this->rina)->postJson("/api/v1/feedback/{$other}/comments", ['body' => 'Halo', 'client_uuid' => 'cm-1'])
+            ->assertUnprocessable();
+
+        // Another user may use the same uuid string.
+        $this->as($this->budi)->postJson("/api/v1/feedback/{$id}/comments", ['body' => 'Setuju!', 'client_uuid' => 'cm-1'])
+            ->assertCreated();
+        Mail::assertSent(FeedbackBugReportedMail::class, 5);
+    }
+
+    public function test_resent_feedback_after_delete_or_race_answers_with_the_saved_copy(): void
+    {
+        $data = ['client_uuid' => 'fb-1'];
+        $first = $this->submit($this->rina, $data);
+        Feedback::findOrFail($first)->delete();
+
+        $payload = $data + ['category' => 'feature_idea', 'title' => 'Katalog Furnitur 3D', 'description' => 'Tambahkan objek kloset di Canvas 2D.'];
+        $this->as($this->rina)->postJson('/api/v1/feedback', $payload)->assertOk()->assertJsonPath('feedback.id', $first);
+
+        // Two copies at once: the other request inserts between our lookup and our insert.
+        $winner = null;
+        Feedback::creating(function (Feedback $f) use (&$winner) {
+            if ($winner === null && $f->client_uuid === 'fb-2') {
+                $winner = Feedback::query()->insertGetId([
+                    'user_id' => $f->user_id, 'client_uuid' => 'fb-2', 'category' => 'feature_idea', 'title' => 'Copy lain',
+                    'description' => 'Masuk lebih dulu.', 'status' => 'new', 'created_at' => now(), 'updated_at' => now(),
+                ]);
+            }
+        });
+        $this->as($this->rina)->postJson('/api/v1/feedback', ['client_uuid' => 'fb-2'] + $payload)
+            ->assertOk()->assertJsonPath('feedback.id', $winner);
+        $this->assertSame(1, Feedback::where('client_uuid', 'fb-2')->count());
     }
 }

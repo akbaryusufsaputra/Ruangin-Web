@@ -8,7 +8,9 @@ use App\Models\AppSetting;
 use App\Models\ContentReport;
 use App\Models\Feedback;
 use App\Models\FeedbackComment;
+use App\Models\User;
 use App\Services\FounderSlots;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -74,22 +76,26 @@ class FeedbackController extends Controller
         $user = $request->user();
 
         // The app's offline outbox may resend the same submission: answer with the first copy.
-        if (! empty($data['client_uuid'])) {
-            $existing = Feedback::with('user:id,name,deleted_at')
-                ->where('user_id', $user->id)->where('client_uuid', $data['client_uuid'])->first();
-            if ($existing) {
-                return response()->json([
-                    'message' => 'Masukan ini sudah diterima sebelumnya.',
-                    'feedback' => $existing->toApiArray($user),
-                ]);
-            }
+        $uuid = ! empty($data['client_uuid']) ? $data['client_uuid'] : null;
+        if ($uuid !== null && ($saved = $this->savedFeedback($user, $uuid))) {
+            return $this->resentFeedback($saved, $user);
         }
 
-        $feedback = Feedback::create([
-            ...Arr::except($data, 'screenshots'),
-            'user_id' => $user->id,
-            'priority' => $user->package?->code === FounderSlots::PACKAGE_CODE ? 'high' : 'normal',
-        ]);
+        try {
+            $feedback = Feedback::create([
+                ...Arr::except($data, 'screenshots'),
+                'user_id' => $user->id,
+                'priority' => $user->package?->code === FounderSlots::PACKAGE_CODE ? 'high' : 'normal',
+            ]);
+        } catch (UniqueConstraintViolationException $e) {
+            // Two copies raced; the other one was saved first.
+            $saved = $uuid !== null ? $this->savedFeedback($user, $uuid) : null;
+            if (! $saved) {
+                throw $e;
+            }
+
+            return $this->resentFeedback($saved, $user);
+        }
 
         $paths = array_map(
             fn (UploadedFile $file) => $file->store("feedback/{$feedback->id}", $feedback->attachmentDisk()),
@@ -106,6 +112,21 @@ class FeedbackController extends Controller
             'message' => 'Terima kasih! Masukan kamu sudah masuk ke tim pengembang.',
             'feedback' => $feedback->toApiArray($user, false),
         ], 201);
+    }
+
+    /** Deleted items count too: the unique index still holds their client_uuid. */
+    private function savedFeedback(User $user, string $clientUuid): ?Feedback
+    {
+        return Feedback::withTrashed()->with('user:id,name,deleted_at')
+            ->where('user_id', $user->id)->where('client_uuid', $clientUuid)->first();
+    }
+
+    private function resentFeedback(Feedback $saved, User $user): JsonResponse
+    {
+        return response()->json([
+            'message' => 'Masukan ini sudah diterima sebelumnya.',
+            'feedback' => $saved->toApiArray($user),
+        ]);
     }
 
     private function notifyAdmin(Feedback $feedback, ?FeedbackComment $comment = null): void
@@ -148,17 +169,57 @@ class FeedbackController extends Controller
 
     public function comment(Request $request, int $feedback): JsonResponse
     {
-        $data = $request->validate(['body' => ['required', 'string', 'max:1000']]);
+        $data = $request->validate([
+            'body' => ['required', 'string', 'max:1000'],
+            'client_uuid' => ['nullable', 'string', 'max:64'],
+        ]);
+        $user = $request->user();
+        $uuid = $data['client_uuid'] ?? null;
         $item = $this->find($request, $feedback, visibleOnly: true);
-        $comment = $item->addComment($request->user(), trim($data['body']))->load('user:id,name,deleted_at');
-        if ($item->user_id === $request->user()->id) {
+
+        // A resend after a lost answer: reply with the saved comment, count and email nothing again.
+        if ($uuid !== null && ($saved = $this->savedComment($user, $uuid))) {
+            return $this->resentComment($item, $saved, $user);
+        }
+
+        try {
+            $comment = $item->addComment($user, trim($data['body']), clientUuid: $uuid);
+        } catch (UniqueConstraintViolationException $e) {
+            // Two copies raced; the other one was saved first.
+            $saved = $uuid !== null ? $this->savedComment($user, $uuid) : null;
+            if (! $saved) {
+                throw $e;
+            }
+
+            return $this->resentComment($item, $saved, $user);
+        }
+
+        $comment->load('user:id,name,deleted_at');
+        if ($item->user_id === $user->id) {
             $this->notifyAdmin($item, $comment);
         }
 
         return response()->json([
-            'comment' => $comment->toApiArray($request->user()),
+            'comment' => $comment->toApiArray($user),
             'comments_count' => $item->comments_count,
         ], 201);
+    }
+
+    /** Deleted comments count too: the unique index still holds their client_uuid. */
+    private function savedComment(User $user, string $clientUuid): ?FeedbackComment
+    {
+        return FeedbackComment::withTrashed()->with('user:id,name,deleted_at')
+            ->where('user_id', $user->id)->where('client_uuid', $clientUuid)->first();
+    }
+
+    private function resentComment(Feedback $item, FeedbackComment $saved, User $user): JsonResponse
+    {
+        abort_if($saved->feedback_id !== $item->id, 422, 'client_uuid sudah dipakai untuk komentar lain.');
+
+        return response()->json([
+            'comment' => $saved->toApiArray($user),
+            'comments_count' => (int) Feedback::withTrashed()->whereKey($item->id)->value('comments_count'),
+        ]);
     }
 
     /** "Laporkan" on a feedback item. Reporting the same item twice just updates the reason. */

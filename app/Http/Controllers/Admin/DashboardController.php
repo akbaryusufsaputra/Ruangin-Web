@@ -46,6 +46,7 @@ class DashboardController extends Controller
                 // Same rule as the "Masukan & Bug" menu badge (HandleInertiaRequests).
                 'newFeedback' => Feedback::where('status', 'new')->where('is_hidden', false)->count(),
                 'openBugReports' => Feedback::where('category', 'bug_report')->where('status', '!=', 'done')->count(),
+                'openTickets' => Feedback::where('category', 'support_ticket')->where('status', '!=', 'done')->count(),
                 'fatalErrors7d' => AnalyticsEvent::where('event_name', AnalyticsEvent::APP_ERROR)
                     ->where('properties_json->fatal', true)
                     ->where('created_at', '>=', now()->subDays(7))

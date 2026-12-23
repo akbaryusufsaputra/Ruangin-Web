@@ -31,6 +31,7 @@ class Feedback extends Model
         'material_formula' => 'Rumus Material',
         'ui_ux' => 'Tampilan & UX',
         'account_payment' => 'Akun & Pembayaran',
+        'support_ticket' => 'Tiket Pribadi',
     ];
 
     public const STATUSES = [
@@ -58,7 +59,7 @@ class Feedback extends Model
     public array $filterable = ['status', 'category', 'is_hidden', 'priority', 'assigned_to'];
 
     /** Readable only by their author and the admins; attachments live on the private `local` disk. */
-    public const PRIVATE_CATEGORIES = ['bug_report', 'account_payment'];
+    public const PRIVATE_CATEGORIES = ['bug_report', 'account_payment', 'support_ticket'];
 
     public const MAX_ATTACHMENTS = 3;
 
@@ -221,10 +222,16 @@ class Feedback extends Model
         $this->refreshCounters();
     }
 
-    public function addComment(?User $author, string $body, bool $staff = false): FeedbackComment
+    /**
+     * @param  ?string  $clientUuid  the app's id for a resendable comment; a second insert with the same
+     *                               (user, client_uuid) throws UniqueConstraintViolationException and counts nothing
+     */
+    public function addComment(?User $author, string $body, bool $staff = false, ?string $clientUuid = null): FeedbackComment
     {
-        $comment = DB::transaction(function () use ($author, $body, $staff) {
-            $comment = $this->comments()->create(['user_id' => $author?->id, 'body' => $body, 'is_staff' => $staff]);
+        $comment = DB::transaction(function () use ($author, $body, $staff, $clientUuid) {
+            $comment = $this->comments()->create([
+                'user_id' => $author?->id, 'client_uuid' => $clientUuid, 'body' => $body, 'is_staff' => $staff,
+            ]);
             static::whereKey($this->id)->increment('comments_count');
 
             return $comment;
