@@ -1,0 +1,2741 @@
+{
+ "code": "PUPR-8-2023",
+ "name": "AHSP Permen PUPR 8/2023",
+ "region_code": null,
+ "year": 2023,
+ "version": 1,
+ "overhead_pct": 10,
+ "items": [
+  {
+   "code": "3.6.1.8",
+   "name": "Pemasangan 1 m2 dinding bata merah tebal 1/2 batu, mortar tipe N fc' 5,2 MPa (setara 1SP:4PP)",
+   "unit": "m2",
+   "work_keys": [
+    "wall.red_brick"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Bata Merah",
+     "unit": "buah",
+     "coefficient": 71.91,
+     "price_key": "bata_merah",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 11.5,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.043,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.6.1.8, hlm. 216. Semen kg -> semen_pc_50kg (sak 50 kg): price_factor 0,02.",
+   "verified": true
+  },
+  {
+   "code": "3.6.4.2",
+   "name": "Pemasangan 1 m2 dinding bata ringan tebal 10 cm dengan mortar siap pakai",
+   "unit": "m2",
+   "work_keys": [
+    "wall.hebel_10"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1677,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0833,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0083,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0028,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Bata Ringan Tebal 10 cm",
+     "unit": "buah",
+     "coefficient": 8.75,
+     "price_key": "bata_ringan_10cm_bh",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Mortar Perekat Bata Ringan",
+     "unit": "kg",
+     "coefficient": 3.429,
+     "price_key": "mortar_hebel_40kg",
+     "price_factor": 0.025
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.6.4.2, hlm. 223. Mortar kg -> mortar_hebel_40kg (sak 40 kg): price_factor 0,025. Koef. pekerja 0,1677 tertulis demikian di dokumen (kemungkinan salah ketik 0,1667; dipakai apa adanya).",
+   "verified": true
+  },
+  {
+   "code": "3.6.4.1",
+   "name": "Pemasangan 1 m2 dinding bata ringan tebal 7,5 cm dengan mortar siap pakai",
+   "unit": "m2",
+   "work_keys": [
+    "wall.hebel_75"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1677,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0833,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0083,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0028,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Bata Ringan Tebal 7,5 cm",
+     "unit": "buah",
+     "coefficient": 8.75,
+     "price_key": "bata_ringan_7_5cm_bh",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Mortar Perekat Bata Ringan",
+     "unit": "kg",
+     "coefficient": 2.571,
+     "price_key": "mortar_hebel_40kg",
+     "price_factor": 0.025
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.6.4.1, hlm. 223. Mortar kg -> mortar_hebel_40kg: price_factor 0,025.",
+   "verified": true
+  },
+  {
+   "code": "3.6.5.1",
+   "name": "Pemasangan 1 m2 dinding batako, mortar tipe S fc' 12,5 MPa (setara 1SP:3PP)",
+   "unit": "m2",
+   "work_keys": [
+    "wall.batako"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1818,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0909,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0091,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.003,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Batako",
+     "unit": "buah",
+     "coefficient": 14.0,
+     "price_key": "batako",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 30.95,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.091,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.6.5.1, hlm. 224. Dipilih 3.6.5.1 (1SP:3PP) karena analisa 1SP:4PP (3.6.5.2, hlm. 225) mencetak pasir pasang 0,772 m3/m2 (jelas salah ketik, ~8x lipat) sehingga tidak layak dipakai.",
+   "verified": true
+  },
+  {
+   "code": "3.7.4",
+   "name": "Pemasangan 1 m2 plesteran 1SP:4PP tebal 15 mm",
+   "unit": "m2",
+   "work_keys": [
+    "wall.plaster"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 6.24,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.024,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.7.4, hlm. 227. Dokumen menulis 'Pasir Pasang' (bukan pasir halus) -> pasir_pasang.",
+   "verified": true
+  },
+  {
+   "code": "3.7.8",
+   "name": "Pemasangan 1 m2 acian",
+   "unit": "m2",
+   "work_keys": [
+    "wall.skim"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 3.25,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.7.8, hlm. 229.",
+   "verified": true
+  },
+  {
+   "code": "3.8.10",
+   "name": "Pengecatan 1 m2 tembok baru (1 lapis plamuur, 1 lapis cat dasar, 2 lapis cat penutup) - cat interior",
+   "unit": "m2",
+   "work_keys": [
+    "paint.interior"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0667,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Cat",
+     "unit": "OH",
+     "coefficient": 0.0667,
+     "price_key": "labor.tukang_cat",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0067,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0022,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Cat Dasar",
+     "unit": "kg",
+     "coefficient": 0.1,
+     "price_key": "cat_dasar_tembok_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Cat Penutup interior",
+     "unit": "kg",
+     "coefficient": 0.26,
+     "price_key": "cat_tembok_interior_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.8.10, hlm. 237. Judul analisa menyebut 1 lapis plamuur, tetapi daftar bahan di dokumen hanya Cat Dasar & Cat Penutup (plamir tidak diberi koefisien; tidak ditambahkan). Tidak ada analisa terpisah untuk cat eksterior/weathershield:  Cat dalam kg -> key baru per kg (paint_sealer_2_5l per galon liter tidak dipakai karena butuh asumsi berat jenis).",
+   "verified": true
+  },
+  {
+   "code": "3.8.10-EKS",
+   "name": "Pengecatan 1 m2 tembok baru (1 lapis plamuur, 1 lapis cat dasar, 2 lapis cat penutup) - cat eksterior",
+   "unit": "m2",
+   "work_keys": [
+    "paint.exterior"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0667,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Cat",
+     "unit": "OH",
+     "coefficient": 0.0667,
+     "price_key": "labor.tukang_cat",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0067,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0022,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Cat Dasar",
+     "unit": "kg",
+     "coefficient": 0.1,
+     "price_key": "cat_dasar_tembok_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Cat Penutup eksterior",
+     "unit": "kg",
+     "coefficient": 0.26,
+     "price_key": "cat_tembok_eksterior_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.8.10-EKS, hlm. 237. Judul analisa menyebut 1 lapis plamuur, tetapi daftar bahan di dokumen hanya Cat Dasar & Cat Penutup (plamir tidak diberi koefisien; tidak ditambahkan). Tidak ada analisa terpisah untuk cat eksterior/weathershield: koefisien sama dengan tembok baru, hanya price_key cat penutup yang dibedakan. Cat dalam kg -> key baru per kg (paint_sealer_2_5l per galon liter tidak dipakai karena butuh asumsi berat jenis).",
+   "verified": true
+  },
+  {
+   "code": "3.8.20",
+   "name": "Pengecatan 1 m2 plafond (1 lapis cat dasar dan 2 lapis cat penutup)",
+   "unit": "m2",
+   "work_keys": [
+    "ceiling.paint"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0625,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Cat",
+     "unit": "OH",
+     "coefficient": 0.0625,
+     "price_key": "labor.tukang_cat",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0063,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0021,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Cat Dasar",
+     "unit": "kg",
+     "coefficient": 0.12,
+     "price_key": "cat_dasar_tembok_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Cat Penutup",
+     "unit": "kg",
+     "coefficient": 0.18,
+     "price_key": "cat_tembok_interior_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.8.20, hlm. 242. Satuan Cat Penutup tercetak 'buah' di dokumen (salah ketik); dipakai sebagai kg seperti analisa cat lainnya.",
+   "verified": true
+  },
+  {
+   "code": "3.10.1.4",
+   "name": "Pemasangan 1 m2 dinding keramik 20 x 20 cm (1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.wall"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.4,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.02,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.007,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Keramik dinding 20x20",
+     "unit": "buah",
+     "coefficient": 26.0,
+     "price_key": "keramik_dinding_m2",
+     "price_factor": 0.04
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 9.3,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.018,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.94,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.10.1.4, hlm. 279. Tidak ada analisa keramik dinding 25x40 / 20x25; dipakai analisa terdekat 20x20 cm. Keramik dihargai per m2 (keramik_dinding_m2): price_factor 0,04 m2/buah (26 bh x 0,04 = 1,04 m2). Semen Warna (pengisi nat) -> nat_keramik_1kg.",
+   "verified": true
+  },
+  {
+   "code": "3.9.8.2",
+   "name": "Pemasangan 1 m2 lantai keramik ukuran 30 x 30 cm (1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.size30x30"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1429,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0714,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0071,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0024,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Ubin Keramik 30x30",
+     "unit": "buah",
+     "coefficient": 11.667,
+     "price_key": "keramik_30x30_m2",
+     "price_factor": 0.09
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.8.2, hlm. 268. Keramik per m2: price_factor 0,09 m2/buah. Pemasangan cara konvensional adukan 1SP:2PP (bukan semen perekat instan).",
+   "verified": true
+  },
+  {
+   "code": "3.9.8.3",
+   "name": "Pemasangan 1 m2 lantai keramik ukuran 40 x 40 cm (1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.size40x40"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1538,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0769,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0077,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0026,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Ubin Keramik 40x40",
+     "unit": "buah",
+     "coefficient": 6.563,
+     "price_key": "keramik_40x40_m2",
+     "price_factor": 0.16
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.8.3, hlm. 269. Keramik per m2: price_factor 0,16 m2/buah.",
+   "verified": true
+  },
+  {
+   "code": "3.9.8.3~50x50",
+   "name": "Pemasangan 1 m2 lantai keramik 50 x 50 cm (pendekatan analisa 3.9.8.3, 1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.size50x50"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1538,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0769,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0077,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0026,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Ubin Keramik 50x50",
+     "unit": "m2",
+     "coefficient": 1.05,
+     "price_key": "keramik_50x50_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.8.3~50x50, hlm. 269. Tidak ada analisa keramik 50x50 di Lampiran IV. Upah & adukan diambil dari 3.9.8.3 (40x40); kebutuhan keramik 1,05 m2/m2 diturunkan dari analisa yang sama (6,563 bh x 0,16 m2 = 1,05 m2, susut 5%) - bukan angka tercetak. [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "3.9.8.3~ukuranlain",
+   "name": "Pemasangan 1 m2 lantai keramik ukuran lain (pendekatan analisa 3.9.8.3, 1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.custom"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1538,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0769,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0077,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0026,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Ubin Keramik ukuran lain",
+     "unit": "m2",
+     "coefficient": 1.05,
+     "price_key": "keramik_lantai_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.8.3~ukuranlain, hlm. 269. Tidak ada analisa keramik ukuran lain di Lampiran IV. Upah & adukan diambil dari 3.9.8.3 (40x40); kebutuhan keramik 1,05 m2/m2 diturunkan dari analisa yang sama (6,563 bh x 0,16 m2 = 1,05 m2, susut 5%) - bukan angka tercetak. [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "3.9.4.3",
+   "name": "Pemasangan 1 m2 lantai homogenous tile (granit) ukuran 60 x 60 cm (1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.size60x60"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.25,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0833,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0083,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0028,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Homogeneous Tile 60x60",
+     "unit": "buah",
+     "coefficient": 2.917,
+     "price_key": "granit_60x60_dus",
+     "price_factor": 0.25
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.4.3, hlm. 255. granit_60x60_dus = 1 dus isi 4 keping (1,44 m2, label pricebook): price_factor 0,25 dus/buah.",
+   "verified": true
+  },
+  {
+   "code": "3.9.4.3~30x60",
+   "name": "Pemasangan 1 m2 lantai granit 30x60 (pendekatan analisa 3.9.4.3, 1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.size30x60"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.25,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0833,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0083,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0028,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Granit/Homogeneous Tile 30x60",
+     "unit": "m2",
+     "coefficient": 1.05,
+     "price_key": "granit_30x60_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.4.3~30x60, hlm. 255. Tidak ada analisa granit 30x60 di Lampiran IV (maks. 60x60). Upah & adukan dari 3.9.4.3; kebutuhan granit 1,05 m2/m2 diturunkan (2,917 bh x 0,36 m2). Ukuran besar (80x80, 60x120) di lapangan biasanya pakai semen perekat + upah lebih tinggi -> perlu dikaji admin. [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "3.9.4.3~80x80",
+   "name": "Pemasangan 1 m2 lantai granit 80x80 (pendekatan analisa 3.9.4.3, 1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.size80x80"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.25,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0833,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0083,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0028,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Granit/Homogeneous Tile 80x80",
+     "unit": "m2",
+     "coefficient": 1.05,
+     "price_key": "granit_80x80_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.4.3~80x80, hlm. 255. Tidak ada analisa granit 80x80 di Lampiran IV (maks. 60x60). Upah & adukan dari 3.9.4.3; kebutuhan granit 1,05 m2/m2 diturunkan (2,917 bh x 0,36 m2). Ukuran besar (80x80, 60x120) di lapangan biasanya pakai semen perekat + upah lebih tinggi -> perlu dikaji admin. [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "3.9.4.3~60x120",
+   "name": "Pemasangan 1 m2 lantai granit 60x120 (pendekatan analisa 3.9.4.3, 1SP:2PP)",
+   "unit": "m2",
+   "work_keys": [
+    "tile.floor.size60x120"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.25,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0833,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0083,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0028,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Granit/Homogeneous Tile 60x120",
+     "unit": "m2",
+     "coefficient": 1.05,
+     "price_key": "granit_60x120_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 13.632,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 1.5,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.027,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.9.4.3~60x120, hlm. 255. Tidak ada analisa granit 60x120 di Lampiran IV (maks. 60x60). Upah & adukan dari 3.9.4.3; kebutuhan granit 1,05 m2/m2 diturunkan (2,917 bh x 0,36 m2). Ukuran besar (80x80, 60x120) di lapangan biasanya pakai semen perekat + upah lebih tinggi -> perlu dikaji admin. [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "3.5.2.1+3.5.3.2",
+   "name": "Pemasangan 1 m2 plafon papan gypsum 9 mm + rangka besi hollow galvanis 40.40 modul 60x60",
+   "unit": "m2",
+   "work_keys": [
+    "ceiling.gypsum"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja (papan gypsum)",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu (papan gypsum)",
+     "unit": "OH",
+     "coefficient": 0.05,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang (papan gypsum)",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor (papan gypsum)",
+     "unit": "OH",
+     "coefficient": 0.0017,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Papan Gypsum 9 mm 120x240 cm",
+     "unit": "lembar",
+     "coefficient": 0.364,
+     "price_key": "gypsum_9mm_lbr",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku Sekrup",
+     "unit": "kg",
+     "coefficient": 0.11,
+     "price_key": "paku_sekrup_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Pekerja (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.35,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.35,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.035,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.0117,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Rangka Metal Hollow 40.40 (galvanis)",
+     "unit": "m'",
+     "coefficient": 4.0,
+     "price_key": "hollow_4x4_4m",
+     "price_factor": 0.25
+    },
+    {
+     "kind": "material",
+     "name": "Kawat Las",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "kawat_las_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.5.2.1+3.5.3.2, hlm. 207. Gabungan dua analisa: 3.5.2.1 (papan gypsum, hlm. 207) + 3.5.3.2 (rangka hollow, hlm. 211). Hollow 4,00 m' -> hollow_4x4_4m (batang 4 m): price_factor 0,25. Analisa tidak memuat hollow 2x4, kompon, kasa (tidak ditambahkan). Paku sekrup dalam kg -> key baru (sekrup_gypsum_kotak per kotak tidak dipakai karena isi kotak tidak diketahui).",
+   "verified": true
+  },
+  {
+   "code": "3.5.2.2+3.5.3.2",
+   "name": "Pemasangan 1 m2 plafon serat semen (GRC) 4 mm + rangka besi hollow galvanis 40.40 modul 60x60",
+   "unit": "m2",
+   "work_keys": [
+    "ceiling.grc"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja (papan GRC)",
+     "unit": "OH",
+     "coefficient": 0.03,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu (papan GRC)",
+     "unit": "OH",
+     "coefficient": 0.07,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang (papan GRC)",
+     "unit": "OH",
+     "coefficient": 0.007,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor (papan GRC)",
+     "unit": "OH",
+     "coefficient": 0.0023,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Serat Semen termasuk alat pasang",
+     "unit": "m2",
+     "coefficient": 1.21,
+     "price_key": "plafon_grc_120x240",
+     "price_factor": 0.347222
+    },
+    {
+     "kind": "material",
+     "name": "Paku Tripleks",
+     "unit": "kg",
+     "coefficient": 0.01,
+     "price_key": "paku_tripleks_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Pekerja (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.35,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.35,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.035,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.0117,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Rangka Metal Hollow 40.40 (galvanis)",
+     "unit": "m'",
+     "coefficient": 4.0,
+     "price_key": "hollow_4x4_4m",
+     "price_factor": 0.25
+    },
+    {
+     "kind": "material",
+     "name": "Kawat Las",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "kawat_las_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.5.2.2+3.5.3.2, hlm. 208. Gabungan 3.5.2.2 (hlm. 208) + 3.5.3.2 (hlm. 211). Serat semen m2 -> plafon_grc_120x240 (lembar 1,2x2,4 = 2,88 m2): price_factor 1/2,88. Hollow -> hollow_4x4_4m factor 0,25.",
+   "verified": true
+  },
+  {
+   "code": "3.5.2.2~PVC+3.5.3.2",
+   "name": "Pemasangan 1 m2 plafon PVC + rangka besi hollow (pendekatan analisa 3.5.2.2 + 3.5.3.2)",
+   "unit": "m2",
+   "work_keys": [
+    "ceiling.pvc"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja (panel)",
+     "unit": "OH",
+     "coefficient": 0.03,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu (panel)",
+     "unit": "OH",
+     "coefficient": 0.07,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang (panel)",
+     "unit": "OH",
+     "coefficient": 0.007,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor (panel)",
+     "unit": "OH",
+     "coefficient": 0.0023,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Panel plafon PVC (pendekatan koef. serat semen)",
+     "unit": "m2",
+     "coefficient": 1.21,
+     "price_key": "plafon_pvc_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku Tripleks",
+     "unit": "kg",
+     "coefficient": 0.01,
+     "price_key": "paku_tripleks_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Pekerja (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.35,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.35,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.035,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor (rangka hollow)",
+     "unit": "OH",
+     "coefficient": 0.0117,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Rangka Metal Hollow 40.40 (galvanis)",
+     "unit": "m'",
+     "coefficient": 4.0,
+     "price_key": "hollow_4x4_4m",
+     "price_factor": 0.25
+    },
+    {
+     "kind": "material",
+     "name": "Kawat Las",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "kawat_las_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.5.2.2~PVC+3.5.3.2, hlm. 208. Lampiran IV tidak punya analisa plafon PVC. Dipakai koefisien plafon serat semen 3.5.2.2 (1,21 m2 termasuk susut, paku tripleks) + rangka hollow 3.5.3.2 sebagai pendekatan. Plafon PVC umumnya dipasang dengan sekrup ke rangka; perlu dikaji admin. [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "2.1.1.1",
+   "name": "Pemasangan 1 m2 atap pelana rangka atap baja ringan (canai dingin) profil C75",
+   "unit": "m2",
+   "work_keys": [
+    "roof.frame"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.734,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi",
+     "unit": "OH",
+     "coefficient": 0.734,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.073,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.024,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Baja ringan canai dingin C75",
+     "unit": "batang",
+     "coefficient": 0.9603,
+     "price_key": "baja_ringan_c75_6m",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 2.1.1.1, hlm. 97. Analisa hanya memuat batang C75 (0,9603 batang/m2 bidang atap); reng, sekrup & bracket TIDAK ada di dokumen sehingga tidak ditambahkan. Diasumsikan 1 batang = 6 m (sesuai key). Untuk atap limasan ada 2.1.1.2 (upah 0,7604 OH).",
+   "verified": true
+  },
+  {
+   "code": "3.1.3.8",
+   "name": "Pemasangan 1 m2 atap metal menerus tebal 0,4 mm (spandek)",
+   "unit": "m2",
+   "work_keys": [
+    "roof.cover.spandek"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.08,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang",
+     "unit": "OH",
+     "coefficient": 0.04,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.004,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0013,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Atap Metal Menerus Tebal 0,4 mm",
+     "unit": "m2",
+     "coefficient": 1.625,
+     "price_key": "spandek_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku Sekrup 2\"",
+     "unit": "kg",
+     "coefficient": 0.15,
+     "price_key": "sekrup_atap_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.1.3.8, hlm. 195. Spandek = atap metal menerus; dokumen menulis 'Tukang' umum -> labor.tukang_kayu (tukang atap). Koef. lembaran 1,625 m2/m2 tercetak demikian.",
+   "verified": true
+  },
+  {
+   "code": "3.1.3.5",
+   "name": "Pemasangan 1 m2 atap uPVC",
+   "unit": "m2",
+   "work_keys": [
+    "roof.cover.alderon"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Penutup Atap uPVC 86 x 1190 cm",
+     "unit": "lembar",
+     "coefficient": 0.1002,
+     "price_key": "atap_upvc_86x1190_lbr",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku Sekrup 75 mm",
+     "unit": "buah",
+     "coefficient": 8.0,
+     "price_key": "sekrup_atap_75mm_bh",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.1.3.5, hlm. 193. Koefisien dibaca langsung, tetapi satuan bahan utama tercetak 'm2' dengan nilai 0,1002 - itu hanya masuk akal sebagai LEMBAR 86x1190 cm (0,1002 x 10,23 m2 = 1,03 m2). Di sini dibaca sebagai lembar; perlu konfirmasi admin. [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "3.1.3.4~PC",
+   "name": "Pemasangan 1 m2 atap polycarbonate (pendekatan analisa 3.1.3.4 atap fibreglass 90x180)",
+   "unit": "m2",
+   "work_keys": [
+    "roof.cover.polycarbonate"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.14,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.067,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0067,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0022,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Lembaran polycarbonate (koef. rooflight 90x180)",
+     "unit": "lembar",
+     "coefficient": 0.65,
+     "price_key": "polycarbonate_m2",
+     "price_factor": 1.62
+    },
+    {
+     "kind": "material",
+     "name": "Paku Biasa 1/2\"-1\"",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "paku_biasa_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.1.3.4~PC, hlm. 193. Tidak ada analisa polycarbonate di Lampiran IV; dipakai analisa atap fibreglass/rooflight 90x180 cm (3.1.3.4). Lembar -> polycarbonate_m2: price_factor 1,62 m2/lembar (0,9x1,8). Coefficient tercetak 0,65 lembar/m2 (= 1,05 m2). [verified=false: lihat catatan di atas]",
+   "verified": false
+  },
+  {
+   "code": "3.1.3.7",
+   "name": "Pemasangan 1 m2 atap metal lembaran (genteng metal berpasir)",
+   "unit": "m2",
+   "work_keys": [
+    "roof.cover.gentengMetal"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1333,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang",
+     "unit": "OH",
+     "coefficient": 0.0667,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0067,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0022,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Atap Metal Berpasir",
+     "unit": "m2",
+     "coefficient": 1.625,
+     "price_key": "genteng_metal_m2",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku Biasa 1\"",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "paku_biasa_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.1.3.7, hlm. 194. Dokumen menulis 'Tukang' umum -> labor.tukang_kayu.",
+   "verified": true
+  },
+  {
+   "code": "3.1.1.2",
+   "name": "Pemasangan 1 m2 atap genteng kodok glazuur (genteng keramik)",
+   "unit": "m2",
+   "work_keys": [
+    "roof.cover.gentengKeramik"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.15,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.075,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0075,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.003,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Genteng Kodok Glazuur",
+     "unit": "buah",
+     "coefficient": 25.0,
+     "price_key": "genteng_keramik_bh",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.1.1.2, hlm. 176. Genteng keramik dipetakan ke genteng kodok glazuur (tanah liat berglasir), 25 bh/m2. Untuk genteng keramik besar (morando) lihat 3.1.1.3 (12 bh/m2).",
+   "verified": true
+  },
+  {
+   "code": "3.1.1.4",
+   "name": "Pemasangan 1 m2 atap genteng beton",
+   "unit": "m2",
+   "work_keys": [
+    "roof.cover.gentengBeton"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Genteng Beton",
+     "unit": "buah",
+     "coefficient": 11.0,
+     "price_key": "genteng_beton_bh",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku Biasa 2-5\"",
+     "unit": "kg",
+     "coefficient": 0.03,
+     "price_key": "paku_biasa_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.1.1.4, hlm. 177.",
+   "verified": true
+  },
+  {
+   "code": "2.2.1.4.5",
+   "name": "1 m3 beton mutu sedang f'c 20 MPa, slump (100+-25) mm, agregat maks 19 mm, secara manual",
+   "unit": "m3",
+   "work_keys": [
+    "concrete.k225"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 1.65,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.275,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.028,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.009,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 348.0,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir beton",
+     "unit": "kg",
+     "coefficient": 790.0,
+     "price_key": "pasir_beton_m3",
+     "price_factor": 0.00071429
+    },
+    {
+     "kind": "material",
+     "name": "Kerikil",
+     "unit": "kg",
+     "coefficient": 1009.0,
+     "price_key": "batu_split_m3",
+     "price_factor": 0.00074074
+    },
+    {
+     "kind": "material",
+     "name": "Air",
+     "unit": "liter",
+     "coefficient": 202.0,
+     "price_key": "air_kerja_l",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 2.2.1.4.5, hlm. 113. Lampiran IV tidak punya f'c 19,3 MPa (K-225); dipakai mutu terdekat di atasnya f'c 20 MPa (f'c 19,3 berada di antara 17 dan 20). Koefisien tercetak. KONVERSI price_factor: pasir beton kg->m3 = 1/1400 dan kerikil kg->m3 = 1/1350 memakai berat isi lepas yang lazim dipakai SNI 7394:2008 / AHSP 2016 (tidak tercetak di Lampiran IV ini). Alternatif ready mix: analisa 2.2.1.6.1 (beton ready mixed 1,02 m3 + upah) bila admin ingin pakai beton_readymix_m3.",
+   "verified": true
+  },
+  {
+   "code": "2.2.1.3.5",
+   "name": "Pemasangan 1 m2 bekisting untuk balok (3 kali pakai)",
+   "unit": "m2",
+   "work_keys": [
+    "concrete.formwork"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.66,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.33,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.033,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.011,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku 5-12 cm",
+     "unit": "kg",
+     "coefficient": 0.4,
+     "price_key": "paku_bekisting_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Minyak bekisting",
+     "unit": "liter",
+     "coefficient": 0.2,
+     "price_key": "minyak_bekisting_l",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Balok kayu kelas II",
+     "unit": "m3",
+     "coefficient": 0.00558,
+     "price_key": "balok_kayu_6x12_4m",
+     "price_factor": 34.722222
+    },
+    {
+     "kind": "material",
+     "name": "Plywood tebal 12 mm",
+     "unit": "lembar",
+     "coefficient": 0.12705,
+     "price_key": "multiplek_12mm_lbr",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Dolken kayu dia. 8-10 cm panjang 4 m",
+     "unit": "batang",
+     "coefficient": 0.65,
+     "price_key": "dolken_4m",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 2.2.1.3.5, hlm. 108. Bekisting dipilih yang untuk balok (kolom 2.2.1.3.4 & plat 2.2.1.3.6 hanya beda balok kayu/dolken). Dokumen memakai plywood 12 mm (bukan multiplek 9 mm) -> key multiplek_12mm_lbr (sudah dipakai app). Balok kayu m3 -> balok_kayu_6x12_4m (0,0288 m3/batang, sama dengan engine app): factor 1/0,0288.",
+   "verified": true
+  },
+  {
+   "code": "2.2.1.1.3",
+   "name": "1 kg penulangan kolom, balok, ring balk dan sloof BjTP/BjTS diameter < 12 mm, cara manual",
+   "unit": "kg",
+   "work_keys": [
+    "concrete.rebar"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0016,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi",
+     "unit": "OH",
+     "coefficient": 0.0016,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.00016,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.00016,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "BjTP atau BjTS",
+     "unit": "kg",
+     "coefficient": 1.02,
+     "price_key": "besi_beton_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Kawat tali beton",
+     "unit": "kg",
+     "coefficient": 0.028,
+     "price_key": "kawat_beton_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 2.2.1.1.3, hlm. 102. Untuk diameter >= 12 mm semi mekanis lihat 2.2.1.1.4 (upah sama + alat cutter/bender 0,040 hari).",
+   "verified": true
+  },
+  {
+   "code": "2.2.1.1.5",
+   "name": "1 kg penulangan wiremesh M6-M10 untuk slab atau dinding, secara manual",
+   "unit": "kg",
+   "work_keys": [
+    "concrete.wiremesh"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0025,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi",
+     "unit": "OH",
+     "coefficient": 0.0025,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.00025,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.00025,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Wiremesh M6-M10",
+     "unit": "kg",
+     "coefficient": 1.02,
+     "price_key": "wiremesh_m8_lbr",
+     "price_factor": 0.016733
+    },
+    {
+     "kind": "material",
+     "name": "Kawat tali beton",
+     "unit": "kg",
+     "coefficient": 0.005,
+     "price_key": "kawat_beton_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 2.2.1.1.5, hlm. 103. KONVERSI price_factor: wiremesh kg->lembar M8 2,1x5,4 m = 1/59,76 (11,34 m2 x 5,27 kg/m2), sama dengan engine app. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "3.1.1.6",
+   "name": "Pemasangan 1 m' nok/bubung genteng kodok glazuur",
+   "unit": "m",
+   "work_keys": [
+    "roof.ridge.gentengKeramik"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.4,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.02,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0067,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Genteng Bubung",
+     "unit": "buah",
+     "coefficient": 5.0,
+     "price_key": "nok_genteng_keramik_pcs",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 8.0,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.032,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.1.1.6, hlm. 178. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "3.1.1.8",
+   "name": "Pemasangan 1 m' nok/bubung genteng beton",
+   "unit": "m",
+   "work_keys": [
+    "roof.ridge.gentengBeton"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.4,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.02,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0067,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Nok Genteng Beton",
+     "unit": "buah",
+     "coefficient": 3.5,
+     "price_key": "nok_genteng_beton_pcs",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Paku Biasa 1/2\"-1\"",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "paku_biasa_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 10.8,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.032,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna",
+     "unit": "kg",
+     "coefficient": 1.0,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.1.1.8, hlm. 179. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "3.1.3.14~spandek",
+   "name": "Pemasangan 1 m' nok/bubung atap spandek (pendekatan analisa 3.1.3.14 nok genteng metal)",
+   "unit": "m",
+   "work_keys": [
+    "roof.ridge.spandek"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.25,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.15,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.015,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Nok spandek",
+     "unit": "m'",
+     "coefficient": 1.1,
+     "price_key": "nok_spandek_lbr",
+     "price_factor": 0.625
+    },
+    {
+     "kind": "material",
+     "name": "Paku Sekrup 1/2\"-1\"",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "paku_sekrup_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.1.3.14, hlm. 198. Lampiran IV tidak punya nok spandek; dipakai nok genteng metal (1,10 buah panjang 100 cm = 1,10 m). KONVERSI price_factor: m->lembar nok spandek efektif 1,6 m = 1/1,6. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "3.1.3.14~alderon",
+   "name": "Pemasangan 1 m' nok/bubung atap uPVC (pendekatan analisa 3.1.3.14 nok genteng metal)",
+   "unit": "m",
+   "work_keys": [
+    "roof.ridge.alderon"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.25,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.15,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.015,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Nok uPVC",
+     "unit": "m'",
+     "coefficient": 1.1,
+     "price_key": "nok_alderon_pcs",
+     "price_factor": 1.111111
+    },
+    {
+     "kind": "material",
+     "name": "Paku Sekrup 1/2\"-1\"",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "paku_sekrup_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.1.3.14, hlm. 198. Lampiran IV tidak punya nok uPVC; dipakai nok genteng metal. KONVERSI price_factor: m->buah nok uPVC efektif 0,9 m = 1/0,9. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "3.3.6",
+   "name": "Pemasangan 1 m' lisplank non kayu (GRC, serat semen) lebar 20 cm",
+   "unit": "m",
+   "work_keys": [
+    "roof.fascia"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.02,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0067,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "GRC / Serat Semen",
+     "unit": "m'",
+     "coefficient": 1.05,
+     "price_key": "roof_lisplang_3m",
+     "price_factor": 0.333333
+    },
+    {
+     "kind": "material",
+     "name": "Paku 5 cm dan 7 cm",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "paku_biasa_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.3.6, hlm. 201-202. KONVERSI price_factor: m->batang lisplang 3 m = 1/3. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "3.3.2~talang",
+   "name": "Pemasangan 1 m' talang air (pendekatan analisa 3.3.2 talang 1/2 lingkaran D-15 cm seng BJLS 30)",
+   "unit": "m",
+   "work_keys": [
+    "roof.gutter"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.15,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang",
+     "unit": "OH",
+     "coefficient": 0.3,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.03,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Talang",
+     "unit": "m'",
+     "coefficient": 1.05,
+     "price_key": "roof_talang_4m",
+     "price_factor": 0.25
+    },
+    {
+     "kind": "material",
+     "name": "Paku 1 cm - 2,5 cm",
+     "unit": "kg",
+     "coefficient": 0.01,
+     "price_key": "paku_biasa_kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Besi Strip",
+     "unit": "kg",
+     "coefficient": 0.5,
+     "price_key": "besi_strip_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.3.2, hlm. 200. Lampiran IV tidak punya talang PVC/galvalum; koefisien talang seng dipakai untuk talang yang dihitung app. KONVERSI price_factor: m->batang talang 4 m = 1/4. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "3.4.4",
+   "name": "Pemasangan 1 m2 waterproofing acrylic base",
+   "unit": "m2",
+   "work_keys": [
+    "roof.waterproofing"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Cat",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_cat",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Waterproofing Acrylic Base",
+     "unit": "kg",
+     "coefficient": 1.389,
+     "price_key": "waterproofing_coating_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.4.4, hlm. 203-205. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  }
+ ]
+}
