@@ -1,7 +1,7 @@
 <template>
   <Head :title="t.title" />
 
-  <LegalShell :whatsapp-number="whatsappNumber">
+  <LegalShell>
     <template #actions>
       <div class="flex rounded-lg border border-slate-200 p-0.5 text-sm" role="group" aria-label="Bahasa / Language">
         <button
@@ -19,49 +19,48 @@
     <article class="space-y-8">
       <div>
         <h1 class="text-3xl font-bold tracking-tight text-slate-950">{{ t.title }}</h1>
-        <p class="mt-2 text-sm text-slate-500"><Marked :text="t.updated" /></p>
-        <p class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note">{{ t.draft }}</p>
+        <p class="mt-2 text-sm text-slate-500">{{ t.updated }}</p>
       </div>
 
       <section v-for="section in t.sections" :key="section.heading">
         <h2 class="text-lg font-semibold text-slate-950">{{ section.heading }}</h2>
-        <p class="mt-2"><Marked :text="section.body" /></p>
+        <p class="mt-2">{{ section.body }}</p>
       </section>
     </article>
   </LegalShell>
 </template>
 
 <script setup>
-import { computed, h, ref } from "vue";
+import { computed, ref } from "vue";
 import { Head } from "@inertiajs/vue3";
 import LegalShell from "@/Components/LegalShell.vue";
 
 const props = defineProps({
   appName: { type: String, required: true },
   contactEmail: { type: String, default: null },
-  whatsappNumber: { type: String, required: true },
   playStoreUrl: { type: String, required: true },
 });
 
 const lang = ref("id");
 
-// Highlights [bracketed] placeholders that still need Morte's decision.
-const Marked = (p) => p.text.split(/(\[[^\]]+\])/).map((part) =>
-  /^\[.*\]$/.test(part) ? h("mark", { class: "rounded bg-amber-200 px-1" }, part) : part,
-);
-Marked.props = ["text"];
+// The support email comes from the admin settings; without one, the in-app ticket is the contact.
+const contactId = props.contactEmail
+  ? `${props.contactEmail} atau tiket pribadi di aplikasi (menu FAQ & Bantuan)`
+  : "tiket pribadi di aplikasi (menu FAQ & Bantuan)";
+const contactEn = props.contactEmail
+  ? `${props.contactEmail} or a private ticket in the app (FAQ & Help menu)`
+  : "a private ticket in the app (FAQ & Help menu)";
 
-// Draft from HANDOVER_BACKEND_SUPPORT.md, Lampiran A. Not legal advice; Morte approves it before
-// the terms_url App Config is added. Keep both languages in step.
+// Final text (23 Dec 2026), from the HANDOVER_BACKEND_SUPPORT.md Lampiran A draft. Keep both
+// languages in step, and update the "updated" date with every change.
 const content = {
   id: {
     title: "Syarat & Ketentuan",
-    updated: "Terakhir diperbarui: [tanggal]",
-    draft: "DRAF: teks ini menunggu persetujuan Morte sebelum tayang. Bagian yang ditandai [kurung siku] belum final.",
+    updated: "Terakhir diperbarui: 23 Desember 2026",
     sections: [
       {
         heading: "1. Tentang layanan",
-        body: `${props.appName} adalah aplikasi untuk membuat denah, mengukur ruangan, dan memperkirakan kebutuhan material. Layanan dikelola oleh [nama pemilik atau badan usaha]. Dengan memakai aplikasi, kamu menyetujui syarat ini.`,
+        body: `${props.appName} adalah aplikasi untuk membuat denah, mengukur ruangan, dan memperkirakan kebutuhan material. Layanan dikelola oleh Tim ${props.appName}. Dengan memakai aplikasi, kamu menyetujui syarat ini.`,
       },
       {
         heading: "2. Akun",
@@ -77,11 +76,11 @@ const content = {
       },
       {
         heading: "5. Pengembalian dana",
-        body: "Permintaan pengembalian dana mengikuti kebijakan Google Play. Kalau Pro belum aktif setelah pembayaran, hubungi kami lewat menu Bantuan. [Kebijakan tambahan, bila ada.]",
+        body: "Permintaan pengembalian dana mengikuti kebijakan Google Play. Kalau Pro belum aktif setelah pembayaran, hubungi kami lewat tiket pribadi di aplikasi (menu FAQ & Bantuan).",
       },
       {
         heading: "6. Paket Lifetime Founder",
-        body: `Paket ini berlaku selama layanan ${props.appName} tersedia. [Pastikan sesuai dengan janji di halaman penjualan.]`,
+        body: `Paket ini berlaku selama layanan ${props.appName} tersedia.`,
       },
       {
         heading: "7. Data kamu",
@@ -105,18 +104,17 @@ const content = {
       },
       {
         heading: "12. Hukum dan kontak",
-        body: "Syarat ini mengikuti hukum Republik Indonesia. Kontak: [email bantuan] atau WhatsApp yang tercantum di aplikasi.",
+        body: `Syarat ini mengikuti hukum Republik Indonesia. Kontak: ${contactId}.`,
       },
     ],
   },
   en: {
     title: "Terms & Conditions",
-    updated: "Last updated: [date]",
-    draft: "DRAFT: this text is awaiting Morte's approval before it goes live. Parts marked [in brackets] are not final.",
+    updated: "Last updated: 23 December 2026",
     sections: [
       {
         heading: "1. About the service",
-        body: `${props.appName} is an app for drawing floor plans, measuring rooms, and estimating material needs. The service is run by [owner or business name]. By using the app, you agree to these terms.`,
+        body: `${props.appName} is an app for drawing floor plans, measuring rooms, and estimating material needs. The service is run by the ${props.appName} team. By using the app, you agree to these terms.`,
       },
       {
         heading: "2. Account",
@@ -132,11 +130,11 @@ const content = {
       },
       {
         heading: "5. Refunds",
-        body: "Refund requests follow Google Play's policy. If Pro is not active after payment, contact us through the Help menu. [Additional policy, if any.]",
+        body: "Refund requests follow Google Play's policy. If Pro is not active after payment, contact us with a private ticket in the app (FAQ & Help menu).",
       },
       {
         heading: "6. Lifetime Founder plan",
-        body: `This plan is valid for as long as the ${props.appName} service is available. [Make sure this matches the promise on the sales page.]`,
+        body: `This plan is valid for as long as the ${props.appName} service is available.`,
       },
       {
         heading: "7. Your data",
@@ -160,7 +158,7 @@ const content = {
       },
       {
         heading: "12. Governing law and contact",
-        body: "These terms are governed by the laws of the Republic of Indonesia. Contact: [support email] or the WhatsApp number shown in the app.",
+        body: `These terms are governed by the laws of the Republic of Indonesia. Contact: ${contactEn}.`,
       },
     ],
   },

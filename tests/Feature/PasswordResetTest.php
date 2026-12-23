@@ -32,7 +32,7 @@ class PasswordResetTest extends TestCase
     public function test_link_request_shows_the_same_message_whether_or_not_the_email_exists(): void
     {
         $this->get('/forgot-password')->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Admin/Auth/ForgotPassword')->has('whatsappNumber'));
+            ->assertInertia(fn (Assert $page) => $page->component('Admin/Auth/ForgotPassword')->missing('whatsappNumber'));
 
         $this->from('/forgot-password')->post('/forgot-password', ['email' => 'HP@example.test'])
             ->assertRedirect('/forgot-password')->assertSessionHasNoErrors()

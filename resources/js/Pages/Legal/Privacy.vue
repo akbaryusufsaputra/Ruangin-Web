@@ -1,7 +1,7 @@
 <template>
   <Head :title="t.title" />
 
-  <LegalShell :whatsapp-number="whatsappNumber">
+  <LegalShell>
     <template #actions>
       <div class="flex rounded-lg border border-slate-200 p-0.5 text-sm" role="group" aria-label="Bahasa / Language">
         <button
@@ -44,7 +44,7 @@
         <p class="mt-2">{{ t.contactBody }}</p>
         <ul class="mt-3 space-y-1.5">
           <li v-if="contactEmail">Email: <a :href="`mailto:${contactEmail}`" class="text-teal-700 underline">{{ contactEmail }}</a></li>
-          <li>WhatsApp: <a :href="`https://wa.me/${whatsappNumber}`" target="_blank" rel="noopener" class="text-teal-700 underline">+{{ whatsappNumber }}</a></li>
+          <li>{{ t.ticketLine }}</li>
         </ul>
       </section>
     </article>
@@ -59,7 +59,6 @@ import LegalShell from "@/Components/LegalShell.vue";
 const props = defineProps({
   appName: { type: String, required: true },
   contactEmail: { type: String, default: null },
-  whatsappNumber: { type: String, required: true },
   playStoreUrl: { type: String, required: true },
 });
 
@@ -118,6 +117,7 @@ const content = {
     deleteLink: "Hapus Akun",
     contactHeading: "Kontak",
     contactBody: "Kalau ada pertanyaan soal privasi atau ingin meminta data kamu dihapus, hubungi kami:",
+    ticketLine: "Tiket pribadi di aplikasi (menu FAQ & Bantuan)",
   },
   en: {
     title: "Privacy Policy",
@@ -170,6 +170,7 @@ const content = {
     deleteLink: "Delete Account",
     contactHeading: "Contact",
     contactBody: "For privacy questions or to ask for your data to be deleted, contact us:",
+    ticketLine: "A private ticket in the app (FAQ & Help menu)",
   },
 };
 

@@ -5,7 +5,6 @@ namespace App\Providers;
 use App\Actions\Fortify\AuthenticateLoginAttempt;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Mail\ResetPasswordMail;
-use App\Models\AppSetting;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -94,13 +93,11 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::requestPasswordResetLinkView(fn () => Inertia::render('Admin/Auth/ForgotPassword', [
             'status' => session('status', ''),
-            'whatsappNumber' => AppSetting::adminWhatsappNumber(),
         ]));
 
         Fortify::resetPasswordView(fn ($request) => Inertia::render('Admin/Auth/ResetPassword', [
             'email' => $request->email,
             'token' => $request->token,
-            'whatsappNumber' => AppSetting::adminWhatsappNumber(),
         ]));
 
         $this->app->instance(LogoutResponse::class, new class implements LogoutResponse

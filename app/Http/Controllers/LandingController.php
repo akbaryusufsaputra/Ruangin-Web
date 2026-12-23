@@ -38,7 +38,8 @@ class LandingController extends Controller
         return Inertia::render('Landing/Index', [
             'packages' => $packages,
             'playStoreUrl' => AppSetting::playStoreUrl(),
-            'whatsappNumber' => AppSetting::adminWhatsappNumber(),
+            // WhatsApp is for Lifetime Founder only (in the app); everyone else uses email or a ticket.
+            'contactEmail' => AppSetting::getValue('support_email') ?: null,
         ]);
     }
 }

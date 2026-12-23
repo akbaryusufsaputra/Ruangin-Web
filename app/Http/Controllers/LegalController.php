@@ -13,7 +13,8 @@ use Inertia\Response;
 
 /**
  * Public pages Google Play asks for: the privacy policy and a web route to delete an
- * account without the app. Contact details come from the admin settings.
+ * account without the app. Contact details come from the admin settings: the support email
+ * and the in-app private ticket. WhatsApp support is for Lifetime Founder only, so it is not shown here.
  */
 class LegalController extends Controller
 {
@@ -64,13 +65,12 @@ class LegalController extends Controller
         return redirect()->route('account-deletion')->with('account_deleted', true);
     }
 
-    /** @return array{appName: string, contactEmail: ?string, whatsappNumber: string, playStoreUrl: string} */
+    /** @return array{appName: string, contactEmail: ?string, playStoreUrl: string} */
     private function contact(): array
     {
         return [
             'appName' => 'SketYuk!',
             'contactEmail' => AppSetting::getValue('support_email') ?: null,
-            'whatsappNumber' => AppSetting::adminWhatsappNumber(),
             'playStoreUrl' => AppSetting::playStoreUrl(),
         ];
     }

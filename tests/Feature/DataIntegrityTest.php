@@ -160,7 +160,7 @@ class DataIntegrityTest extends TestCase
     {
         [$user] = $this->mobile();
 
-        $this->get('/privacy')->assertOk()->assertInertia(fn ($page) => $page->component('Legal/Privacy')->has('whatsappNumber'));
+        $this->get('/privacy')->assertOk()->assertInertia(fn ($page) => $page->component('Legal/Privacy')->missing('whatsappNumber')->has('contactEmail'));
         $this->get('/hapus-akun')->assertOk()->assertInertia(fn ($page) => $page->component('Legal/DeleteAccount')->where('deleted', false));
 
         $this->post('/hapus-akun', ['email' => 'sari@example.test', 'password' => 'salah', 'confirm' => '1'])

@@ -486,13 +486,12 @@
                 <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowRight" /></svg>
               </a>
               <a
-                :href="whatsappUrl"
-                target="_blank"
-                rel="noopener"
+                v-if="contactEmail"
+                :href="`mailto:${contactEmail}`"
                 class="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-medium text-white hover:bg-white/5"
               >
                 <svg v-bind="svg" class="h-4 w-4"><path :d="icon.chat" /></svg>
-                Tanya lewat WhatsApp
+                Tanya lewat email
               </a>
             </div>
           </div>
@@ -540,7 +539,7 @@
           <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Kontak</div>
           <ul class="mt-4 space-y-2.5 text-sm">
             <li><a :href="playStoreUrl" target="_blank" rel="noopener" class="text-slate-600 hover:text-slate-950">Google Play</a></li>
-            <li><a :href="whatsappUrl" target="_blank" rel="noopener" class="text-slate-600 hover:text-slate-950">WhatsApp dukungan</a></li>
+            <li v-if="contactEmail"><a :href="`mailto:${contactEmail}`" class="text-slate-600 hover:text-slate-950">Email bantuan</a></li>
             <li><Link :href="route('privacy')" class="text-slate-600 hover:text-slate-950">Kebijakan Privasi</Link></li>
             <li><Link :href="route('terms')" class="text-slate-600 hover:text-slate-950">Syarat &amp; Ketentuan</Link></li>
             <li><Link :href="route('account-deletion')" class="text-slate-600 hover:text-slate-950">Hapus akun</Link></li>
@@ -562,7 +561,7 @@ import { Head, Link } from "@inertiajs/vue3";
 const props = defineProps({
   packages: { type: Array, default: () => [] },
   playStoreUrl: { type: String, default: "#" },
-  whatsappNumber: { type: String, default: "" },
+  contactEmail: { type: String, default: null },
 });
 
 /* Section heading: kicker line, title, optional lead. */
@@ -583,11 +582,6 @@ const SectionHead = defineComponent({
 
 const menuOpen = ref(false);
 const year = new Date().getFullYear();
-const whatsappUrl = computed(() =>
-  props.whatsappNumber
-    ? `https://wa.me/${props.whatsappNumber}?text=${encodeURIComponent("Halo, saya ingin tanya tentang aplikasi Sketyuk.")}`
-    : "#"
-);
 
 const svg = {
   viewBox: "0 0 24 24",

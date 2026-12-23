@@ -1,7 +1,7 @@
 <template>
   <Head title="Hapus Akun" />
 
-  <LegalShell :whatsapp-number="whatsappNumber">
+  <LegalShell>
     <div class="space-y-8">
       <div>
         <h1 class="text-3xl font-bold tracking-tight text-slate-950">Hapus Akun {{ appName }}</h1>
@@ -96,7 +96,7 @@
         <h2 class="text-lg font-semibold text-slate-950">Butuh bantuan?</h2>
         <ul class="mt-3 space-y-1.5">
           <li v-if="contactEmail">Email: <a :href="`mailto:${contactEmail}`" class="text-teal-700 underline">{{ contactEmail }}</a></li>
-          <li>WhatsApp: <a :href="`https://wa.me/${whatsappNumber}`" target="_blank" rel="noopener" class="text-teal-700 underline">+{{ whatsappNumber }}</a></li>
+          <li>Tiket pribadi di aplikasi (menu FAQ &amp; Bantuan)</li>
         </ul>
       </section>
     </div>
@@ -110,7 +110,6 @@ import LegalShell from "@/Components/LegalShell.vue";
 defineProps({
   appName: { type: String, required: true },
   contactEmail: { type: String, default: null },
-  whatsappNumber: { type: String, required: true },
   playStoreUrl: { type: String, required: true },
   deleted: { type: Boolean, default: false },
 });

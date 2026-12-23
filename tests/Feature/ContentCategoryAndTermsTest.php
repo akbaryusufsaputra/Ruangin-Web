@@ -25,7 +25,7 @@ class ContentCategoryAndTermsTest extends TestCase
     public function test_terms_page_is_public(): void
     {
         $this->get('/syarat-ketentuan')->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Legal/Terms')->where('appName', 'SketYuk!')->has('whatsappNumber'));
+            ->assertInertia(fn (Assert $page) => $page->component('Legal/Terms')->where('appName', 'SketYuk!')->missing('whatsappNumber'));
     }
 
     public function test_admin_sets_category_and_lang_and_the_config_api_exposes_them(): void

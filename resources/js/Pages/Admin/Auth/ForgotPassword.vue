@@ -2,7 +2,7 @@
   <Head title="Lupa Password" />
 
   <!-- Shared by app users and admins, so it uses the public shell and never mentions the panel. -->
-  <LegalShell :whatsapp-number="whatsappNumber">
+  <LegalShell>
     <div class="mx-auto max-w-md space-y-6">
       <div>
         <h1 class="text-3xl font-bold tracking-tight text-slate-950">Lupa password?</h1>
@@ -47,7 +47,6 @@ import LegalShell from "@/Components/LegalShell.vue";
 
 defineProps({
   status: { type: String, default: "" },
-  whatsappNumber: { type: String, required: true },
 });
 
 const form = useForm({ email: "" });

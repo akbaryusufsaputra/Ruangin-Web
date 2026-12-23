@@ -2,7 +2,7 @@
   <Head title="Buat Password Baru" />
 
   <!-- Shared by app users and admins, so it uses the public shell and never mentions the panel. -->
-  <LegalShell :whatsapp-number="whatsappNumber">
+  <LegalShell>
     <div class="mx-auto max-w-md space-y-6">
       <div>
         <h1 class="text-3xl font-bold tracking-tight text-slate-950">Buat password baru</h1>
@@ -58,7 +58,6 @@ import InputPassword from "@/Components/Input/Password.vue";
 const props = defineProps({
   email: { type: String, default: "" },
   token: { type: String, required: true },
-  whatsappNumber: { type: String, required: true },
 });
 
 const form = useForm({

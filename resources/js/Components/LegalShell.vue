@@ -19,7 +19,6 @@
         <Link :href="route('privacy')" class="hover:text-slate-900">Kebijakan Privasi</Link>
         <Link :href="route('terms')" class="hover:text-slate-900">Syarat &amp; Ketentuan</Link>
         <Link :href="route('account-deletion')" class="hover:text-slate-900">Hapus Akun</Link>
-        <a :href="`https://wa.me/${whatsappNumber}`" target="_blank" rel="noopener" class="hover:text-slate-900">WhatsApp</a>
       </div>
     </footer>
   </div>
@@ -27,8 +26,4 @@
 
 <script setup>
 import { Link } from "@inertiajs/vue3";
-
-defineProps({
-  whatsappNumber: { type: String, required: true },
-});
 </script>
