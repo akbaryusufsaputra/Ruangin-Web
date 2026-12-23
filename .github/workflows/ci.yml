@@ -5,11 +5,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      migrate:
-        description: "Jalankan migrasi database (backup dulu)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -78,7 +73,6 @@ jobs:
           SSH_PORT: ${{ secrets.DEPLOY_PORT }}
           SSH_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_MIGRATE: ${{ inputs.migrate || false }}
         run: |
           for name in SSH_KEY SSH_KNOWN_HOSTS SSH_HOST SSH_PORT SSH_USER DEPLOY_PATH; do
             if [ -z "${!name}" ]; then echo "::error::Secret untuk $name belum diisi (Settings > Secrets and variables > Actions)."; exit 1; fi
@@ -89,7 +83,7 @@ jobs:
           ssh -i ~/.ssh/deploy -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes \
             -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 \
             "$SSH_USER@$SSH_HOST" \
-            "DEPLOY_PATH=$(printf %q "$DEPLOY_PATH") DEPLOY_SHA=$GITHUB_SHA DEPLOY_MIGRATE=$DEPLOY_MIGRATE bash -s" \
+            "DEPLOY_PATH=$(printf %q "$DEPLOY_PATH") DEPLOY_SHA=$GITHUB_SHA bash -s" \
             < .github/scripts/deploy.sh
 
       - name: Situs merespons

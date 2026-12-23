@@ -1,12 +1,42 @@
 #!/usr/bin/env bash
 # Runs ON THE SERVER: the deploy job in .github/workflows/ci.yml pipes it over SSH.
-# Needs DEPLOY_PATH (project folder), DEPLOY_SHA (tested commit) and DEPLOY_MIGRATE (true|false).
+# Needs DEPLOY_PATH (project folder) and DEPLOY_SHA (tested commit).
 #
-# New migrations never run by themselves: the deploy stops before touching any file, so the
-# database can be backed up first. Then start the workflow by hand with "migrate" ticked.
+# New migrations run by themselves, after a database backup in ~/backups/sketyuk (last 10 kept).
+# If the backup fails, the deploy stops before touching any file.
+# Restore: gunzip -c ~/backups/sketyuk/FILE.sql.gz | mysql -u USER -p DATABASE
 set -euo pipefail
 
-# Everything is in a function so bash reads the whole script before a command can eat its stdin.
+backup_database() {
+  local dir="$HOME/backups/sketyuk" cnf db file
+  umask 077
+  mkdir -p "$dir"
+  cnf=$(mktemp "$dir/.my.XXXXXX")
+
+  # Login details go through a private file, not the command line where other users could see them.
+  db=$(php -r '
+    require "vendor/autoload.php";
+    $app = require "bootstrap/app.php";
+    $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+    $c = config("database.connections.".config("database.default"));
+    $q = fn ($v) => "\"".addcslashes((string) $v, "\\\"")."\"";
+    file_put_contents($argv[1], "[client]\nhost={$q($c["host"])}\nport={$q($c["port"])}\nuser={$q($c["username"])}\npassword={$q($c["password"])}\n");
+    echo $c["database"];
+  ' "$cnf") || { rm -f "$cnf"; return 1; }
+
+  file="$dir/$(date +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD).sql.gz"
+  if ! mysqldump --defaults-extra-file="$cnf" --single-transaction --quick --no-tablespaces "$db" | gzip > "$file.part"; then
+    rm -f "$cnf" "$file.part"
+    return 1
+  fi
+  rm -f "$cnf"
+  mv "$file.part" "$file" || return 1
+  echo "Backup database: ~/backups/sketyuk/$(basename "$file")"
+
+  ls -1t "$dir"/*.sql.gz | tail -n +11 | while read -r old; do rm -f "$old"; done
+}
+
+# Everything is in functions so bash reads the whole script before a command can eat its stdin.
 main() {
   cd "$DEPLOY_PATH"
   [ -f artisan ] || { echo "Folder deploy salah: tidak ada berkas artisan."; exit 1; }
@@ -15,15 +45,11 @@ main() {
   # The server's own branch is called "master" and has no upstream, so name main explicitly.
   git fetch --quiet origin main
 
-  if [ "$DEPLOY_MIGRATE" != true ]; then
-    local new
-    new=$(git diff --name-only --diff-filter=A "HEAD...$DEPLOY_SHA" -- database/migrations)
-    if [ -n "$new" ] || ! php artisan migrate:status --pending=1 >/dev/null; then
-      echo "BERHENTI: ada migrasi database yang belum dijalankan. Belum ada yang diubah di server."
-      [ -z "$new" ] || echo "$new"
-      echo "Backup database, lalu buka Actions > CI > Run workflow dan centang 'migrate'."
-      exit 1
-    fi
+  local new migrate=false
+  new=$(git diff --name-only --diff-filter=A "HEAD...$DEPLOY_SHA" -- database/migrations)
+  if [ -n "$new" ] || ! php artisan migrate:status --pending=1 >/dev/null; then
+    migrate=true
+    (backup_database) || { echo "BERHENTI: backup database gagal. Belum ada yang diubah di server."; exit 1; }
   fi
 
   # The last commit that deployed completely, so a failed composer install is retried.
@@ -40,7 +66,9 @@ main() {
 
   # Drop the old config cache first: the steps below must read the new config.
   php artisan optimize:clear
-  [ "$DEPLOY_MIGRATE" != true ] || php artisan migrate --force
+  if [ "$migrate" = true ]; then
+    php artisan migrate --force || { echo "MIGRASI GAGAL. Kode baru sudah terpasang; backup di atas dibuat sebelum migrasi."; exit 1; }
+  fi
   php artisan config:cache
 
   git rev-parse HEAD > "$marker"
