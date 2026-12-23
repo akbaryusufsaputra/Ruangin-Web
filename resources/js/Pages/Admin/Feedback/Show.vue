@@ -147,7 +147,7 @@
           <button v-if="canDelete" type="button" class="btn-danger w-full" @click="destroy">Hapus Masukan</button>
         </section>
 
-        <Link :href="route('admin.feedback.index')" class="btn-secondary w-full">Kembali</Link>
+        <Link :href="indexUrl" class="btn-secondary w-full">Kembali</Link>
       </aside>
     </div>
   </admin-layout>
@@ -162,6 +162,7 @@ import { formatDateTime, hasAccess } from "@/mixins";
 
 const props = defineProps({
   breadcrumbs: Array,
+  indexUrl: String,
   feedback: Object,
   attachments: { type: Array, default: () => [] },
   reports: { type: Array, default: () => [] },

@@ -60,7 +60,7 @@ const content = {
     sections: [
       {
         heading: "1. Tentang layanan",
-        body: `${props.appName} adalah aplikasi untuk membuat denah, mengukur ruangan, dan memperkirakan kebutuhan material. Layanan dikelola oleh Tim ${props.appName}. Dengan memakai aplikasi, kamu menyetujui syarat ini.`,
+        body: `${props.appName} adalah aplikasi untuk membuat denah, mengukur ruangan, dan memperkirakan kebutuhan material. Layanan dikelola oleh RumpakaMatraStudio. Dengan memakai aplikasi, kamu menyetujui syarat ini.`,
       },
       {
         heading: "2. Akun",
@@ -114,7 +114,7 @@ const content = {
     sections: [
       {
         heading: "1. About the service",
-        body: `${props.appName} is an app for drawing floor plans, measuring rooms, and estimating material needs. The service is run by the ${props.appName} team. By using the app, you agree to these terms.`,
+        body: `${props.appName} is an app for drawing floor plans, measuring rooms, and estimating material needs. The service is run by RumpakaMatraStudio. By using the app, you agree to these terms.`,
       },
       {
         heading: "2. Account",

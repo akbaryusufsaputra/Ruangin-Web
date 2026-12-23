@@ -50,7 +50,8 @@ class HandleInertiaRequests extends Middleware
                     $badges['menuTransaction'] = Transaction::where('status', 'pending')->count();
                 }
                 if ($user?->hasAccess('module.feedback.index')) {
-                    $badges['menuFeedback'] = Feedback::where('status', 'new')->where('is_hidden', false)->count();
+                    $badges['menuTicket'] = Feedback::tickets()->where('status', 'new')->where('is_hidden', false)->count();
+                    $badges['menuFeedback'] = Feedback::withoutTickets()->where('status', 'new')->where('is_hidden', false)->count();
                 }
 
                 return $badges ?: (object) [];

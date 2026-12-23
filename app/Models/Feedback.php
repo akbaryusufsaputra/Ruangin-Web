@@ -61,6 +61,9 @@ class Feedback extends Model
     /** Readable only by their author and the admins; attachments live on the private `local` disk. */
     public const PRIVATE_CATEGORIES = ['bug_report', 'account_payment', 'support_ticket'];
 
+    /** "Tiket Pribadi": listed in its own admin menu, not under "Masukan & Bug". */
+    public const TICKET_CATEGORY = 'support_ticket';
+
     public const MAX_ATTACHMENTS = 3;
 
     protected $fillable = [
@@ -127,6 +130,17 @@ class Feedback extends Model
         return $this->belongsToMany(User::class, 'feedback_votes')->withPivot('created_at');
     }
 
+    public function scopeTickets(Builder $query): Builder
+    {
+        return $query->where('category', self::TICKET_CATEGORY);
+    }
+
+    /** Everything on the "Masukan & Bug" admin menu. */
+    public function scopeWithoutTickets(Builder $query): Builder
+    {
+        return $query->where('category', '!=', self::TICKET_CATEGORY);
+    }
+
     /** Items a mobile user may see: public items not hidden, plus all of their own. */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
@@ -175,6 +189,11 @@ class Feedback extends Model
                 ->orWhere(fn ($q) => $q->where('reportable_type', FeedbackComment::class)
                     ->whereIn('reportable_id', $this->comments()->withTrashed()->select('id'))))
             ->update(['resolved_at' => now()]);
+    }
+
+    public function isTicket(): bool
+    {
+        return $this->category === self::TICKET_CATEGORY;
     }
 
     public function isPrivate(): bool

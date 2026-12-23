@@ -27,10 +27,11 @@ if (! function_exists('prepare_main_menu')) {
      * The sidebar from config/main-menu.php with `active`/`open` set for the current route.
      * Permission filtering happens client-side via hasAccess(), same as med-expo.
      */
-    function prepare_main_menu()
+    /** @param  ?string  $routeName  highlight this route's menu instead of the current one */
+    function prepare_main_menu(?string $routeName = null)
     {
         $reserved = ['.index', '.create', '.edit', '.show', '.detail', '.table'];
-        $routeName = Route::currentRouteName();
+        $routeName ??= Route::currentRouteName();
         $current = str_replace_multiple($reserved, '', (string) $routeName);
         $matches = fn (array $item) => in_array($routeName, $item['match'] ?? [], true)
             || str_replace_multiple($reserved, '', $item['route'] ?? '') === $current;

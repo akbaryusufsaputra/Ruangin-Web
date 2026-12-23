@@ -456,6 +456,48 @@ class FeedbackTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->missing('menuBadges.menuFeedback'));
     }
 
+    public function test_tickets_have_their_own_admin_menu(): void
+    {
+        $ticket = $this->submit($this->rina, ['category' => 'support_ticket', 'title' => 'Pro belum aktif']);
+        $bug = $this->submit($this->budi, ['category' => 'bug_report', 'title' => 'Tombol simpan macet']);
+
+        // Each list and each set of counters holds only its own items.
+        $this->asAdmin()->getJson('/backend/tickets/table')->assertOk()
+            ->assertJsonPath('total', 1)->assertJsonPath('data.0.id', $ticket);
+        $this->asAdmin()->getJson('/backend/feedback/table')->assertOk()
+            ->assertJsonPath('total', 1)->assertJsonPath('data.0.id', $bug);
+        $this->asAdmin()->get('/backend/tickets')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('Admin/Feedback/Index')->where('tickets', true)
+            ->where('summary.0.total', 1)
+            ->where('menuBadges.menuTicket', 1)->where('menuBadges.menuFeedback', 1));
+        $this->asAdmin()->get('/backend/feedback')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->missing('tickets')
+            ->where('summary.0.total', 1)
+            ->where('categories', fn ($categories) => ! collect($categories)->contains('value', 'support_ticket')));
+        $this->asAdmin()->get('/backend/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->where('stats.newFeedback', 1)->where('stats.openBugReports', 1)->where('stats.openTickets', 1));
+
+        // The shared detail page leads back to the item's own menu.
+        $this->asAdmin()->get("/backend/feedback/{$ticket}")->assertInertia(fn (Assert $page) => $page
+            ->where('indexUrl', route('admin.tickets.index'))->where('breadcrumbs.1.text', 'Tiket')
+            ->where('mainMenu', fn ($menu) => collect($menu)->where('active', true)->pluck('uniqid')->all() === ['menuTicket']));
+        $this->asAdmin()->get("/backend/feedback/{$bug}")->assertInertia(fn (Assert $page) => $page
+            ->where('indexUrl', route('admin.feedback.index'))->where('breadcrumbs.1.text', 'Masukan & Bug'));
+
+        // Reply, status and delete still work on a ticket.
+        $this->asAdmin()->post("/backend/feedback/{$ticket}/comments", ['body' => 'Sedang kami cek.'])->assertRedirect("/backend/feedback/{$ticket}");
+        Mail::assertSent(FeedbackRepliedMail::class, fn ($m) => $m->hasTo('rina@example.test'));
+        $this->asAdmin()->put("/backend/feedback/{$ticket}/status", ['status' => 'reviewing'])->assertRedirect("/backend/feedback/{$ticket}");
+        $this->asAdmin()->get('/backend/tickets')->assertInertia(fn (Assert $page) => $page->where('menuBadges.menuTicket', 0));
+        $this->asAdmin()->delete("/backend/feedback/{$ticket}")->assertRedirect('/backend/tickets');
+        $this->assertSoftDeleted('feedback', ['id' => $ticket]);
+
+        $finance = User::factory()->create();
+        $finance->roles()->attach(Role::where('slug', 'finance-monetization')->firstOrFail());
+        $this->asAdmin($finance)->get('/backend/tickets')->assertForbidden();
+        $this->asAdmin($finance)->getJson('/backend/tickets/table')->assertForbidden();
+    }
+
     public function test_support_tickets_are_private_with_private_screenshots(): void
     {
         $this->fakeDisks();

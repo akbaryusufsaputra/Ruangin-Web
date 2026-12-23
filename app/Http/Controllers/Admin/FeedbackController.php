@@ -11,13 +11,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
-/** In-app "Masukan & Lapor Bug": triage status, reply as Tim SketYuk!, hide spam. */
+/**
+ * In-app "Masukan & Lapor Bug": triage status, reply as Tim SketYuk!, hide spam.
+ * Private tickets are listed by TicketController; the detail page and its actions here serve both.
+ */
 class FeedbackController extends CrudController
 {
     protected string $model = Feedback::class;
@@ -32,9 +36,15 @@ class FeedbackController extends CrudController
 
     protected string $noun = 'Masukan';
 
+    /** The items this menu lists and counts. */
+    protected function items(): Builder
+    {
+        return Feedback::withoutTickets();
+    }
+
     protected function tableQuery(): Builder
     {
-        return Feedback::with(['user:id,name,email,package_id,deleted_at', 'user.package:id,code', 'assignee:id,name'])
+        return $this->items()->with(['user:id,name,email,package_id,deleted_at', 'user.package:id,code', 'assignee:id,name'])
             ->select('feedback.*')->withOpenReportsCount()
             ->orderByRaw("status = 'new' desc")->latest()->latest('id');
     }
@@ -54,13 +64,14 @@ class FeedbackController extends CrudController
 
     public function index(): Response
     {
-        $counts = Feedback::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+        $counts = $this->items()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
         return Inertia::render('Admin/Feedback/Index', [
             'breadcrumbs' => $this->breadcrumbs(),
             ...$this->formProps(),
-            'reportedCount' => Feedback::hasOpenReports()->count(),
-            'founderCount' => Feedback::whereHas('user', fn ($u) => $u->founders())->count(),
+            'categories' => self::options(Arr::except(Feedback::CATEGORIES, Feedback::TICKET_CATEGORY)),
+            'reportedCount' => $this->items()->hasOpenReports()->count(),
+            'founderCount' => $this->items()->whereHas('user', fn ($u) => $u->founders())->count(),
             'summary' => collect(Feedback::STATUSES)->map(fn ($label, $code) => [
                 'code' => $code, 'label' => $label, 'total' => (int) ($counts[$code] ?? 0),
             ])->values(),
@@ -78,7 +89,13 @@ class FeedbackController extends CrudController
         ]);
 
         return Inertia::render('Admin/Feedback/Show', [
-            'breadcrumbs' => $this->breadcrumbs(['Detail' => route('admin.feedback.show', $feedback)]),
+            'breadcrumbs' => $this->crumbs([
+                $this->section => $this->indexUrl($feedback),
+                $feedback->isTicket() ? TicketController::TITLE : $this->title => $this->indexUrl($feedback),
+                'Detail' => route('admin.feedback.show', $feedback),
+            ]),
+            'indexUrl' => $this->indexUrl($feedback),
+            ...($feedback->isTicket() ? ['mainMenu' => prepare_main_menu('admin.tickets.index')] : []),
             'feedback' => $feedback->makeHidden('reports'),
             'attachments' => $feedback->attachmentUrls(),
             'reports' => $feedback->reports->map->toAdminArray(),
@@ -95,6 +112,20 @@ class FeedbackController extends CrudController
             ]),
             ...$this->formProps(),
         ]);
+    }
+
+    public function destroy(): RedirectResponse
+    {
+        $feedback = $this->record();
+        $response = parent::destroy();
+
+        return $feedback->isTicket() ? $this->done('admin.tickets.index', 'Tiket berhasil dihapus.') : $response;
+    }
+
+    /** The menu an item belongs to. */
+    private function indexUrl(Feedback $feedback): string
+    {
+        return route($feedback->isTicket() ? 'admin.tickets.index' : 'admin.feedback.index');
     }
 
     public function resolveReports(Feedback $feedback): RedirectResponse

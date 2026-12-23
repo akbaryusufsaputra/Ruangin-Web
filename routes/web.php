@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SwitchRoleController;
+use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsappSettingController;
@@ -119,6 +120,7 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
             Route::post('/{appConfig}/rollback/{version}', 'rollback')->name('rollback');
         });
     $crud('content-items', ContentItemController::class, 'content-items', 'contentItem');
+    $crud('tickets', TicketController::class, 'feedback', 'feedback', ['index']);
     $crud('feedback', FeedbackController::class, 'feedback', 'feedback', ['index', 'delete']);
     Route::controller(FeedbackController::class)->prefix('feedback')->name('feedback.')->group(function () {
         Route::get('/{feedback}', 'show')->name('show')->middleware('has_access:module.feedback.index');

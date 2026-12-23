@@ -184,9 +184,15 @@ const cards = computed(() => [
     link: { label: "Buka Masukan & Bug", route: "admin.feedback.index", access: "module.feedback.index" },
   },
   {
-    label: "Bug & Tiket Belum Selesai",
+    label: "Tiket Belum Selesai",
+    value: `${num(s.openTickets)} Tiket`,
+    meta: "Semua status selain Selesai",
+    link: { label: "Buka Tiket", route: "admin.tickets.index", access: "module.feedback.index" },
+  },
+  {
+    label: "Bug Belum Selesai",
     value: `${num(s.openBugReports)} Laporan`,
-    meta: `${num(s.openTickets)} tiket pribadi · semua status selain Selesai`,
+    meta: "Semua status selain Selesai",
     link: { label: "Buka Masukan & Bug", route: "admin.feedback.index", access: "module.feedback.index" },
   },
   {

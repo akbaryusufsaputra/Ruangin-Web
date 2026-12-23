@@ -2,17 +2,17 @@
   <ResourceIndex
     ref="index"
     :breadcrumbs="breadcrumbs"
-    title="Masukan & Lapor Bug"
-    subtitle="Ide fitur, laporan bug, dan saran dari pengguna aplikasi mobile"
-    noun="Masukan"
+    :title="tickets ? 'Tiket Pribadi' : 'Masukan & Lapor Bug'"
+    :subtitle="tickets ? 'Pertanyaan pribadi dari pengguna. Hanya pengirim dan admin yang bisa membaca.' : 'Ide fitur, laporan bug, dan saran dari pengguna aplikasi mobile'"
+    :noun="tickets ? 'Tiket' : 'Masukan'"
     permission="module.feedback"
-    :table-route="route('admin.feedback.table')"
+    :table-route="route(tickets ? 'admin.tickets.table' : 'admin.feedback.table')"
     :query="query"
     :destroy-route="(row) => route('admin.feedback.destroy', { feedback: row.id })"
     :columns="columns"
   >
     <template #before-table>
-      <div class="grid gap-4 grid-cols-2 lg:grid-cols-5 mb-5">
+      <div class="grid gap-4 grid-cols-2 mb-5" :class="tickets ? 'lg:grid-cols-4' : 'lg:grid-cols-5'">
         <button
           v-for="s in summary"
           :key="s.code"
@@ -23,9 +23,10 @@
         >
           <span class="stat-card__label">{{ s.label }}</span>
           <p class="stat-card__value">{{ s.total }}</p>
-          <p class="text-sm text-ink-muted">masukan</p>
+          <p class="text-sm text-ink-muted">{{ tickets ? "tiket" : "masukan" }}</p>
         </button>
         <button
+          v-if="!tickets"
           type="button"
           class="stat-card text-left transition"
           :class="query.reported ? 'ring-2 ring-primary' : ''"
@@ -43,7 +44,7 @@
         <option value="">Semua status</option>
         <option v-for="s in statuses" :key="s.value" :value="s.value">{{ s.label }}</option>
       </select>
-      <select v-model="query['filters[category]']" class="admin-input w-auto" @change="index.reload(true)">
+      <select v-if="!tickets" v-model="query['filters[category]']" class="admin-input w-auto" @change="index.reload(true)">
         <option value="">Semua topik</option>
         <option v-for="c in categories" :key="c.value" :value="c.value">{{ c.label }}</option>
       </select>
@@ -55,12 +56,12 @@
         <option value="">Semua PIC</option>
         <option v-for="a in admins" :key="a.value" :value="a.value">{{ a.label }}</option>
       </select>
-      <select v-model="query['filters[is_hidden]']" class="admin-input w-auto" @change="index.reload(true)">
+      <select v-if="!tickets" v-model="query['filters[is_hidden]']" class="admin-input w-auto" @change="index.reload(true)">
         <option value="">Semua visibilitas</option>
         <option value="0">Tampil di aplikasi</option>
         <option value="1">Disembunyikan</option>
       </select>
-      <select v-model="query.reported" class="admin-input w-auto" @change="index.reload(true)">
+      <select v-if="!tickets" v-model="query.reported" class="admin-input w-auto" @change="index.reload(true)">
         <option value="">Semua laporan</option>
         <option value="1">Dilaporkan pengguna</option>
       </select>
@@ -75,7 +76,7 @@
         <Link :href="route('admin.feedback.show', { feedback: row.id })" class="font-semibold text-ink-strong hover:text-primary">{{ row.title }}</Link>
         <p class="text-xs text-ink-muted line-clamp-2">{{ row.description }}</p>
         <div class="flex flex-wrap gap-1 mt-1">
-          <span class="badge badge-info">{{ label(categories, row.category) }}</span>
+          <span v-if="!tickets" class="badge badge-info">{{ label(categories, row.category) }}</span>
           <span v-if="row.priority !== 'normal'" class="badge" :class="row.priority === 'high' ? 'badge-danger' : 'badge-neutral'">Prioritas {{ label(priorities, row.priority) }}</span>
           <span v-if="row.assignee" class="badge badge-neutral">PIC: {{ row.assignee.name }}</span>
           <span v-if="row.is_hidden" class="badge badge-neutral">Disembunyikan</span>
@@ -97,8 +98,8 @@
     </template>
     <template #cell.engagement="{ row }">
       <div class="tnum whitespace-nowrap text-sm">
-        <span title="Upvote">▲ {{ row.upvotes_count }}</span>
-        <span class="ml-3" title="Komentar">💬 {{ row.comments_count }}</span>
+        <span v-if="!tickets" class="mr-3" title="Upvote">▲ {{ row.upvotes_count }}</span>
+        <span title="Komentar">💬 {{ row.comments_count }}</span>
       </div>
     </template>
     <template #cell.status="{ value }">
@@ -123,7 +124,7 @@ import { isFounder } from "@/Pages/Admin/User/helpers";
 const page = usePage();
 const canOpenUser = (user) => user && !user.deleted_at && hasAccess("module.mobile-users.index", page.props.currentUser.role.permissions);
 
-defineProps({ breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, priorities: Array, admins: Array, summary: Array, reportedCount: Number, founderCount: Number });
+const props = defineProps({ tickets: Boolean, breadcrumbs: Array, statuses: Array, categories: Array, reporterRoles: Array, priorities: Array, admins: Array, summary: Array, reportedCount: Number, founderCount: Number });
 
 const STATUS_BADGE = { new: "badge-warning", reviewing: "badge-info", in_progress: "badge-indigo", done: "badge-success" };
 
@@ -142,9 +143,9 @@ function toggleReported() {
 }
 
 const columns = [
-  { uniqid: "title", label: "Masukan", field: "title" },
+  { uniqid: "title", label: props.tickets ? "Tiket" : "Masukan", field: "title" },
   { uniqid: "user", label: "Pengirim", field: "user" },
-  { uniqid: "engagement", label: "Up · Komentar", field: "upvotes_count" },
+  { uniqid: "engagement", label: props.tickets ? "Komentar" : "Up · Komentar", field: props.tickets ? "comments_count" : "upvotes_count" },
   { uniqid: "status", label: "Status", field: "status" },
   { uniqid: "created_at", label: "Dikirim", field: (row) => formatDateTime(row.created_at, true) },
 ];

@@ -959,6 +959,7 @@ const ICON_ALIAS = {
   menuAppConfig: "menuSettings",
   menuAppVersion: "menuHistoryUploadFaculty",
   menuAppError: "menuParticipantReport",
+  menuTicket: "menuMyFeedback",
   menuContent: "menuFrontend",
   menuProject: "menuPrograms",
   menuPricebook: "menuCustomTransaction",

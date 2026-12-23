@@ -61,9 +61,9 @@ return [
                 ]],
                 ['module' => 'Content', 'activities' => $crud('content-items', 'Content')],
                 ['module' => 'Masukan & Lapor Bug', 'activities' => [
-                    ['label' => 'Menu Masukan & Bug', 'value' => 'module.feedback.index'],
-                    ['label' => 'Ubah Status, Balas & Sembunyikan Masukan', 'value' => 'module.feedback.edit'],
-                    ['label' => 'Hapus Masukan', 'value' => 'module.feedback.delete'],
+                    ['label' => 'Menu Masukan & Bug dan Tiket', 'value' => 'module.feedback.index'],
+                    ['label' => 'Ubah Status, Balas & Sembunyikan Masukan/Tiket', 'value' => 'module.feedback.edit'],
+                    ['label' => 'Hapus Masukan/Tiket', 'value' => 'module.feedback.delete'],
                 ]],
                 ['module' => 'Laporan Error', 'activities' => [
                     ['label' => 'Menu Laporan Error Aplikasi', 'value' => 'module.app-errors.index'],
