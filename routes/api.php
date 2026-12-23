@@ -30,6 +30,8 @@ Route::prefix('v1')->group(function (): void {
     Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:auth-strict');
     Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:auth-strict');
     Route::post('/auth/google', [AuthController::class, 'google'])->middleware('throttle:auth-strict');
+    // Web drawing page: signs in existing accounts only, never creates one.
+    Route::post('/auth/google/existing', [AuthController::class, 'googleExisting'])->middleware('throttle:auth-strict');
 
     // Authenticated & Active Mobile Endpoints (60/min per user)
     Route::middleware(['auth:sanctum', 'active', 'throttle:api'])->group(function (): void {

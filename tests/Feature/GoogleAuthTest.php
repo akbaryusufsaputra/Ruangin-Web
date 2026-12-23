@@ -132,6 +132,20 @@ class GoogleAuthTest extends TestCase
         $this->assertSame(1, User::where('google_id', '1122334455')->count());
     }
 
+    public function test_web_google_login_never_creates_an_account(): void
+    {
+        $this->postJson('/api/v1/auth/google/existing', ['id_token' => $this->idToken()])
+            ->assertForbidden();
+        $this->assertDatabaseMissing('users', ['email' => 'sari@gmail.com']);
+
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->assertOk();
+
+        $this->postJson('/api/v1/auth/google/existing', ['id_token' => $this->idToken()])
+            ->assertOk()
+            ->assertJsonPath('is_new_user', false)
+            ->assertJsonStructure(['token']);
+    }
+
     public function test_google_login_links_existing_email_account(): void
     {
         $this->postJson('/api/v1/auth/google', [

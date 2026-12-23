@@ -136,7 +136,11 @@ class AuthController extends Controller
      * user in, links an existing email account, or registers a new one.
      * Spec: SketYuk! app repo, docs/api/google_auth_api.md.
      */
-    public function google(Request $request, GoogleIdTokenVerifier $verifier): JsonResponse
+    public function google(
+        Request $request,
+        GoogleIdTokenVerifier $verifier,
+        bool $existingOnly = false,
+    ): JsonResponse
     {
         $validated = $request->validate([
             'id_token' => ['required', 'string', 'max:4096'],
@@ -166,6 +170,11 @@ class AuthController extends Controller
         $isNewUser = false;
         $trialGranted = false;
         if ($user === null) {
+            if ($existingOnly) {
+                return response()->json([
+                    'message' => 'Akun ini belum terdaftar. Daftar dulu lewat aplikasi SketYuk! di HP.',
+                ], 403);
+            }
             if ($closed = $this->mobileSignupClosedResponse()) {
                 return $closed;
             }
@@ -207,6 +216,12 @@ class AuthController extends Controller
             'trial_granted' => $trialGranted,
             'user' => $this->formatUserPayload($user->fresh('package')),
         ]);
+    }
+
+    /** Google sign-in for the web drawing page: unknown emails are refused. */
+    public function googleExisting(Request $request, GoogleIdTokenVerifier $verifier): JsonResponse
+    {
+        return $this->google($request, $verifier, existingOnly: true);
     }
 
     /** Mobile Sanctum token that expires (sliding: renewed by /auth/me). */
