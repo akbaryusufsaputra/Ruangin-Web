@@ -37,6 +37,7 @@
     floorTile: { label: 'Lantai keramik', en: 'Tiled floor', tex: 'tile', s: 2.4, rough: 0.35, ns: 0.5 },
     floorWood: { label: 'Lantai kayu', en: 'Wood floor', tex: 'woodfloor', s: 1.6, rough: 0.6 },
     floorConcrete: { label: 'Lantai beton', en: 'Concrete floor', tex: 'concrete', s: 2, rough: 0.85 },
+    floorPaving: { label: 'Paving', en: 'Paving', tex: 'brick', s: 1.6, rough: 0.9 },
     ceilingGypsum: { label: 'Plafon gipsum', en: 'Gypsum ceiling', tex: 'plaster', s: 3, color: 0xfbf9f5, rough: 0.95, ns: 0.15 },
     ceilingPvc: { label: 'Plafon PVC', en: 'PVC ceiling', color: 0xf6f6f3, rough: 0.45 },
     roofTileClay: { label: 'Genteng keramik', en: 'Clay roof tile', tex: 'rooftile', s: 1.5, rough: 0.7, ns: 1.2 },
@@ -491,6 +492,12 @@
     controls.dampingFactor = 0.12;
     controls.screenSpacePanning = true;
     controls.maxPolarAngle = Math.PI * 0.49;
+    // Mouse sama dengan Mode Cepat: tengah = putar, Shift + tengah = geser,
+    // kiri hanya memilih. Jari tidak berubah.
+    controls.mouseButtons = { LEFT: null, MIDDLE: T.MOUSE.ROTATE, RIGHT: null };
+    const zoomBy = (e) => { controls.zoomToCursor = inSection() || e.pointerType !== 'touch'; };
+    renderer.domElement.addEventListener('pointerdown', zoomBy, { capture: true });
+    renderer.domElement.addEventListener('wheel', zoomBy, { capture: true, passive: true });
     controls.addEventListener('change', () => { if (dragging) fadeUi(); requestRender(); });
     controls.addEventListener('start', () => { dragging = true; anim = null; setLowRes(true); });
     controls.addEventListener('end', () => { dragging = false; hideTimer = setTimeout(poke, 250); requestRender(); });
@@ -1149,7 +1156,6 @@
       camera = persp;
       controls.object = persp;
       controls.enableRotate = controls.enablePan = true;
-      controls.zoomToCursor = false;
       controls.maxPolarAngle = Math.PI * 0.49;
       if (orbitTarget) controls.target.copy(orbitTarget);
       orbitTarget = null;
