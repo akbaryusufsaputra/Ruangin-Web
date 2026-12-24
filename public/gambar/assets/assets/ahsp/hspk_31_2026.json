@@ -392,6 +392,270 @@
    "price_idr": 277239,
    "doc_ref": "Mandor [OH] Rp277.239",
    "derived": false
+  },
+  {
+   "price_key": "dki.mortar_instan_semen_instan_perekat_bata_ringan",
+   "label": "Mortar Instan / Semen Instan Perekat Bata Ringan",
+   "unit": "kg",
+   "price_idr": 2900,
+   "doc_ref": "Mortar Instan / Semen Instan Perekat Bata Ringan [kg] Rp2.900",
+   "derived": false
+  },
+  {
+   "price_key": "dki.angkur",
+   "label": "Angkur",
+   "unit": "kg",
+   "price_idr": 100000,
+   "doc_ref": "Angkur [kg] Rp100.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.cat_dasar_tembok_eksterior_wall_sealer_eksterior",
+   "label": "Cat dasar tembok eksterior / Wall Sealer Eksterior",
+   "unit": "kg",
+   "price_idr": 87150,
+   "doc_ref": "Cat dasar tembok eksterior / Wall Sealer Eksterior [kg] Rp87.150",
+   "derived": false
+  },
+  {
+   "price_key": "dki.cat_dasar_plafon",
+   "label": "Cat Dasar Plafon",
+   "unit": "kg",
+   "price_idr": 72450,
+   "doc_ref": "Cat Dasar Plafon [kg] Rp72.450",
+   "derived": false
+  },
+  {
+   "price_key": "dki.cat_plafon_interior",
+   "label": "Cat Plafon Interior",
+   "unit": "kg",
+   "price_idr": 38495,
+   "doc_ref": "Cat Plafon Interior [kg] Rp38.495",
+   "derived": false
+  },
+  {
+   "price_key": "dki.keramik_lantai_uk_30_x_30_cm_unpolished_kasar",
+   "label": "Keramik Lantai uk. 30 x 30 cm Unpolished / Kasar",
+   "unit": "buah",
+   "price_idr": 7000,
+   "doc_ref": "Keramik Lantai uk. 30 x 30 cm Unpolished / Kasar [buah] Rp7.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.keramik_lantai_uk_30_x_60_cm_polished",
+   "label": "Keramik Lantai uk. 30 x 60 cm Polished",
+   "unit": "buah",
+   "price_idr": 40000,
+   "doc_ref": "Keramik Lantai uk. 30 x 60 cm Polished [buah] Rp40.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.vynil_uk_30_x_30_cm",
+   "label": "Vynil uk. 30 x 30 cm",
+   "unit": "buah",
+   "price_idr": 8300,
+   "doc_ref": "Vynil uk. 30 x 30 cm [buah] Rp8.300",
+   "derived": false
+  },
+  {
+   "price_key": "dki.lem_karet",
+   "label": "Lem Karet",
+   "unit": "kg",
+   "price_idr": 146476,
+   "doc_ref": "Lem Karet [kg] Rp146.476",
+   "derived": false
+  },
+  {
+   "price_key": "dki.lem_kayu",
+   "label": "Lem Kayu",
+   "unit": "kg",
+   "price_idr": 42900,
+   "doc_ref": "Lem Kayu [kg] Rp42.900",
+   "derived": false
+  },
+  {
+   "price_key": "dki.engineering_wood",
+   "label": "Engineering wood",
+   "unit": "m2",
+   "price_idr": 250000,
+   "doc_ref": "Engineering wood [m2] Rp250.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.paving_block_tebal_6_cm_f_c_20_mpa",
+   "label": "Paving Block Tebal 6 cm f'c 20 MPa",
+   "unit": "m2",
+   "price_idr": 89000,
+   "doc_ref": "Paving Block Tebal 6 cm f'c 20 MPa [m2] Rp89.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.sekrup_gypsum",
+   "label": "Sekrup Gypsum",
+   "unit": "kg",
+   "price_idr": 55000,
+   "doc_ref": "Sekrup Gypsum [kg] Rp55.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.plafon_serat_semen_grc_tebal_4_mm_termasuk_alat_",
+   "label": "Plafon Serat Semen / GRC Tebal 4 mm Termasuk Alat Pasang",
+   "unit": "m2",
+   "price_idr": 19100,
+   "doc_ref": "Plafon Serat Semen / GRC Tebal 4 mm Termasuk Alat Pasang [m2] Rp19.100",
+   "derived": false
+  },
+  {
+   "price_key": "dki.baja_ringan_canai_dingin_c75_tebal_1_mm",
+   "label": "Baja Ringan Canai Dingin C75 tebal 1 mm",
+   "unit": "batang",
+   "price_idr": 200000,
+   "doc_ref": "Baja Ringan Canai Dingin C75 tebal 1 mm [batang] Rp200.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.dynabolt_m12",
+   "label": "Dynabolt M12",
+   "unit": "buah",
+   "price_idr": 5500,
+   "doc_ref": "Dynabolt M12 [buah] Rp5.500",
+   "derived": false
+  },
+  {
+   "price_key": "dki.sekrup_baja_ringan",
+   "label": "Sekrup Baja Ringan",
+   "unit": "buah",
+   "price_idr": 300,
+   "doc_ref": "Sekrup Baja Ringan [buah] Rp300",
+   "derived": false
+  },
+  {
+   "price_key": "dki.reng_baja_ringan_tebal_0_45_mm",
+   "label": "Reng Baja Ringan tebal 0.45 mm",
+   "unit": "batang",
+   "price_idr": 45000,
+   "doc_ref": "Reng Baja Ringan tebal 0.45 mm [batang] Rp45.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.sekrup_roofing",
+   "label": "Sekrup Roofing",
+   "unit": "buah",
+   "price_idr": 3200,
+   "doc_ref": "Sekrup Roofing [buah] Rp3.200",
+   "derived": false
+  },
+  {
+   "price_key": "dki.sewa_bor_beton",
+   "label": "Sewa bor beton",
+   "unit": "jam",
+   "price_idr": 45000,
+   "doc_ref": "Sewa bor beton [jam] Rp45.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.atap_spandek_atap_metal_menerus_genteng_metal",
+   "label": "Atap Spandek / Atap Metal Menerus / Genteng Metal",
+   "unit": "m2",
+   "price_idr": 85000,
+   "doc_ref": "Atap Spandek / Atap Metal Menerus / Genteng Metal [m2] Rp85.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.nok_spandek",
+   "label": "Nok spandek",
+   "unit": "m",
+   "price_idr": 42300,
+   "doc_ref": "Nok spandek [m] Rp42.300",
+   "derived": false
+  },
+  {
+   "price_key": "dki.screw_cteks_10_16_x_16",
+   "label": "Screw Cteks 10-16 x 16",
+   "unit": "buah",
+   "price_idr": 1600,
+   "doc_ref": "Screw Cteks 10-16 x 16 [buah] Rp1.600",
+   "derived": false
+  },
+  {
+   "price_key": "dki.nok_genteng_metal_panjang_100_cm",
+   "label": "Nok Genteng Metal Panjang 100 cm",
+   "unit": "buah",
+   "price_idr": 25000,
+   "doc_ref": "Nok Genteng Metal Panjang 100 cm [buah] Rp25.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.nok_bubung_genteng_kodok",
+   "label": "Nok / Bubung Genteng Kodok",
+   "unit": "buah",
+   "price_idr": 14100,
+   "doc_ref": "Nok / Bubung Genteng Kodok [buah] Rp14.100",
+   "derived": false
+  },
+  {
+   "price_key": "dki.nok_genteng_beton",
+   "label": "Nok genteng Beton",
+   "unit": "buah",
+   "price_idr": 25000,
+   "doc_ref": "Nok genteng Beton [buah] Rp25.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.lisplank_grc_serat_semen_lebar_20_cm",
+   "label": "Lisplank GRC / Serat Semen Lebar 20 cm",
+   "unit": "m",
+   "price_idr": 17800,
+   "doc_ref": "Lisplank GRC / Serat Semen Lebar 20 cm [m] Rp17.800",
+   "derived": false
+  },
+  {
+   "price_key": "dki.seng_plat_bjls_30_lebar_90cm",
+   "label": "Seng Plat BJLS 30 Lebar 90cm",
+   "unit": "m",
+   "price_idr": 54800,
+   "doc_ref": "Seng Plat BJLS 30 Lebar 90cm [m] Rp54.800",
+   "derived": false
+  },
+  {
+   "price_key": "dki.paku_1_s_d_3_cm",
+   "label": "Paku 1 s/d 3 cm",
+   "unit": "kg",
+   "price_idr": 25000,
+   "doc_ref": "Paku 1 s/d 3 cm [kg] Rp25.000",
+   "derived": false
+  },
+  {
+   "price_key": "dki.besi_plat_strip_besi_strip",
+   "label": "Besi Plat Strip / Besi Strip",
+   "unit": "kg",
+   "price_idr": 27700,
+   "doc_ref": "Besi Plat Strip / Besi Strip [kg] Rp27.700",
+   "derived": false
+  },
+  {
+   "price_key": "dki.waterproofing_acrylic_base",
+   "label": "Waterproofing Acrylic Base",
+   "unit": "kg",
+   "price_idr": 20800,
+   "doc_ref": "Waterproofing Acrylic Base [kg] Rp20.800",
+   "derived": false
+  },
+  {
+   "price_key": "dki.pasir_beton",
+   "label": "Pasir Beton",
+   "unit": "kg",
+   "price_idr": 320,
+   "doc_ref": "Pasir Beton [kg] Rp320",
+   "derived": false
+  },
+  {
+   "price_key": "dki.wiremesh_m8",
+   "label": "Wiremesh M8",
+   "unit": "kg",
+   "price_idr": 9500,
+   "doc_ref": "Wiremesh M8 [kg] Rp9.500",
+   "derived": false
   }
  ]
 }
