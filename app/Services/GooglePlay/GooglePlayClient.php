@@ -2,10 +2,10 @@
 
 namespace App\Services\GooglePlay;
 
+use App\Services\Google\ServiceAccountToken;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -95,53 +95,11 @@ class GooglePlayClient
         }
 
         // Retry network hiccups and Google 5xx only; a 4xx is an answer, not a glitch.
-        return Http::withToken($this->accessToken())->acceptJson()->timeout(15)->retry(
+        return Http::withToken(ServiceAccountToken::get((string) $this->serviceAccountPath, self::SCOPE, 'Google Play'))->acceptJson()->timeout(15)->retry(
             2,
             300,
             fn (\Throwable $e) => $e instanceof ConnectionException || ($e instanceof RequestException && $e->response->serverError()),
             throw: false,
         );
-    }
-
-    /** OAuth access token from the service account, cached until shortly before it expires. */
-    private function accessToken(): string
-    {
-        $key = json_decode((string) file_get_contents((string) $this->serviceAccountPath), true);
-        if (! is_array($key) || empty($key['client_email']) || empty($key['private_key'])) {
-            throw new RuntimeException('File service account Google Play tidak valid.');
-        }
-
-        return Cache::remember('google-play:token:'.md5($key['client_email']), 3300, function () use ($key): string {
-            $tokenUri = $key['token_uri'] ?? 'https://oauth2.googleapis.com/token';
-            $now = time();
-            $segments = [
-                self::b64(json_encode(['alg' => 'RS256', 'typ' => 'JWT'])),
-                self::b64(json_encode([
-                    'iss' => $key['client_email'],
-                    'scope' => self::SCOPE,
-                    'aud' => $tokenUri,
-                    'iat' => $now,
-                    'exp' => $now + 3600,
-                ])),
-            ];
-            if (! openssl_sign(implode('.', $segments), $signature, $key['private_key'], OPENSSL_ALGO_SHA256)) {
-                throw new RuntimeException('Gagal menandatangani JWT service account Google Play.');
-            }
-            $segments[] = self::b64($signature);
-
-            try {
-                return Http::asForm()->timeout(15)->post($tokenUri, [
-                    'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-                    'assertion' => implode('.', $segments),
-                ])->throw()->json('access_token');
-            } catch (RequestException $e) {
-                throw new RuntimeException('Gagal mendapatkan access token Google Play: '.$e->getMessage(), previous: $e);
-            }
-        });
-    }
-
-    private static function b64(string $data): string
-    {
-        return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
     }
 }

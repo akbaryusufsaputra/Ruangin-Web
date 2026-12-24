@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AhspLibraryController;
 use App\Http\Controllers\Admin\AnalyticsEventController;
+use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\AppConfigController;
 use App\Http\Controllers\Admin\AppErrorController;
 use App\Http\Controllers\Admin\AppVersionController;
@@ -122,6 +123,9 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
             Route::post('/{appConfig}/publish', 'publish')->name('publish');
             Route::post('/{appConfig}/rollback/{version}', 'rollback')->name('rollback');
         });
+    $crud('announcements', AnnouncementController::class, 'content-items', 'announcement');
+    Route::post('announcements/test', [AnnouncementController::class, 'test'])->name('announcements.test')
+        ->middleware('has_access:module.content-items.create');
     $crud('content-items', ContentItemController::class, 'content-items', 'contentItem');
     Route::controller(ContestController::class)->prefix('contest')->name('contest.')->group(function () {
         Route::middleware('has_access:module.contest.index')->group(function () {

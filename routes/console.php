@@ -29,3 +29,8 @@ Schedule::command('packages:remind-expiring --days=3')
 Schedule::command('model:prune', ['--model' => [\App\Models\AnalyticsEvent::class]])
     ->daily()
     ->withoutOverlapping();
+
+// Kirim notifikasi HP untuk pengumuman terjadwal yang waktunya sudah tiba
+Schedule::command('announcements:push')
+    ->everyMinute()
+    ->withoutOverlapping();

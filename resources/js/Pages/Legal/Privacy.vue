@@ -68,7 +68,7 @@ const lang = ref("id");
 const content = {
   id: {
     title: "Kebijakan Privasi",
-    updated: "Terakhir diperbarui: 7 Desember 2026",
+    updated: "Terakhir diperbarui: 24 Desember 2026",
     intro: `Kebijakan ini menjelaskan data apa yang dikumpulkan aplikasi ${props.appName} (Denah & Material), untuk apa data itu dipakai, dan bagaimana kamu bisa menghapusnya. Semua fitur ukur, sketsa, dan hitung material tetap bisa dipakai tanpa akun dan tanpa internet; data hanya dikirim ke server kami kalau kamu masuk (login) dan memakai fitur sinkron.`,
     sections: [
       {
@@ -79,6 +79,7 @@ const content = {
           "Riwayat pembelian: paket yang dibeli, harga, dan bukti pembelian dari Google Play. Kami tidak pernah menerima data kartu atau rekening; pembayaran diproses oleh Google Play.",
           "Masukan, laporan bug, komentar, dan screenshot yang kamu lampirkan, beserta model perangkat dan versi aplikasi.",
           "Data pemakaian aplikasi (telemetri) dan laporan error: kejadian seperti aplikasi dibuka atau pembelian dimulai, versi aplikasi, model perangkat, dan ID instalasi acak yang dibuat aplikasi (bukan nomor IMEI atau ID iklan).",
+          "Kode notifikasi acak dari Firebase (Google) yang dipakai untuk mengantar pengumuman ke HP kamu. Kode ini tidak dihubungkan dengan akun kamu.",
         ],
       },
       {
@@ -97,11 +98,12 @@ const content = {
           "Menanggapi masukan dan laporan bug, termasuk mengirim email notifikasi ke tim kami.",
           "Memperbaiki aplikasi berdasarkan data pemakaian dan laporan error.",
           "Mengirim email terkait akun, misalnya pengingat masa aktif paket.",
+          "Mengirim pengumuman lewat notifikasi HP. Kamu bisa mematikannya di pengaturan HP.",
         ],
       },
       {
         heading: "Berbagi data",
-        body: "Kami tidak menjual data kamu dan tidak menampilkan iklan. Data hanya dibagikan ke penyedia layanan yang kami perlukan untuk menjalankan aplikasi: Google (Google Play untuk pembayaran, Masuk dengan Google) dan penyedia server tempat data disimpan. Ide dan saran di papan masukan bisa dilihat pengguna lain beserta nama kamu; laporan bug hanya bisa dilihat oleh kamu dan admin.",
+        body: "Kami tidak menjual data kamu dan tidak menampilkan iklan. Data hanya dibagikan ke penyedia layanan yang kami perlukan untuk menjalankan aplikasi: Google (Google Play untuk pembayaran, Masuk dengan Google, Firebase untuk notifikasi) dan penyedia server tempat data disimpan. Ide dan saran di papan masukan bisa dilihat pengguna lain beserta nama kamu; laporan bug hanya bisa dilihat oleh kamu dan admin.",
       },
       {
         heading: "Keamanan dan penyimpanan",
@@ -121,7 +123,7 @@ const content = {
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: 7 December 2026",
+    updated: "Last updated: 24 December 2026",
     intro: `This policy explains what data the ${props.appName} app (Floor Plan & Materials) collects, what it is used for, and how you can delete it. Every measuring, sketching and material calculation feature works without an account and without internet; data is only sent to our server when you sign in and use sync.`,
     sections: [
       {
@@ -132,6 +134,7 @@ const content = {
           "Purchase history: the package bought, its price and the Google Play purchase record. We never receive card or bank details; payment is processed by Google Play.",
           "Feedback, bug reports, comments and attached screenshots, together with the device model and app version.",
           "App usage (telemetry) and error reports: events such as app opened or purchase started, app version, device model, and a random installation ID created by the app (not the IMEI or advertising ID).",
+          "A random notification code from Firebase (Google) used to deliver announcements to your phone. It is not linked to your account.",
         ],
       },
       {
@@ -150,11 +153,12 @@ const content = {
           "To respond to feedback and bug reports, including notification emails to our team.",
           "To improve the app using usage data and error reports.",
           "To send account emails, such as package expiry reminders.",
+          "To send announcements as phone notifications. You can turn them off in your phone settings.",
         ],
       },
       {
         heading: "Sharing",
-        body: "We do not sell your data and the app shows no ads. Data is only shared with service providers needed to run the app: Google (Google Play billing, Sign in with Google) and the hosting provider that stores the data. Ideas and suggestions on the feedback board are visible to other users with your name; bug reports are visible only to you and the admins.",
+        body: "We do not sell your data and the app shows no ads. Data is only shared with service providers needed to run the app: Google (Google Play billing, Sign in with Google, Firebase for notifications) and the hosting provider that stores the data. Ideas and suggestions on the feedback board are visible to other users with your name; bug reports are visible only to you and the admins.",
       },
       {
         heading: "Security and retention",

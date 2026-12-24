@@ -375,6 +375,24 @@
     <line x1="9" y1="16" x2="13" y2="16" />
   </svg>
 
+  <!-- Pengumuman — a megaphone -->
+  <svg
+    v-else-if="icon === 'menuAnnouncement'"
+    xmlns="http://www.w3.org/2000/svg"
+    :width="size"
+    :height="size"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M3 11v3a1 1 0 0 0 1 1h3l11 4V6L7 10H4a1 1 0 0 0-1 1z" />
+    <path d="M8 15v3a2.5 2.5 0 0 0 5 0v-1" />
+    <path d="M21 11v3" />
+  </svg>
+
   <!-- My Assignment — a speaker at a lectern -->
   <svg
     v-else-if="icon === 'menuAssignment'"

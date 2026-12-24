@@ -31,10 +31,7 @@ class AppConfigAndTelemetryController extends Controller
         }
 
         $content = ContentItem::query()
-            ->where('status', 'published')
-            ->where(function ($q): void {
-                $q->whereNull('publish_at')->orWhere('publish_at', '<=', now());
-            })
+            ->live()
             ->orderBy('sort_order')
             ->get()
             ->map(fn (ContentItem $item): array => [
@@ -45,6 +42,7 @@ class AppConfigAndTelemetryController extends Controller
                 'publish_at' => $item->publish_at?->toIso8601String(),
                 'category' => $item->category,
                 'lang' => $item->lang,
+                'popup' => $item->popup,
             ])
             ->values();
 

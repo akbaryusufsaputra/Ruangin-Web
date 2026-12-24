@@ -3,7 +3,7 @@
     ref="index"
     :breadcrumbs="breadcrumbs"
     title="Konten, FAQ & Banner"
-    subtitle="FAQ, pengumuman, banner, dan release notes untuk aplikasi"
+    subtitle="FAQ, banner, dan release notes untuk aplikasi. Pengumuman ada di menu sendiri"
     noun="Konten"
     permission="module.content-items"
     :table-route="route('admin.content-items.table')"

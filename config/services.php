@@ -31,6 +31,14 @@ return [
         'require_account_id' => (bool) env('GOOGLE_PLAY_REQUIRE_ACCOUNT_ID', true),
     ],
 
+    // Phone notifications (menu Pengumuman), sent through Firebase Cloud Messaging.
+    // The service account needs the role "Firebase Cloud Messaging API Admin" in the Firebase
+    // project. Empty values fall back to the Google Play key and the project named in the key file.
+    'fcm' => [
+        'service_account_json' => env('FCM_SERVICE_ACCOUNT_JSON') ?: env('GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'),
+        'project_id' => env('FCM_PROJECT_ID'),
+    ],
+
     // "Masuk dengan Google" (POST /api/v1/auth/google). Web OAuth client ID;
     // must equal GOOGLE_SERVER_CLIENT_ID in the app. Comma-separate to allow several.
     'google' => [
