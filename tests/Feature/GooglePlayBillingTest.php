@@ -303,4 +303,69 @@ class GooglePlayBillingTest extends TestCase
         $admin = User::where('email', 'admin@sketyuk.local')->firstOrFail();
         $this->actingAs($admin)->get('/backend/upgrade-requests')->assertNotFound();
     }
+
+    private function buyQuickCalc(): void
+    {
+        $this->playProduct('tok-qc', ['orderId' => 'GPA.QC01', 'obfuscatedExternalAccountId' => $this->user->playAccountId()]);
+        $this->buy('ruangin_quick_calc_unlock', 'tok-qc')->assertOk();
+    }
+
+    public function test_quick_calc_unlock_opens_the_specialist_calculators(): void
+    {
+        $this->user->update(['package_id' => Package::where('code', 'free')->value('id'), 'package_expires_at' => null]);
+        $this->buyQuickCalc();
+
+        $this->assertSame('quick_calc_unlock', $this->user->fresh()->package->code);
+        $this->assertContains('quick_calc_pro_modules', $this->user->fresh()->unlockedFeatureCodes());
+        $this->assertNotContains('excel_export', $this->user->fresh()->unlockedFeatureCodes());
+    }
+
+    public function test_quick_calc_bought_during_pro_survives_the_end_of_pro(): void
+    {
+        $pass = Package::where('code', 'pro_pass_2d')->firstOrFail();
+        $this->user->update(['package_id' => $pass->id, 'package_expires_at' => now()->addDay()]);
+        $this->buyQuickCalc();
+        $this->assertSame('pro_pass_2d', $this->user->fresh()->package->code);
+
+        $this->travel(2)->days();
+        // Right after expiry, before the cron has run.
+        $this->assertSame('quick_calc_unlock', $this->user->fresh()->effectivePackage()->code);
+
+        Artisan::call('packages:expire-overdue');
+        $user = $this->user->fresh();
+        $this->assertSame('quick_calc_unlock', $user->package->code);
+        $this->assertNull($user->package_expires_at);
+    }
+
+    public function test_quick_calc_owned_before_pro_survives_the_end_of_pro(): void
+    {
+        $this->user->update(['package_id' => Package::where('code', 'free')->value('id'), 'package_expires_at' => null]);
+        $this->buyQuickCalc();
+        $this->user->refresh()->assignPackageManually(Package::where('code', 'pro_pass_2d')->firstOrFail(), amountPaidIdr: 0);
+
+        $this->travel(3)->days();
+        Artisan::call('packages:expire-overdue');
+        $this->assertSame('quick_calc_unlock', $this->user->fresh()->package->code);
+    }
+
+    public function test_refunded_quick_calc_is_not_kept(): void
+    {
+        $this->user->update(['package_id' => Package::where('code', 'free')->value('id'), 'package_expires_at' => null]);
+        $this->buyQuickCalc();
+        $this->postJson('/api/v1/google-play/rtdn?token=rtdn-secret', $this->rtdn([
+            'voidedPurchaseNotification' => ['purchaseToken' => 'tok-qc', 'orderId' => 'GPA.QC01', 'productType' => 2],
+        ]))->assertNoContent();
+
+        $this->assertSame('free', $this->user->fresh()->package->code);
+    }
+
+    public function test_restore_returns_quick_calc_to_an_account_that_fell_to_free(): void
+    {
+        $this->buyQuickCalc();
+        $this->user->refresh()->update(['package_id' => Package::where('code', 'free')->value('id'), 'package_expires_at' => null]);
+        $this->app['auth']->forgetGuards(); // the next request reads the account again
+
+        $this->buy('ruangin_quick_calc_unlock', 'tok-qc')->assertOk();
+        $this->assertSame('quick_calc_unlock', $this->user->fresh()->package->code);
+    }
 }

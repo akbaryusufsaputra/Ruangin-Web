@@ -144,6 +144,10 @@ class PlayPurchaseService
                     $user->update(['package_expires_at' => $purchase->expiresAt, 'package_expiry_reminded_at' => null]);
                 }
             }
+            // "Restore" also gives a permanent unlock back to an account that fell to Free.
+            if ($package->product_type === 'one_time_unlock' && $user->package?->code === 'free') {
+                $user->downgradeToFree('google_play', 'Paket sekali bayar dipulihkan.');
+            }
             $this->acknowledge($existing, $package, $purchase);
 
             return $existing;

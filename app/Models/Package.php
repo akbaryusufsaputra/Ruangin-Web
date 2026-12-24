@@ -114,6 +114,10 @@ class Package extends Model
 
     public function durationSummary(): string
     {
+        if ($this->product_type === 'one_time_unlock') {
+            return 'Selamanya';
+        }
+
         if (! $this->is_pro) {
             return 'Selamanya (Tier Gratis)';
         }

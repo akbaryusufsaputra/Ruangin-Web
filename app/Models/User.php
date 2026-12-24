@@ -128,14 +128,14 @@ class User extends Authenticatable
     /** Back to the Free package; used by the expiry cron and by Google Play refunds/revocations. */
     public function downgradeToFree(string $paymentMethod, string $note): ?PackageHistory
     {
-        $free = Package::query()->where('code', 'free')->first();
-        if (! $free || $this->package_id === $free->id) {
+        $target = $this->fallbackPackage();
+        if (! $target || $this->package_id === $target->id) {
             return null;
         }
 
         $previous = $this->package_id;
         $this->update([
-            'package_id' => $free->id,
+            'package_id' => $target->id,
             'package_started_at' => now(),
             'package_expires_at' => null,
             'package_expiry_reminded_at' => null,
@@ -145,7 +145,7 @@ class User extends Authenticatable
         return PackageHistory::create([
             'user_id' => $this->id,
             'from_package_id' => $previous,
-            'to_package_id' => $free->id,
+            'to_package_id' => $target->id,
             'changed_by' => null,
             'amount_paid_idr' => 0,
             'payment_method' => $paymentMethod,
@@ -197,7 +197,25 @@ class User extends Authenticatable
             return $this->package;
         }
 
-        return Package::query()->where('code', 'free')->first() ?? $this->package;
+        return $this->fallbackPackage() ?? $this->package;
+    }
+
+    /**
+     * What the account keeps once a Pro package ends: a one-time unlock it paid for
+     * (Quick Calc Spesialis is sold as permanent), otherwise Free.
+     */
+    public function fallbackPackage(): ?Package
+    {
+        $owned = Package::query()
+            ->where('product_type', 'one_time_unlock')
+            ->whereIn('id', Transaction::query()
+                ->where('user_id', $this->id)
+                ->where('status', 'approved')
+                ->select('package_id'))
+            ->orderByDesc('price_idr')
+            ->first();
+
+        return $owned ?? Package::query()->where('code', 'free')->first();
     }
 
     public function isProActive(): bool

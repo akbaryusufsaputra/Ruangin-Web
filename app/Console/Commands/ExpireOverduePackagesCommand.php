@@ -57,16 +57,17 @@ class ExpireOverduePackagesCommand extends Command
                 continue;
             }
 
-            $user->downgradeToFree('system_expired', 'Otomatis kembali ke Free (masa aktif habis)');
+            $user->downgradeToFree('system_expired', 'Otomatis turun dari Pro (masa aktif habis)');
+            $newPackage = $user->fresh()->package;
 
             ActivityLog::record(
                 action: 'package.expired',
-                description: "Masa aktif paket {$previousPackage?->name} milik {$user->name} habis — otomatis dikembalikan ke Free.",
+                description: "Masa aktif paket {$previousPackage?->name} milik {$user->name} habis — otomatis dikembalikan ke {$newPackage?->name}.",
                 actor: null,
                 subject: $user,
                 properties: [
                     'previous_package' => $previousPackage?->code,
-                    'new_package' => $freePackage->code,
+                    'new_package' => $newPackage?->code,
                 ]
             );
 

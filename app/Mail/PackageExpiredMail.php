@@ -23,7 +23,7 @@ class PackageExpiredMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Masa Aktif {$this->previousPackage->name} Telah Berakhir — Akun Kembali ke Paket Free",
+            subject: "Masa Aktif {$this->previousPackage->name} Telah Berakhir",
         );
     }
 
@@ -34,6 +34,7 @@ class PackageExpiredMail extends Mailable
             with: [
                 'user' => $this->user,
                 'previousPackage' => $this->previousPackage,
+                'currentPackageName' => $this->user->fallbackPackage()?->name ?? 'Sketyuk Gratis (Free)',
                 'renewUrl' => AppSetting::playStoreUrl(),
             ],
         );

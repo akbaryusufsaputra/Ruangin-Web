@@ -98,7 +98,7 @@ class BrdMvpSeeder extends Seeder
                 'max_floors_per_project' => 1,
                 'max_wa_shares_per_day' => null,
                 'description' => 'Buka fitur kalkulator kontraktor spesialis & HOK selamanya tanpa langganan bulanan.',
-                'features' => ['Kalkulator HOK & Upah Tukang', 'Skenario Material & Kontrol Budget', 'Pricebook Permanen & Penawaran Klien'],
+                'features' => ['15 kalkulator spesialis (atap, plumbing, elektrikal, dll.)', 'Kalkulator HOK & Upah Tukang', 'Skenario Material & Kontrol Budget', 'Pricebook Permanen & Penawaran Klien'],
                 'is_active' => true,
                 'sort_order' => 3,
             ]
@@ -133,6 +133,7 @@ class BrdMvpSeeder extends Seeder
 
         // Map contractor specialist features to quick_calc_unlock
         $quickCalcUnlock->entitledFeatures()->sync([
+            $featureIdsByCode['quick_calc_pro_modules'],
             $featureIdsByCode['custom_pricebook_permanent'],
             $featureIdsByCode['client_quote_margin'],
             $featureIdsByCode['labor_hok_calculator'],
