@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AppConfigController;
 use App\Http\Controllers\Admin\AppErrorController;
 use App\Http\Controllers\Admin\AppVersionController;
 use App\Http\Controllers\Admin\ContentItemController;
+use App\Http\Controllers\Admin\ContestController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FeatureController;
 use App\Http\Controllers\Admin\FeedbackController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsappSettingController;
+use App\Http\Controllers\ContestPageController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LegalController;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +53,7 @@ Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name(
  * Public landing page; the admin panel lives under /backend.
  */
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/event', ContestPageController::class)->name('event');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy');
 Route::get('/syarat-ketentuan', [LegalController::class, 'terms'])->name('terms');
 Route::get('/password-diganti', [LegalController::class, 'passwordChanged'])->name('password.changed');
@@ -120,6 +123,18 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
             Route::post('/{appConfig}/rollback/{version}', 'rollback')->name('rollback');
         });
     $crud('content-items', ContentItemController::class, 'content-items', 'contentItem');
+    Route::controller(ContestController::class)->prefix('contest')->name('contest.')->group(function () {
+        Route::middleware('has_access:module.contest.index')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/{entry}/files/{slot}', 'file')->name('file');
+        });
+        Route::middleware('has_access:module.contest.edit')->group(function () {
+            Route::post('/status', 'status')->name('status');
+            Route::post('/visibility', 'visibility')->name('visibility');
+            Route::post('/finish', 'finish')->name('finish');
+            Route::put('/{entry}', 'judge')->name('judge');
+        });
+    });
     $crud('tickets', TicketController::class, 'feedback', 'feedback', ['index']);
     $crud('feedback', FeedbackController::class, 'feedback', 'feedback', ['index', 'delete']);
     Route::controller(FeedbackController::class)->prefix('feedback')->name('feedback.')->group(function () {

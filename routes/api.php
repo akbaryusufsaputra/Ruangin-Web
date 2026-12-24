@@ -3,12 +3,14 @@
 use App\Http\Controllers\Api\V1\AhspController;
 use App\Http\Controllers\Api\V1\AppConfigAndTelemetryController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ContestController;
 use App\Http\Controllers\Api\V1\FeedbackController;
 use App\Http\Controllers\Api\V1\GooglePlayController;
 use App\Http\Controllers\Api\V1\MaterialSuggestionController;
 use App\Http\Controllers\Api\V1\PackageController;
 use App\Http\Controllers\Api\V1\PricebookController;
 use App\Http\Controllers\Api\V1\ProjectSyncController;
+use App\Services\Contest\ContestScorer;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -22,6 +24,10 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/config', [AppConfigAndTelemetryController::class, 'config'])->middleware('throttle:api');
     Route::get('/packages', [PackageController::class, 'index'])->middleware('throttle:api');
     Route::post('/telemetry/events', [AppConfigAndTelemetryController::class, 'ingestEvents'])->middleware('throttle:60,1');
+
+    // Lomba Desain Rumah (page /event)
+    Route::get('/event', [ContestController::class, 'show'])->middleware('throttle:api');
+    Route::post('/event/session', [ContestController::class, 'session'])->middleware('throttle:20,1');
 
     // Google Play real-time developer notifications (Pub/Sub push, secret in ?token=)
     Route::post('/google-play/rtdn', [GooglePlayController::class, 'notify'])->middleware('throttle:600,1');
@@ -57,6 +63,13 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/feedback/{feedback}/comments', [FeedbackController::class, 'comment'])->whereNumber('feedback')->middleware('throttle:20,1');
         Route::post('/feedback/{feedback}/report', [FeedbackController::class, 'report'])->whereNumber('feedback')->middleware('throttle:20,1');
         Route::post('/feedback/{feedback}/comments/{comment}/report', [FeedbackController::class, 'reportComment'])->whereNumber(['feedback', 'comment'])->middleware('throttle:20,1');
+
+        // Lomba Desain Rumah: join, upload (scored at once), and the app's signed-in link
+        Route::get('/event/me', [ContestController::class, 'me']);
+        Route::post('/event/join', [ContestController::class, 'join'])->middleware('throttle:20,1');
+        Route::post('/event/link', [ContestController::class, 'link'])->middleware('throttle:20,1');
+        Route::post('/event/files/{slot}', [ContestController::class, 'upload'])
+            ->whereIn('slot', ContestScorer::SLOTS)->middleware('throttle:20,1');
 
         // Master Pricebook Sync
         Route::get('/pricebook', [PricebookController::class, 'index']);

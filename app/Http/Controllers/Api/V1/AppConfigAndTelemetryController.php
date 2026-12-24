@@ -8,6 +8,7 @@ use App\Models\AppConfig;
 use App\Models\ContentItem;
 use App\Models\Installation;
 use App\Services\AppVersionPolicy;
+use App\Services\Contest\Contest;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -50,7 +51,7 @@ class AppConfigAndTelemetryController extends Controller
         return response()->json([
             'config_versions' => $versions,
             'parameters' => $parameters,
-            'content' => $content,
+            'content' => [...Contest::notices(), ...$content],
             'app' => $appVersions->configPayload(),
             'server_time' => now()->toIso8601String(),
         ]);

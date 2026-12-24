@@ -60,6 +60,10 @@ return [
                     ['label' => 'Ubah Build Minimum & Tolak Sinkron', 'value' => 'module.app-version.edit'],
                 ]],
                 ['module' => 'Content', 'activities' => $crud('content-items', 'Content')],
+                ['module' => 'Lomba Desain', 'activities' => [
+                    ['label' => 'Menu Lomba Desain', 'value' => 'module.contest.index'],
+                    ['label' => 'Mulai, Tutup, Koreksi Nilai & Bagikan Hadiah', 'value' => 'module.contest.edit'],
+                ]],
                 ['module' => 'Masukan & Lapor Bug', 'activities' => [
                     ['label' => 'Menu Masukan & Bug dan Tiket', 'value' => 'module.feedback.index'],
                     ['label' => 'Ubah Status, Balas & Sembunyikan Masukan/Tiket', 'value' => 'module.feedback.edit'],

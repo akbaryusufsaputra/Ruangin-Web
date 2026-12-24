@@ -91,6 +91,7 @@ class User extends Authenticatable
             }
 
             $user->tokens()->delete();
+            ContestEntry::where('user_id', $user->id)->first()?->delete(); // with its uploaded files
             DB::table('sessions')->where('user_id', $user->id)->delete();
             $user->forceFill(['email' => "deleted+{$user->id}+{$user->email}", 'is_active' => false])->saveQuietly();
         });
