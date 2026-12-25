@@ -3,7 +3,7 @@
  "name": "AHSP Permen PUPR 8/2023",
  "region_code": null,
  "year": 2023,
- "version": 1,
+ "version": 2,
  "overhead_pct": 10,
  "items": [
   {
@@ -1596,7 +1596,7 @@
      "kind": "labor",
      "name": "Pekerja",
      "unit": "OH",
-     "coefficient": 0.734,
+     "coefficient": 0.1014,
      "price_key": "labor.pekerja",
      "price_factor": 1.0
     },
@@ -1604,7 +1604,7 @@
      "kind": "labor",
      "name": "Tukang Besi",
      "unit": "OH",
-     "coefficient": 0.734,
+     "coefficient": 0.0169,
      "price_key": "labor.tukang_besi",
      "price_factor": 1.0
     },
@@ -1612,7 +1612,7 @@
      "kind": "labor",
      "name": "Kepala Tukang",
      "unit": "OH",
-     "coefficient": 0.073,
+     "coefficient": 0.0017,
      "price_key": "labor.kepala_tukang",
      "price_factor": 1.0
     },
@@ -1620,20 +1620,46 @@
      "kind": "labor",
      "name": "Mandor",
      "unit": "OH",
-     "coefficient": 0.024,
+     "coefficient": 0.0006,
      "price_key": "labor.mandor",
      "price_factor": 1.0
     },
     {
      "kind": "material",
-     "name": "Baja ringan canai dingin C75",
+     "name": "Baja ringan C75 (batang utama, pengaku, bracket)",
      "unit": "batang",
-     "coefficient": 0.9603,
+     "coefficient": 1.1266,
      "price_key": "baja_ringan_c75_6m",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Reng baja ringan",
+     "unit": "batang",
+     "coefficient": 0.3357,
+     "price_key": "reng_baja_ringan_6m",
+     "price_factor": 1.0,
+     "own_price_key": "roof_reng_6m",
+     "own_price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Dynabolt M12",
+     "unit": "buah",
+     "coefficient": 0.6429,
+     "price_key": "dynabolt_m12_pcs",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Sekrup baja ringan",
+     "unit": "buah",
+     "coefficient": 18.75,
+     "price_key": "sekrup_baja_ringan_10x16",
      "price_factor": 1.0
     }
    ],
-   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 2.1.1.1, hlm. 97. Analisa hanya memuat batang C75 (0,9603 batang/m2 bidang atap); reng, sekrup & bracket TIDAK ada di dokumen sehingga tidak ditambahkan. Diasumsikan 1 batang = 6 m (sesuai key). Untuk atap limasan ada 2.1.1.2 (upah 0,7604 OH).",
+   "source": "Koreksi 25 Des 2026: analisa 2023 (upah 0,734 OH) sudah direvisi, dipakai 2.1.1.1 dari AHSP Cipta Karya 2026 (SE Dirjen Bina Konstruksi 47/SE/Dk/2026), dibaca di https://bikinrab.id/ahsp/cipta-karya/pemasangan-1-m2-atap-pelana-rangka-atap-baja-ringan-canai-dingin-profil-c75 . C75 1 mm dan 0,75 mm digabung (0,6137 + 0,0113 + 0,5016). Sewa bor listrik 0,3726 jam tidak dimasukkan.",
    "verified": true
   },
   {
@@ -1927,7 +1953,9 @@
      "unit": "buah",
      "coefficient": 25.0,
      "price_key": "genteng_keramik_bh",
-     "price_factor": 1.0
+     "price_factor": 1.0,
+     "own_price_key": "roof_cover_ceramictile",
+     "own_price_factor": 0.6264
     }
    ],
    "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 3.1.1.2, hlm. 176. Genteng keramik dipetakan ke genteng kodok glazuur (tanah liat berglasir), 25 bh/m2. Untuk genteng keramik besar (morando) lihat 3.1.1.3 (12 bh/m2).",
@@ -2169,7 +2197,7 @@
      "kind": "labor",
      "name": "Pekerja",
      "unit": "OH",
-     "coefficient": 0.0016,
+     "coefficient": 0.016,
      "price_key": "labor.pekerja",
      "price_factor": 1.0
     },
@@ -2177,7 +2205,7 @@
      "kind": "labor",
      "name": "Tukang Besi",
      "unit": "OH",
-     "coefficient": 0.0016,
+     "coefficient": 0.016,
      "price_key": "labor.tukang_besi",
      "price_factor": 1.0
     },
@@ -2185,7 +2213,7 @@
      "kind": "labor",
      "name": "Kepala Tukang",
      "unit": "OH",
-     "coefficient": 0.00016,
+     "coefficient": 0.0016,
      "price_key": "labor.kepala_tukang",
      "price_factor": 1.0
     },
@@ -2193,7 +2221,7 @@
      "kind": "labor",
      "name": "Mandor",
      "unit": "OH",
-     "coefficient": 0.00016,
+     "coefficient": 0.0016,
      "price_key": "labor.mandor",
      "price_factor": 1.0
     },
@@ -2214,7 +2242,7 @@
      "price_factor": 1.0
     }
    ],
-   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 2.2.1.1.3, hlm. 102. Untuk diameter >= 12 mm semi mekanis lihat 2.2.1.1.4 (upah sama + alat cutter/bender 0,040 hari).",
+   "source": "Permen PUPR No. 8 Tahun 2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah; batang tubuh: https://peraturan.go.id/files/permen-pupr-no-8-tahun-2023.pdf); analisa 2.2.1.1.3, hlm. 102. Untuk diameter >= 12 mm semi mekanis lihat 2.2.1.1.4 (upah sama + alat cutter/bender 0,040 hari). Koreksi 25 Des 2026: upah di dokumen 2023 tercetak 10 kali terlalu kecil (0,0016), dipakai 0,016 dari AHSP Cipta Karya 2026 (SE Dirjen Bina Konstruksi 47/SE/Dk/2026), dibaca di https://bikinrab.id/ahsp/cipta-karya/1-kg-penulangan-kolom-balok-ring-balk-dan-sloof-untuk-bjtp-diameter-12-mm-cara-manual-untuk-bangunan-gedung",
    "verified": true
   },
   {
@@ -2735,6 +2763,350 @@
     }
    ],
    "source": "SE Dirjen Bina Konstruksi No. 73/SE/Dk/2023, Lampiran IV 'AHSP Bidang Cipta Karya dan Perumahan' (turunan Permen PUPR No. 8 Tahun 2023; PDF dari https://maspetruk.dpupr.jatengprov.go.id/foto/buku%20ke%205_Lampiran%20IV%20AHSP%20Bidang%20Cipta%20Karya%20dan%20Perumahan.pdf, unggahan DPU BMCK Prov. Jawa Tengah); analisa 3.4.4, hlm. 203-205. Koefisien dibaca dari lapisan teks PDF, belum dicek silang ke sumber kedua.",
+   "verified": false
+  },
+  {
+   "code": "1.3.1.2",
+   "name": "1 m3 urugan pasir urug (peninggi lantai)",
+   "unit": "m3",
+   "work_keys": [
+    "earth.sand"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.3,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.015,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir urug",
+     "unit": "m3",
+     "coefficient": 1.2,
+     "price_key": "pasir_urug",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "AHSP Cipta Karya 2026 (SE Dirjen Bina Konstruksi 47/SE/Dk/2026), dibaca di https://bikinrab.id/ahsp/cipta-karya/1-m3-timbunan-dengan-pasir-uruk-0-s-d-200-m3-tanpa-pemadatan-secara-manual",
+   "verified": true
+  },
+  {
+   "code": "3.9.4.6",
+   "name": "Pemasangan 1 m' plint granit / keramik 10-15 x 60 cm (1SP:2PP)",
+   "unit": "m",
+   "work_keys": [
+    "floor.plint_tile"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0714,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0357,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0036,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0012,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Plint 60 cm",
+     "unit": "buah",
+     "coefficient": 1.75,
+     "price_key": "plint_60cm",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 1.704,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna (pengisi nat)",
+     "unit": "kg",
+     "coefficient": 0.188,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.003,
+     "price_key": "pasir_pasang",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "AHSP Cipta Karya 2026 (SE Dirjen Bina Konstruksi 47/SE/Dk/2026), dibaca di https://bikinrab.id/ahsp/cipta-karya/pemasangan-1-m-plint-homogenous-tile-polish-ukuran-10-s-d-15-cm-x-60-cm-1sp-2pp",
+   "verified": true
+  },
+  {
+   "code": "3.9.9.8~PVC",
+   "name": "Pemasangan 1 m' plint PVC (pendekatan analisa 3.9.9.8 plint vinyl)",
+   "unit": "m",
+   "work_keys": [
+    "floor.plint_pvc"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.08,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.08,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.008,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0027,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Plint PVC",
+     "unit": "m",
+     "coefficient": 1.05,
+     "price_key": "plint_pvc_2_4m",
+     "price_factor": 0.41666667
+    }
+   ],
+   "source": "AHSP Cipta Karya 2026 (SE Dirjen Bina Konstruksi 47/SE/Dk/2026), dibaca di https://bikinrab.id/ahsp/cipta-karya/pemasangan-1-m-plint-vynil-15cm-x-30cm . Bahannya diganti plint PVC 2,4 m + 5% potong; lem tidak dimasukkan.",
+   "verified": true
+  },
+  {
+   "code": "6.4.1.21",
+   "name": "Pemasangan 1 m' pipa talang tegak PVC 3 inci",
+   "unit": "m",
+   "work_keys": [
+    "roof.downpipe"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.094,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Pipa",
+     "unit": "OH",
+     "coefficient": 0.157,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.016,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Pipa PVC D 3 inci + sambungan",
+     "unit": "m",
+     "coefficient": 1.45,
+     "price_key": "pipa_pvc_3in_4m",
+     "price_factor": 0.25
+    }
+   ],
+   "source": "AHSP Cipta Karya 2026 (SE Dirjen Bina Konstruksi 47/SE/Dk/2026), dibaca di https://bikinrab.id/ahsp/cipta-karya/pemasangan-1-m-pipa-pvc-d-dn-3-80-mm . Upah tukang pipa memakai upah tukang batu.",
+   "verified": true
+  },
+  {
+   "code": "3.5.3.2~kanopi",
+   "name": "Pemasangan 1 m' rangka kanopi besi hollow 4x4 (pendekatan analisa 3.5.3.2 rangka hollow)",
+   "unit": "m",
+   "work_keys": [
+    "roof.canopy_frame"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0875,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi",
+     "unit": "OH",
+     "coefficient": 0.0875,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0088,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0029,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Besi hollow 4x4",
+     "unit": "m",
+     "coefficient": 1.08,
+     "price_key": "hollow_4x4_4m",
+     "price_factor": 0.25,
+     "own_price_key": "hollow_4x4_6m",
+     "own_price_factor": 0.16666667
+    },
+    {
+     "kind": "material",
+     "name": "Kawat Las",
+     "unit": "kg",
+     "coefficient": 0.0125,
+     "price_key": "kawat_las_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Pendekatan: analisa 3.5.3.2 (rangka hollow 40.40) memuat 0,35 OH pekerja, 0,35 OH tukang besi, dan 0,05 kg kawat las untuk 4 m hollow per m2, dibagi 4 menjadi per meter. Belum ada analisa AHSP khusus kanopi hollow.",
+   "verified": false
+  },
+  {
+   "code": "3.5.3.2~tiang",
+   "name": "Pemasangan 1 m' tiang kanopi besi hollow 10x10 (pendekatan analisa 3.5.3.2 rangka hollow)",
+   "unit": "m",
+   "work_keys": [
+    "roof.canopy_post"
+   ],
+   "overhead_pct": null,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0875,
+     "price_key": "labor.pekerja",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi",
+     "unit": "OH",
+     "coefficient": 0.0875,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0088,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0029,
+     "price_key": "labor.mandor",
+     "price_factor": 1.0
+    },
+    {
+     "kind": "material",
+     "name": "Besi hollow 10x10",
+     "unit": "m",
+     "coefficient": 1.05,
+     "price_key": "hollow_10x10_6m",
+     "price_factor": 0.16666667
+    },
+    {
+     "kind": "material",
+     "name": "Kawat Las",
+     "unit": "kg",
+     "coefficient": 0.0125,
+     "price_key": "kawat_las_kg",
+     "price_factor": 1.0
+    }
+   ],
+   "source": "Pendekatan: analisa 3.5.3.2 (rangka hollow 40.40) memuat 0,35 OH pekerja, 0,35 OH tukang besi, dan 0,05 kg kawat las untuk 4 m hollow per m2, dibagi 4 menjadi per meter. Belum ada analisa AHSP khusus kanopi hollow.",
    "verified": false
   }
  ]

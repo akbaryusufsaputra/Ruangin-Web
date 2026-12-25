@@ -1,0 +1,2979 @@
+{
+ "code": "BANGUNAN-2026",
+ "name": "AHSP 2026 (SE Dirjen Bina Konstruksi 47/2026)",
+ "region_code": null,
+ "year": 2026,
+ "version": 1,
+ "overhead_pct": 15,
+ "source": "Bangun Jakarta, Dinas Cipta Karya, Tata Ruang dan Pertanahan DKI (https://dcktrp.jakarta.go.id/bangunjakarta/hsp), dasar SE Dirjen Bina Konstruksi 47/SE/Dk/2026, diambil 19 Nov 2026 (file user HSP_DKI_Jakarta_per_jenis_2026-11-19.xlsx)",
+ "items": [
+  {
+   "code": "1.1.3.1",
+   "name": "1 m2 pembersihan dan pengupasan permukaan tanah (Striping) s.d. tanaman diameter 2 cm",
+   "unit": "m2",
+   "work_keys": [
+    "prep.clearing"
+   ],
+   "doc_hsp_idr": 27952,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "1.1.4.2",
+   "name": "Pasangan 1 m Bouwplank",
+   "unit": "m",
+   "work_keys": [
+    "prep.bouwplank"
+   ],
+   "doc_hsp_idr": 118044,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.012,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.006,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0006,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0012,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kaso 5/7 Kayu Kelas II",
+     "unit": "m3",
+     "coefficient": 0.013,
+     "price_key": "dki.kaso_5_7_kayu_kelas_ii",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Papan 3/20 Kayu Kelas II",
+     "unit": "m3",
+     "coefficient": 0.007,
+     "price_key": "dki.papan_3_20_kayu_kelas_ii",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Paku 1 s/d 3 cm",
+     "unit": "kg",
+     "coefficient": 0.02,
+     "price_key": "dki.paku_1_s_d_3_cm",
+     "price_factor": 1
+    },
+    {
+     "kind": "equipment",
+     "name": "Sewa waterpass",
+     "unit": "Hari",
+     "coefficient": 0.006,
+     "price_key": "dki.sewa_waterpass",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "1.2.1.1.1",
+   "name": "Penggalian 1 m3 tanah biasa sedalam s.d. 1 m untuk volume s.d. 200 m3 cara manual ( Permen PUPR Nomor 8 Tahun 2023 Lampiran B U.3.4.1.a.1 (c))",
+   "unit": "m3",
+   "work_keys": [
+    "earth.dig_1m"
+   ],
+   "doc_hsp_idr": 209796,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.75,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.038,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "1.2.1.1.4",
+   "name": "Penggalian 1 m3 tanah biasa sedalam > 1 m s.d. 2 m untuk volume s.d 200 m3 cara manual",
+   "unit": "m3",
+   "work_keys": [
+    "earth.dig_2m"
+   ],
+   "doc_hsp_idr": 251564,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.9,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.045,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "1.3.1.1",
+   "name": "1 m3 Urukan Kembali Galian Tanah (>0 s.d. 200 m3) tanpa pemadatan secara manual",
+   "unit": "m3",
+   "work_keys": [
+    "earth.backfill"
+   ],
+   "doc_hsp_idr": 139758,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.5,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.025,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "1.3.1.2",
+   "name": "1 m3 Urukan dengan Pasir Uruk untuk volume s.d 200 m3 tanpa pemadatan secara manual",
+   "unit": "m3",
+   "work_keys": [
+    "earth.sand"
+   ],
+   "doc_hsp_idr": 526697,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.3,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.015,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Uruk / Pasir Urug",
+     "unit": "m3",
+     "coefficient": 1.2,
+     "price_key": "dki.pasir_uruk_pasir_urug",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "1.3.1.4",
+   "name": "1 m3 Urukan tanah biasa atau tanah liat berpasir tanpa pemadatan secara manual",
+   "unit": "m3",
+   "work_keys": [
+    "earth.fill"
+   ],
+   "doc_hsp_idr": 271046,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Tanah Uruk / Tanah Urug",
+     "unit": "m3",
+     "coefficient": 1.4,
+     "price_key": "dki.tanah_uruk_tanah_urug",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "2.2.2.1.1",
+   "name": "Pemasangan 1 m3 Batu Kosong (Aanstamping) untuk Fondasi Gedung",
+   "unit": "m3",
+   "work_keys": [
+    "foundation.aanstamping"
+   ],
+   "doc_hsp_idr": 927886,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.78,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.39,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.039,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.013,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Batu Belah / Batu Kali",
+     "unit": "m3",
+     "coefficient": 1.2,
+     "price_key": "dki.batu_belah_batu_kali",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Uruk / Pasir Urug",
+     "unit": "m3",
+     "coefficient": 0.432,
+     "price_key": "dki.pasir_uruk_pasir_urug",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "2.2.2.1.6",
+   "name": "Pemasangan 1 m3 Fondasi Batu Belah Mortar Tipe N (5,2 MPa) setara 1 SP : 4 PP, cara manual",
+   "unit": "m3",
+   "work_keys": [
+    "foundation.stone"
+   ],
+   "doc_hsp_idr": 1570940,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 1.5,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.5,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.15,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Batu Belah / Batu Kali",
+     "unit": "m3",
+     "coefficient": 1.2,
+     "price_key": "dki.batu_belah_batu_kali",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 163.0,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.52,
+     "price_key": "pasir_pasang",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "2.2.1.4.2",
+   "name": "1 m3 beton mutu rendah f'c 10 MPa, Slump (100 +/- 25) mm, agregat maks 19 mm secara manual",
+   "unit": "m3",
+   "work_keys": [
+    "concrete.lean"
+   ],
+   "doc_hsp_idr": 1697146,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 1.65,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.275,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.028,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.009,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 267.0,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Beton",
+     "unit": "kg",
+     "coefficient": 871.0,
+     "price_key": "dki.pasir_beton",
+     "price_factor": 1,
+     "own_price_key": "pasir_beton_m3",
+     "own_price_factor": 0.00071429
+    },
+    {
+     "kind": "material",
+     "name": "Batu Pecah / Batu Split / Kerikil",
+     "unit": "m3",
+     "coefficient": 0.747,
+     "price_key": "batu_split_m3",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Air Bersih",
+     "unit": "liter",
+     "coefficient": 202.0,
+     "price_key": "air_kerja_l",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "2.2.1.3.1",
+   "name": "Pemasangan 1 m2 bekisting untuk fondasi telapak (3 kali pakai)",
+   "unit": "m2",
+   "work_keys": [
+    "concrete.formwork_footing"
+   ],
+   "doc_hsp_idr": 305507,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.52,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.26,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.026,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.009,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Papan Kayu Kelas III",
+     "unit": "m3",
+     "coefficient": 0.016,
+     "price_key": "dki.papan_kayu_kelas_iii",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Paku 5 s/d 12 cm",
+     "unit": "kg",
+     "coefficient": 0.3,
+     "price_key": "paku_bekisting_kg",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Minyak bekisting / Mould Oil / Pelumas Bekisting",
+     "unit": "liter",
+     "coefficient": 0.1,
+     "price_key": "minyak_bekisting_l",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "2.2.1.3.2",
+   "name": "Pemasangan 1 m2 Bekisting untuk Sloof (3 Kali Pakai)",
+   "unit": "m2",
+   "work_keys": [
+    "concrete.formwork_sloof"
+   ],
+   "doc_hsp_idr": 314201,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.52,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.26,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.026,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.009,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Papan Kayu Kelas III",
+     "unit": "m3",
+     "coefficient": 0.018,
+     "price_key": "dki.papan_kayu_kelas_iii",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Paku 5 s/d 12 cm",
+     "unit": "kg",
+     "coefficient": 0.3,
+     "price_key": "paku_bekisting_kg",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Minyak bekisting / Mould Oil / Pelumas Bekisting",
+     "unit": "liter",
+     "coefficient": 0.1,
+     "price_key": "minyak_bekisting_l",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.13.5",
+   "name": "Pembuatan dan Pemasangan 1 m Railing Tangga/Ramp dan Hand Rail Tinggi 0.85 m dan 0.65 m",
+   "unit": "m",
+   "work_keys": [
+    "stair.railing"
+   ],
+   "doc_hsp_idr": 793196,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.2,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa BS (Black Steel) MED CLASS ; DN. 2\" (50 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 2.0,
+     "price_key": "dki.pipa_bs_black_steel_med_class_dn_2_50_mm_fitting",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa BS (Black Steel) MED CLASS ; DN. 1-1/2\" (40 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 2.0,
+     "price_key": "dki.pipa_bs_black_steel_med_class_dn_1_1_2_40_mm_fit",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Cat Zyncromate",
+     "unit": "kg",
+     "coefficient": 0.1,
+     "price_key": "dki.cat_zyncromate",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kawat Las Listrik",
+     "unit": "kg",
+     "coefficient": 0.05,
+     "price_key": "kawat_las_kg",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa BS (Black Steel) MED CLASS ; DN. 3\" (80 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 3.0,
+     "price_key": "dki.pipa_bs_black_steel_med_class_dn_3_80_mm_fitting",
+     "price_factor": 1
+    },
+    {
+     "kind": "equipment",
+     "name": "Sewa alat las listrik",
+     "unit": "Hari",
+     "coefficient": 0.1,
+     "price_key": "dki.sewa_alat_las_listrik",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.9.8.19",
+   "name": "Pemasangan 1 m Plint Keramik Ukuran 10 s.d. 15 cm x 40 cm (1SP : 2PP)",
+   "unit": "m",
+   "work_keys": [
+    "floor.plint_tile"
+   ],
+   "doc_hsp_idr": 107915,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0667,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0333,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0011,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Plint Keramik uk. 10 cm s.d 15 cm x 40 cm Polished",
+     "unit": "buah",
+     "coefficient": 2.625,
+     "price_key": "dki.plint_keramik_uk_10_cm_s_d_15_cm_x_40_cm_polishe",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 1.704,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna / Mortar Instan Pengisi Nat Keramik (Tile Grout)",
+     "unit": "kg",
+     "coefficient": 0.188,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.003,
+     "price_key": "pasir_pasang",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.9.4.6",
+   "name": "Pemasangan 1 m Plint Homogenous Tile Polish Ukuran 10 s.d. 15 cm x 60 cm (1SP : 2PP)",
+   "unit": "m",
+   "work_keys": [
+    "floor.plint_granite"
+   ],
+   "doc_hsp_idr": 91528,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.0714,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.0357,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0036,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0012,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Plint Homogeneous Tile uk. 10 s.d. 15 cm x 60 cm Polished",
+     "unit": "buah",
+     "coefficient": 1.75,
+     "price_key": "dki.plint_homogeneous_tile_uk_10_s_d_15_cm_x_60_cm_p",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 1.704,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Semen Warna / Mortar Instan Pengisi Nat Keramik (Tile Grout)",
+     "unit": "kg",
+     "coefficient": 0.188,
+     "price_key": "nat_keramik_1kg",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.003,
+     "price_key": "pasir_pasang",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.11.3.4",
+   "name": "Pembuatan dan Pemasangan 1 m Kusen Pintu dan Kusen Jendela, Kayu Kelas II atau III Ukuran 6 cm x 12 cm",
+   "unit": "m",
+   "work_keys": [
+    "opening.frame"
+   ],
+   "doc_hsp_idr": 218035,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.2857,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.1429,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.0143,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0048,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Balok 6/12 Kayu Kelas II",
+     "unit": "m3",
+     "coefficient": 0.0086,
+     "price_key": "dki.balok_6_12_kayu_kelas_ii",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Paku 5 s/d 12 cm",
+     "unit": "kg",
+     "coefficient": 0.1276,
+     "price_key": "paku_bekisting_kg",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Lem Kayu",
+     "unit": "kg",
+     "coefficient": 1.0,
+     "price_key": "dki.lem_kayu",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.11.1.12",
+   "name": "Pembuatan 1 m2 Daun Pintu Plywood Rangkap, Rangka Kayu Kelas II Tertutup (Lebar Sampai 90 cm)",
+   "unit": "m2",
+   "work_keys": [
+    "opening.door_plywood"
+   ],
+   "doc_hsp_idr": 1116540,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.7,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 2.1,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.21,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.07,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Papan Kayu Kelas II",
+     "unit": "m3",
+     "coefficient": 0.025,
+     "price_key": "dki.papan_kayu_kelas_ii",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Paku 1 s/d 3 cm",
+     "unit": "kg",
+     "coefficient": 0.03,
+     "price_key": "dki.paku_1_s_d_3_cm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Lem Kayu",
+     "unit": "kg",
+     "coefficient": 0.5,
+     "price_key": "dki.lem_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Triplek / Plywood tebal 4 mm",
+     "unit": "lembar",
+     "coefficient": 1.0,
+     "price_key": "dki.triplek_plywood_tebal_4_mm",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.11.1.11",
+   "name": "Pembuatan 1 m2 Daun Pintu Panel, Kayu Kelas I atau II",
+   "unit": "m2",
+   "work_keys": [
+    "opening.door_panel"
+   ],
+   "doc_hsp_idr": 1908901,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 1.0,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 3.0,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.3,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Lem Kayu",
+     "unit": "kg",
+     "coefficient": 0.5,
+     "price_key": "dki.lem_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Papan Kayu Kelas I",
+     "unit": "m3",
+     "coefficient": 0.04,
+     "price_key": "dki.papan_kayu_kelas_i",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.11.4.4",
+   "name": "Pemasangan 1 Buah Kunci Tanam Silinder",
+   "unit": "buah",
+   "work_keys": [
+    "opening.lock"
+   ],
+   "doc_hsp_idr": 360544,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.5,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.05,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.017,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kunci Silinder / Cylinder",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.kunci_silinder_cylinder",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.11.4.5",
+   "name": "Pemasangan 1 Buah Engsel Pintu",
+   "unit": "buah",
+   "work_keys": [
+    "opening.hinge"
+   ],
+   "doc_hsp_idr": 103410,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.015,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Kayu",
+     "unit": "OH",
+     "coefficient": 0.15,
+     "price_key": "labor.tukang_kayu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.015,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Engsel Pintu",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.engsel_pintu",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.11.1.19",
+   "name": "Pemasangan 1 buah Pintu uPVC lebar 70 cm Lengkap dengan Aksesoris",
+   "unit": "buah",
+   "work_keys": [
+    "opening.door_upvc"
+   ],
+   "doc_hsp_idr": 1941375,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.167,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Aluminium",
+     "unit": "OH",
+     "coefficient": 0.167,
+     "price_key": "labor.tukang_aluminium",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.017,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.006,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pintu uPVC lebar 70 cm lengkap dengan aksesoris",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.pintu_upvc_lebar_70_cm_lengkap_dengan_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.11.1.6",
+   "name": "Pemasangan 1 m2 Jendela Kaca Tebal 6 mm Rangka Aluminium",
+   "unit": "m2",
+   "work_keys": [
+    "opening.window"
+   ],
+   "doc_hsp_idr": 727943,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.085,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Aluminium",
+     "unit": "OH",
+     "coefficient": 0.085,
+     "price_key": "labor.tukang_aluminium",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.009,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.003,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Profil Aluminium 4 inci",
+     "unit": "m",
+     "coefficient": 4.4,
+     "price_key": "dki.profil_aluminium_4_inci",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kaca Polos 6 mm",
+     "unit": "m2",
+     "coefficient": 1.1,
+     "price_key": "dki.kaca_polos_6_mm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Sealent",
+     "unit": "Tube",
+     "coefficient": 0.27,
+     "price_key": "dki.sealent",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.18.3.1",
+   "name": "Pemasangan 1 Buah Closet Duduk/Monoblock",
+   "unit": "unit",
+   "work_keys": [
+    "water.toilet"
+   ],
+   "doc_hsp_idr": 2424735,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.5,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 1.2,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.12,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.04,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kloset Duduk",
+     "unit": "unit",
+     "coefficient": 1.0,
+     "price_key": "dki.kloset_duduk",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Flexible Hose",
+     "unit": "unit",
+     "coefficient": 1.0,
+     "price_key": "dki.flexible_hose",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.18.1.1",
+   "name": "Pemasangan 1 Buah Wastafel",
+   "unit": "buah",
+   "work_keys": [
+    "water.basin"
+   ],
+   "doc_hsp_idr": 3819130,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 1.0,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.5,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.05,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0167,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.01,
+     "price_key": "pasir_pasang",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Wastafel Lengkap",
+     "unit": "unit",
+     "coefficient": 1.2,
+     "price_key": "dki.wastafel_lengkap",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 6.0,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    }
+   ]
+  },
+  {
+   "code": "3.18.2.1",
+   "name": "Pemasangan 1 Buah Bak Cuci Piring Stainlessteel",
+   "unit": "buah",
+   "work_keys": [
+    "water.sink"
+   ],
+   "doc_hsp_idr": 505819,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.03,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.3,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.03,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Bak Cuci Piring Stainless steel",
+     "unit": "unit",
+     "coefficient": 1.0,
+     "price_key": "dki.bak_cuci_piring_stainless_steel",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Waterdrain / saringan pembuangan / Afur",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.waterdrain_saringan_pembuangan_afur",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.18.6.2.1",
+   "name": "Pemasangan 1 buah Kran Diameter 1/2 inch",
+   "unit": "buah",
+   "work_keys": [
+    "water.tap"
+   ],
+   "doc_hsp_idr": 244985,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.4,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.04,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0133,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kran Air dia 1/2 inch",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.kran_air_dia_1_2_inch",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Seal tape",
+     "unit": "buah",
+     "coefficient": 0.025,
+     "price_key": "dki.seal_tape",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.18.6.3",
+   "name": "Pemasangan 1 Buah Jet Washer",
+   "unit": "buah",
+   "work_keys": [
+    "water.jet"
+   ],
+   "doc_hsp_idr": 302485,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.4,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.04,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0133,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Jet Washer / Jet Shower / Shower Spray",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.jet_washer_jet_shower_shower_spray",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Seal tape",
+     "unit": "buah",
+     "coefficient": 0.025,
+     "price_key": "dki.seal_tape",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "3.18.6.1",
+   "name": "Pemasangan 1 Buah Floor Drain",
+   "unit": "buah",
+   "work_keys": [
+    "water.floor_drain"
+   ],
+   "doc_hsp_idr": 374829,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.1,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.01,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.0033,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Floor Drain",
+     "unit": "unit",
+     "coefficient": 1.0,
+     "price_key": "dki.floor_drain",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "6.4.1.1",
+   "name": "Pemasangan 1 m pipa PVC AW, DN. 1/2\" (15 mm)",
+   "unit": "m",
+   "work_keys": [
+    "water.pipe_half"
+   ],
+   "doc_hsp_idr": 24523,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.017,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Pipa",
+     "unit": "OH",
+     "coefficient": 0.028,
+     "price_key": "labor.tukang_pipa",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.003,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.001,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa PVC AW ; DN. 1/2\" (15 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 1.45,
+     "price_key": "dki.pipa_pvc_aw_dn_1_2_15_mm_fitting_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "6.4.1.2",
+   "name": "Pemasangan 1 m pipa PVC AW, DN. 3/4\" (20 mm)",
+   "unit": "m",
+   "work_keys": [
+    "water.pipe_34"
+   ],
+   "doc_hsp_idr": 35068,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.024,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Pipa",
+     "unit": "OH",
+     "coefficient": 0.04,
+     "price_key": "labor.tukang_pipa",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.004,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.001,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa PVC AW ; DN. 3/4\" (20 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 1.45,
+     "price_key": "dki.pipa_pvc_aw_dn_3_4_20_mm_fitting_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "6.4.1.8",
+   "name": "Pemasangan 1 m pipa PVC AW, DN. 3\" (80 mm)",
+   "unit": "m",
+   "work_keys": [
+    "water.pipe_3"
+   ],
+   "doc_hsp_idr": 153947,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.094,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Pipa",
+     "unit": "OH",
+     "coefficient": 0.157,
+     "price_key": "labor.tukang_pipa",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.016,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa PVC AW ; DN. 3\" (80 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 1.45,
+     "price_key": "dki.pipa_pvc_aw_dn_3_80_mm_fitting_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "6.4.1.9",
+   "name": "Pemasangan 1 m pipa PVC AW, DN. 4\" (100 mm)",
+   "unit": "m",
+   "work_keys": [
+    "water.pipe_4"
+   ],
+   "doc_hsp_idr": 228093,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.123,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Pipa",
+     "unit": "OH",
+     "coefficient": 0.205,
+     "price_key": "labor.tukang_pipa",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.021,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.006,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa PVC AW ; DN. 4\" (100 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 1.45,
+     "price_key": "dki.pipa_pvc_aw_dn_4_100_mm_fitting_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "D.6.1.1.8",
+   "name": "Pemasangan 1 buah Tangki Toren Kap. 1 m3",
+   "unit": "buah",
+   "work_keys": [
+    "water.tank"
+   ],
+   "doc_hsp_idr": 2853440,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.417,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Pipa",
+     "unit": "OH",
+     "coefficient": 0.696,
+     "price_key": "labor.tukang_pipa",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.07,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.021,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Tangki Toren Kap. 1 m3",
+     "unit": "unit",
+     "coefficient": 1.05,
+     "price_key": "dki.tangki_toren_kap_1_m3",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "6.3.1",
+   "name": "Pemasangan 1 buah Bak Kontrol Pasangan Bata 30 cm x 30 cm Tinggi 35 cm dengan Tutup Beton",
+   "unit": "buah",
+   "work_keys": [
+    "water.control_box"
+   ],
+   "doc_hsp_idr": 1010476,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 2.1712,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 0.72,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Besi",
+     "unit": "OH",
+     "coefficient": 0.0112,
+     "price_key": "labor.tukang_besi",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.07312,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.01212,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Bata Merah",
+     "unit": "buah",
+     "coefficient": 40.0,
+     "price_key": "bata_merah",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 44.0,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.07,
+     "price_key": "pasir_pasang",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Beton",
+     "unit": "m3",
+     "coefficient": 0.06,
+     "price_key": "pasir_beton_m3",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Batu Pecah / Batu Split / Kerikil",
+     "unit": "m3",
+     "coefficient": 0.07,
+     "price_key": "batu_split_m3",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Besi Beton Ulir Diameter < 12 mm",
+     "unit": "kg",
+     "coefficient": 1.632,
+     "price_key": "dki.besi_beton_ulir_diameter_12_mm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kawat Tali Beton / Bendrat",
+     "unit": "kg",
+     "coefficient": 0.024,
+     "price_key": "kawat_beton_kg",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "",
+   "name": "Septictank Pas. Bata + Rembesan kap. 1,00 m3",
+   "unit": "buah",
+   "work_keys": [
+    "water.septic"
+   ],
+   "doc_hsp_idr": 10565012,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 12.60435,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Pipa",
+     "unit": "OH",
+     "coefficient": 3.0144,
+     "price_key": "labor.tukang_pipa",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Batu",
+     "unit": "OH",
+     "coefficient": 2.31395,
+     "price_key": "labor.tukang_batu",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.539795,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.514085,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa PVC AW ; DN. 4\" (100 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 20.88,
+     "price_key": "dki.pipa_pvc_aw_dn_4_100_mm_fitting_aksesoris",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pipa PVC AW ; DN. 1\" (25 mm) + fitting & aksesoris",
+     "unit": "m",
+     "coefficient": 1.74,
+     "price_key": "dki.pipa_pvc_aw_dn_1_25_mm_fitting_aksesoris",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Bata Merah",
+     "unit": "buah",
+     "coefficient": 891.622,
+     "price_key": "bata_merah",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Semen Portland",
+     "unit": "kg",
+     "coefficient": 809.7468,
+     "price_key": "semen_pc_50kg",
+     "price_factor": 0.02
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Pasang",
+     "unit": "m3",
+     "coefficient": 0.63,
+     "price_key": "pasir_pasang",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Beton",
+     "unit": "m3",
+     "coefficient": 1.126531,
+     "price_key": "pasir_beton_m3",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Batu Pecah / Batu Split / Kerikil",
+     "unit": "m3",
+     "coefficient": 1.495118,
+     "price_key": "batu_split_m3",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Air Bersih",
+     "unit": "liter",
+     "coefficient": 394.206,
+     "price_key": "air_kerja_l",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Uruk / Pasir Urug",
+     "unit": "m3",
+     "coefficient": 0.24,
+     "price_key": "dki.pasir_uruk_pasir_urug",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Pasir Beton",
+     "unit": "kg",
+     "coefficient": 165.851,
+     "price_key": "pasir_beton_m3",
+     "price_factor": 0.00071429
+    },
+    {
+     "kind": "equipment",
+     "name": "Sewa Molen Beton Mixer",
+     "unit": "Hari",
+     "coefficient": 0.029943,
+     "price_key": "dki.sewa_molen_beton_mixer",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "5.3.1.1",
+   "name": "Pemasangan 1 titik Instalasi Lampu",
+   "unit": "titik",
+   "work_keys": [
+    "electric.lamp_point"
+   ],
+   "doc_hsp_idr": 541520,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.19,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Listrik",
+     "unit": "OH",
+     "coefficient": 0.318,
+     "price_key": "labor.tukang_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.032,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.011,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kabel NYM 3 x 2,5 mm2 dan aksesoris",
+     "unit": "m",
+     "coefficient": 8.8,
+     "price_key": "dki.kabel_nym_3_x_2_5_mm2_dan_aksesoris",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "PVC Conduit HI (High Impact) 20 mm dan aksesoris",
+     "unit": "m",
+     "coefficient": 8.8,
+     "price_key": "dki.pvc_conduit_hi_high_impact_20_mm_dan_aksesoris",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Perlengkapan",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.perlengkapan",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Socket Conduit dia. 20 mm",
+     "unit": "buah",
+     "coefficient": 5.0,
+     "price_key": "dki.socket_conduit_dia_20_mm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Klem 20 mm",
+     "unit": "buah",
+     "coefficient": 10.0,
+     "price_key": "dki.klem_20_mm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Set Fisher S6 + sekrup",
+     "unit": "buah",
+     "coefficient": 15.0,
+     "price_key": "dki.set_fisher_s6_sekrup",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Flexible Conduit 20 mm",
+     "unit": "m",
+     "coefficient": 1.0,
+     "price_key": "dki.flexible_conduit_20_mm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Elbow / Siku pipa / Knee / Bend",
+     "unit": "buah",
+     "coefficient": 4.0,
+     "price_key": "dki.elbow_siku_pipa_knee_bend",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Isolasi Listrik",
+     "unit": "m",
+     "coefficient": 0.5,
+     "price_key": "dki.isolasi_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Lasdop / Wire nut / Konektor kabel ulir",
+     "unit": "buah",
+     "coefficient": 4.0,
+     "price_key": "dki.lasdop_wire_nut_konektor_kabel_ulir",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "5.3.1.4",
+   "name": "Pemasangan 1 Unit Fitting E27 + 10 Watt LED",
+   "unit": "unit",
+   "work_keys": [
+    "electric.lamp"
+   ],
+   "doc_hsp_idr": 158568,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.064,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Listrik",
+     "unit": "OH",
+     "coefficient": 0.107,
+     "price_key": "labor.tukang_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.011,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.004,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Downlight LED 10 Watt",
+     "unit": "buah",
+     "coefficient": 1.1,
+     "price_key": "dki.downlight_led_10_watt",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Fitting E27 dan aksesoris",
+     "unit": "buah",
+     "coefficient": 1.1,
+     "price_key": "dki.fitting_e27_dan_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "5.1.5.1",
+   "name": "Pemasangan 1 Unit Saklar Tunggal",
+   "unit": "unit",
+   "work_keys": [
+    "electric.switch"
+   ],
+   "doc_hsp_idr": 50669,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.031,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Listrik",
+     "unit": "OH",
+     "coefficient": 0.052,
+     "price_key": "labor.tukang_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.005,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.002,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Saklar tunggal / 1 gang dan aksesoris",
+     "unit": "buah",
+     "coefficient": 1.1,
+     "price_key": "dki.saklar_tunggal_1_gang_dan_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "5.1.5.13",
+   "name": "Pemasangan 1 titik Instalasi Stop Kontak",
+   "unit": "titik",
+   "work_keys": [
+    "electric.socket_point"
+   ],
+   "doc_hsp_idr": 744235,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.205,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Listrik",
+     "unit": "OH",
+     "coefficient": 0.342,
+     "price_key": "labor.tukang_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.034,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.011,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Kabel NYM 3 x 2,5 mm2 dan aksesoris",
+     "unit": "m",
+     "coefficient": 14.3,
+     "price_key": "dki.kabel_nym_3_x_2_5_mm2_dan_aksesoris",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "PVC Conduit HI (High Impact) 20 mm dan aksesoris",
+     "unit": "m",
+     "coefficient": 14.3,
+     "price_key": "dki.pvc_conduit_hi_high_impact_20_mm_dan_aksesoris",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "T Dus",
+     "unit": "buah",
+     "coefficient": 1.0,
+     "price_key": "dki.t_dus",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Socket Conduit dia. 20 mm",
+     "unit": "buah",
+     "coefficient": 8.0,
+     "price_key": "dki.socket_conduit_dia_20_mm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Klem 20 mm",
+     "unit": "buah",
+     "coefficient": 8.0,
+     "price_key": "dki.klem_20_mm",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Elbow / Siku pipa / Knee / Bend",
+     "unit": "buah",
+     "coefficient": 4.0,
+     "price_key": "dki.elbow_siku_pipa_knee_bend",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Isolasi Listrik",
+     "unit": "m",
+     "coefficient": 0.5,
+     "price_key": "dki.isolasi_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Lasdop / Wire nut / Konektor kabel ulir",
+     "unit": "buah",
+     "coefficient": 4.0,
+     "price_key": "dki.lasdop_wire_nut_konektor_kabel_ulir",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Set Fisher S6 + sekrup",
+     "unit": "buah",
+     "coefficient": 12.0,
+     "price_key": "dki.set_fisher_s6_sekrup",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "5.1.5.9",
+   "name": "Pemasangan 1 Unit Stop Kontak 1 P, 10 A, 200 W",
+   "unit": "unit",
+   "work_keys": [
+    "electric.socket"
+   ],
+   "doc_hsp_idr": 46415,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.026,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Listrik",
+     "unit": "OH",
+     "coefficient": 0.044,
+     "price_key": "labor.tukang_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.004,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.001,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "Stop Kontak 1 P, 10 A, 200 W dan aksesoris",
+     "unit": "buah",
+     "coefficient": 1.1,
+     "price_key": "dki.stop_kontak_1_p_10_a_200_w_dan_aksesoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "5.1.2.24",
+   "name": "Pemasangan 1 Unit MCB Box",
+   "unit": "unit",
+   "work_keys": [
+    "electric.panel"
+   ],
+   "doc_hsp_idr": 349515,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.105,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Listrik",
+     "unit": "OH",
+     "coefficient": 0.175,
+     "price_key": "labor.tukang_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.017,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.006,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "MCB Box dan akseoris",
+     "unit": "unit",
+     "coefficient": 1.03,
+     "price_key": "dki.mcb_box_dan_akseoris",
+     "price_factor": 1
+    }
+   ]
+  },
+  {
+   "code": "D.5.1.2.24c.",
+   "name": "Pemasangan MCB 1 Phase 10 A",
+   "unit": "unit",
+   "work_keys": [
+    "electric.mcb"
+   ],
+   "doc_hsp_idr": 196535,
+   "components": [
+    {
+     "kind": "labor",
+     "name": "Pekerja",
+     "unit": "OH",
+     "coefficient": 0.105,
+     "price_key": "labor.pekerja",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Tukang Listrik",
+     "unit": "OH",
+     "coefficient": 0.175,
+     "price_key": "labor.tukang_listrik",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Kepala Tukang",
+     "unit": "OH",
+     "coefficient": 0.017,
+     "price_key": "labor.kepala_tukang",
+     "price_factor": 1
+    },
+    {
+     "kind": "labor",
+     "name": "Mandor",
+     "unit": "OH",
+     "coefficient": 0.006,
+     "price_key": "labor.mandor",
+     "price_factor": 1
+    },
+    {
+     "kind": "material",
+     "name": "MCB 1P 10A C Domae",
+     "unit": "buah",
+     "coefficient": 1.03,
+     "price_key": "dki.mcb_1p_10a_c_domae",
+     "price_factor": 1
+    }
+   ]
+  }
+ ],
+ "price_entries": [
+  {
+   "price_key": "dki.kaso_5_7_kayu_kelas_ii",
+   "label": "Kaso 5/7 Kayu Kelas II",
+   "unit": "m3",
+   "price_idr": 4970000
+  },
+  {
+   "price_key": "dki.papan_3_20_kayu_kelas_ii",
+   "label": "Papan 3/20 Kayu Kelas II",
+   "unit": "m3",
+   "price_idr": 4620000
+  },
+  {
+   "price_key": "dki.sewa_waterpass",
+   "label": "Sewa waterpass",
+   "unit": "Hari",
+   "price_idr": 85000
+  },
+  {
+   "price_key": "dki.pasir_uruk_pasir_urug",
+   "label": "Pasir Uruk / Pasir Urug",
+   "unit": "m3",
+   "price_idr": 320900
+  },
+  {
+   "price_key": "dki.tanah_uruk_tanah_urug",
+   "label": "Tanah Uruk / Tanah Urug",
+   "unit": "m3",
+   "price_idr": 150000
+  },
+  {
+   "price_key": "dki.batu_belah_batu_kali",
+   "label": "Batu Belah / Batu Kali",
+   "unit": "m3",
+   "price_idr": 318000
+  },
+  {
+   "price_key": "dki.papan_kayu_kelas_iii",
+   "label": "Papan Kayu Kelas III",
+   "unit": "m3",
+   "price_idr": 3780000
+  },
+  {
+   "price_key": "dki.pipa_bs_black_steel_med_class_dn_2_50_mm_fitting",
+   "label": "Pipa BS (Black Steel) MED CLASS ; DN. 2\" (50 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 37600
+  },
+  {
+   "price_key": "dki.pipa_bs_black_steel_med_class_dn_1_1_2_40_mm_fit",
+   "label": "Pipa BS (Black Steel) MED CLASS ; DN. 1-1/2\" (40 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 33300
+  },
+  {
+   "price_key": "dki.cat_zyncromate",
+   "label": "Cat Zyncromate",
+   "unit": "kg",
+   "price_idr": 34500
+  },
+  {
+   "price_key": "dki.pipa_bs_black_steel_med_class_dn_3_80_mm_fitting",
+   "label": "Pipa BS (Black Steel) MED CLASS ; DN. 3\" (80 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 144500
+  },
+  {
+   "price_key": "dki.sewa_alat_las_listrik",
+   "label": "Sewa alat las listrik",
+   "unit": "Hari",
+   "price_idr": 350000
+  },
+  {
+   "price_key": "dki.plint_keramik_uk_10_cm_s_d_15_cm_x_40_cm_polishe",
+   "label": "Plint Keramik uk. 10 cm s.d 15 cm x 40 cm Polished",
+   "unit": "buah",
+   "price_idr": 23500
+  },
+  {
+   "price_key": "dki.plint_homogeneous_tile_uk_10_s_d_15_cm_x_60_cm_p",
+   "label": "Plint Homogeneous Tile uk. 10 s.d. 15 cm x 60 cm Polished",
+   "unit": "buah",
+   "price_idr": 26100
+  },
+  {
+   "price_key": "dki.balok_6_12_kayu_kelas_ii",
+   "label": "Balok 6/12 Kayu Kelas II",
+   "unit": "m3",
+   "price_idr": 4550000
+  },
+  {
+   "price_key": "dki.papan_kayu_kelas_ii",
+   "label": "Papan Kayu Kelas II",
+   "unit": "m3",
+   "price_idr": 5300000
+  },
+  {
+   "price_key": "dki.triplek_plywood_tebal_4_mm",
+   "label": "Triplek / Plywood tebal 4 mm",
+   "unit": "lembar",
+   "price_idr": 75000
+  },
+  {
+   "price_key": "dki.papan_kayu_kelas_i",
+   "label": "Papan Kayu Kelas I",
+   "unit": "m3",
+   "price_idr": 14490000
+  },
+  {
+   "price_key": "dki.kunci_silinder_cylinder",
+   "label": "Kunci Silinder / Cylinder",
+   "unit": "buah",
+   "price_idr": 174000
+  },
+  {
+   "price_key": "dki.engsel_pintu",
+   "label": "Engsel Pintu",
+   "unit": "buah",
+   "price_idr": 45000
+  },
+  {
+   "price_key": "labor.tukang_aluminium",
+   "label": "Tukang Aluminium",
+   "unit": "OH",
+   "price_idr": 262029
+  },
+  {
+   "price_key": "dki.pintu_upvc_lebar_70_cm_lengkap_dengan_aksesoris",
+   "label": "Pintu uPVC lebar 70 cm lengkap dengan aksesoris",
+   "unit": "buah",
+   "price_idr": 1600000
+  },
+  {
+   "price_key": "dki.profil_aluminium_4_inci",
+   "label": "Profil Aluminium 4 inci",
+   "unit": "m",
+   "price_idr": 94000
+  },
+  {
+   "price_key": "dki.kaca_polos_6_mm",
+   "label": "Kaca Polos 6 mm",
+   "unit": "m2",
+   "price_idr": 150000
+  },
+  {
+   "price_key": "dki.sealent",
+   "label": "Sealent",
+   "unit": "Tube",
+   "price_idr": 35000
+  },
+  {
+   "price_key": "dki.kloset_duduk",
+   "label": "Kloset Duduk",
+   "unit": "unit",
+   "price_idr": 1602000
+  },
+  {
+   "price_key": "dki.flexible_hose",
+   "label": "Flexible Hose",
+   "unit": "unit",
+   "price_idr": 60000
+  },
+  {
+   "price_key": "dki.wastafel_lengkap",
+   "label": "Wastafel Lengkap",
+   "unit": "unit",
+   "price_idr": 2450000
+  },
+  {
+   "price_key": "dki.bak_cuci_piring_stainless_steel",
+   "label": "Bak Cuci Piring Stainless steel",
+   "unit": "unit",
+   "price_idr": 250000
+  },
+  {
+   "price_key": "dki.waterdrain_saringan_pembuangan_afur",
+   "label": "Waterdrain / saringan pembuangan / Afur",
+   "unit": "buah",
+   "price_idr": 100000
+  },
+  {
+   "price_key": "dki.kran_air_dia_1_2_inch",
+   "label": "Kran Air dia 1/2 inch",
+   "unit": "buah",
+   "price_idr": 100000
+  },
+  {
+   "price_key": "dki.seal_tape",
+   "label": "Seal tape",
+   "unit": "buah",
+   "price_idr": 5000
+  },
+  {
+   "price_key": "dki.jet_washer_jet_shower_shower_spray",
+   "label": "Jet Washer / Jet Shower / Shower Spray",
+   "unit": "buah",
+   "price_idr": 150000
+  },
+  {
+   "price_key": "dki.floor_drain",
+   "label": "Floor Drain",
+   "unit": "unit",
+   "price_idr": 296000
+  },
+  {
+   "price_key": "labor.tukang_pipa",
+   "label": "Tukang Pipa",
+   "unit": "OH",
+   "price_idr": 229195
+  },
+  {
+   "price_key": "dki.pipa_pvc_aw_dn_1_2_15_mm_fitting_aksesoris",
+   "label": "Pipa PVC AW ; DN. 1/2\" (15 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 6860
+  },
+  {
+   "price_key": "dki.pipa_pvc_aw_dn_3_4_20_mm_fitting_aksesoris",
+   "label": "Pipa PVC AW ; DN. 3/4\" (20 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 10000
+  },
+  {
+   "price_key": "dki.pipa_pvc_aw_dn_3_80_mm_fitting_aksesoris",
+   "label": "Pipa PVC AW ; DN. 3\" (80 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 48800
+  },
+  {
+   "price_key": "dki.pipa_pvc_aw_dn_4_100_mm_fitting_aksesoris",
+   "label": "Pipa PVC AW ; DN. 4\" (100 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 80000
+  },
+  {
+   "price_key": "dki.tangki_toren_kap_1_m3",
+   "label": "Tangki Toren Kap. 1 m3",
+   "unit": "unit",
+   "price_idr": 2100000
+  },
+  {
+   "price_key": "dki.besi_beton_ulir_diameter_12_mm",
+   "label": "Besi Beton Ulir Diameter < 12 mm",
+   "unit": "kg",
+   "price_idr": 10800
+  },
+  {
+   "price_key": "dki.pipa_pvc_aw_dn_1_25_mm_fitting_aksesoris",
+   "label": "Pipa PVC AW ; DN. 1\" (25 mm) + fitting & aksesoris",
+   "unit": "m",
+   "price_idr": 12500
+  },
+  {
+   "price_key": "dki.sewa_molen_beton_mixer",
+   "label": "Sewa Molen Beton Mixer",
+   "unit": "Hari",
+   "price_idr": 400000
+  },
+  {
+   "price_key": "labor.tukang_listrik",
+   "label": "Tukang Listrik",
+   "unit": "OH",
+   "price_idr": 251732
+  },
+  {
+   "price_key": "dki.kabel_nym_3_x_2_5_mm2_dan_aksesoris",
+   "label": "Kabel NYM 3 x 2,5 mm2 dan aksesoris",
+   "unit": "m",
+   "price_idr": 25000
+  },
+  {
+   "price_key": "dki.pvc_conduit_hi_high_impact_20_mm_dan_aksesoris",
+   "label": "PVC Conduit HI (High Impact) 20 mm dan aksesoris",
+   "unit": "m",
+   "price_idr": 6600
+  },
+  {
+   "price_key": "dki.perlengkapan",
+   "label": "Perlengkapan",
+   "unit": "buah",
+   "price_idr": 7900
+  },
+  {
+   "price_key": "dki.socket_conduit_dia_20_mm",
+   "label": "Socket Conduit dia. 20 mm",
+   "unit": "buah",
+   "price_idr": 650
+  },
+  {
+   "price_key": "dki.klem_20_mm",
+   "label": "Klem 20 mm",
+   "unit": "buah",
+   "price_idr": 840
+  },
+  {
+   "price_key": "dki.set_fisher_s6_sekrup",
+   "label": "Set Fisher S6 + sekrup",
+   "unit": "buah",
+   "price_idr": 200
+  },
+  {
+   "price_key": "dki.flexible_conduit_20_mm",
+   "label": "Flexible Conduit 20 mm",
+   "unit": "m",
+   "price_idr": 5700
+  },
+  {
+   "price_key": "dki.elbow_siku_pipa_knee_bend",
+   "label": "Elbow / Siku pipa / Knee / Bend",
+   "unit": "buah",
+   "price_idr": 6950
+  },
+  {
+   "price_key": "dki.isolasi_listrik",
+   "label": "Isolasi Listrik",
+   "unit": "m",
+   "price_idr": 650
+  },
+  {
+   "price_key": "dki.lasdop_wire_nut_konektor_kabel_ulir",
+   "label": "Lasdop / Wire nut / Konektor kabel ulir",
+   "unit": "buah",
+   "price_idr": 350
+  },
+  {
+   "price_key": "dki.downlight_led_10_watt",
+   "label": "Downlight LED 10 Watt",
+   "unit": "buah",
+   "price_idr": 72900
+  },
+  {
+   "price_key": "dki.fitting_e27_dan_aksesoris",
+   "label": "Fitting E27 dan aksesoris",
+   "unit": "buah",
+   "price_idr": 11000
+  },
+  {
+   "price_key": "dki.saklar_tunggal_1_gang_dan_aksesoris",
+   "label": "Saklar tunggal / 1 gang dan aksesoris",
+   "unit": "buah",
+   "price_idr": 20000
+  },
+  {
+   "price_key": "dki.t_dus",
+   "label": "T Dus",
+   "unit": "buah",
+   "price_idr": 6400
+  },
+  {
+   "price_key": "dki.stop_kontak_1_p_10_a_200_w_dan_aksesoris",
+   "label": "Stop Kontak 1 P, 10 A, 200 W dan aksesoris",
+   "unit": "buah",
+   "price_idr": 20000
+  },
+  {
+   "price_key": "dki.mcb_box_dan_akseoris",
+   "label": "MCB Box dan akseoris",
+   "unit": "unit",
+   "price_idr": 223000
+  },
+  {
+   "price_key": "dki.mcb_1p_10a_c_domae",
+   "label": "MCB 1P 10A C Domae",
+   "unit": "buah",
+   "price_idr": 95000
+  }
+ ]
+}

@@ -1,0 +1,578 @@
+{
+ "name": "Harga acuan DKI Jakarta 2026 per kemasan toko",
+ "region_code": "31",
+ "year": 2026,
+ "source": "Bangun Jakarta (HSP DKI), 19 Nov 2026",
+ "entries": [
+  {
+   "key": "semen_pc_40kg",
+   "price_idr": 60000,
+   "source": "Semen Portland [kg] Rp1.500",
+   "note": "per kg × 40"
+  },
+  {
+   "key": "semen_pc_50kg",
+   "price_idr": 75000,
+   "source": "Semen Portland [kg] Rp1.500",
+   "note": "per kg × 50"
+  },
+  {
+   "key": "pasir_pasang",
+   "price_idr": 450000,
+   "source": "Pasir Pasang [m³] Rp450.000"
+  },
+  {
+   "key": "pasir_plester_halus",
+   "price_idr": 450000,
+   "source": "Pasir Pasang [m³] Rp450.000"
+  },
+  {
+   "key": "pasir_beton",
+   "price_idr": 300000,
+   "source": "Pasir Beton [m³] Rp300.000"
+  },
+  {
+   "key": "pasir_urug",
+   "price_idr": 320900,
+   "source": "Pasir Uruk / Pasir Urug [m³] Rp320.900"
+  },
+  {
+   "key": "batu_split",
+   "price_idr": 350000,
+   "source": "Batu Pecah / Batu Split / Kerikil [m³] Rp350.000"
+  },
+  {
+   "key": "beton_readymix_m3",
+   "price_idr": 845000,
+   "source": "Beton Ready Mix K225 NFA (Non Fly Ash) [m³] Rp845.000"
+  },
+  {
+   "key": "wiremesh_m8_lbr",
+   "price_idr": 567150,
+   "source": "Wiremesh M8 [kg] Rp9.500",
+   "note": "per kg × 59,7 (5,27 kg/m² × 11,34 m²)"
+  },
+  {
+   "key": "bata_merah",
+   "price_idr": 600,
+   "source": "Bata Merah [buah] Rp600"
+  },
+  {
+   "key": "batako",
+   "price_idr": 1800,
+   "source": "Batako [buah] Rp1.800"
+  },
+  {
+   "key": "hebel_10cm",
+   "price_idr": 7300,
+   "source": "Bata Ringan Tebal 10 cm [buah] Rp7.300"
+  },
+  {
+   "key": "hebel_75mm",
+   "price_idr": 5500,
+   "source": "Bata Ringan Tebal 7.5 cm [buah] Rp5.500"
+  },
+  {
+   "key": "mortar_hebel_40kg",
+   "price_idr": 100000,
+   "source": "Mortar Instan / Semen Instan Perekat Bata Ringan [kg] Rp2.500",
+   "note": "per kg × 40"
+  },
+  {
+   "key": "tile_size30x30",
+   "price_idr": 52800,
+   "source": "Keramik Lantai uk. 30 x 30 cm Polished [buah] Rp4.800",
+   "note": "per keping × 11"
+  },
+  {
+   "key": "tile_size30x60",
+   "price_idr": 150000,
+   "source": "Homogeneous Tile uk. 30 x 60 cm Polished [buah] Rp25.000",
+   "note": "per keping × 6"
+  },
+  {
+   "key": "tile_size40x40",
+   "price_idr": 65400,
+   "source": "Keramik Lantai uk. 40 x 40 cm Polished [buah] Rp10.900",
+   "note": "per keping × 6"
+  },
+  {
+   "key": "tile_size50x50",
+   "price_idr": 75000,
+   "source": "Keramik Lantai uk. 50 x 50 cm Polished [buah] Rp18.750",
+   "note": "per keping × 4"
+  },
+  {
+   "key": "tile_size60x60",
+   "price_idr": 303200,
+   "source": "Homogeneous Tile uk. 60 x 60 cm Polished [buah] Rp75.800",
+   "note": "per keping × 4"
+  },
+  {
+   "key": "plint_30cm",
+   "price_idr": 5900,
+   "source": "Plint Keramik Uk 10 cm s.d 15 cm x 30 cm Polished [buah] Rp5.900"
+  },
+  {
+   "key": "plint_40cm",
+   "price_idr": 23500,
+   "source": "Plint Keramik uk. 10 cm s.d 15 cm x 40 cm Polished [buah] Rp23.500"
+  },
+  {
+   "key": "plint_60cm",
+   "price_idr": 26100,
+   "source": "Plint Homogeneous Tile uk. 10 s.d. 15 cm x 60 cm Polished [buah] Rp26.100"
+  },
+  {
+   "key": "nat_keramik_1kg",
+   "price_idr": 20000,
+   "source": "Semen Warna / Mortar Instan Pengisi Nat Keramik (Tile Grout) [kg] Rp20.000"
+  },
+  {
+   "key": "floor_vinylglue_dus",
+   "price_idr": 304333,
+   "source": "Vynil uk. 30 x 30 cm [buah] Rp8.300",
+   "note": "per keping ÷ 0,09 m² × 3,3 m²"
+  },
+  {
+   "key": "lem_vinyl_4kg",
+   "price_idr": 585904,
+   "source": "Lem Karet [kg] Rp146.476",
+   "note": "per kg × 4"
+  },
+  {
+   "key": "plint_pvc_2_4m",
+   "price_idr": 85200,
+   "source": "Plint PVC [m′] Rp35.500",
+   "note": "per m × 2,4"
+  },
+  {
+   "key": "wp_acryliccoating_20kg",
+   "price_idr": 416000,
+   "source": "Waterproofing Acrylic Base [kg] Rp20.800",
+   "note": "per kg × 20"
+  },
+  {
+   "key": "wp_acryliccoating_4kg",
+   "price_idr": 83200,
+   "source": "Waterproofing Acrylic Base [kg] Rp20.800",
+   "note": "per kg × 4"
+  },
+  {
+   "key": "wp_cementitious2k_25kg",
+   "price_idr": 565000,
+   "source": "Waterproofing Semen Base [kg] Rp22.600",
+   "note": "per kg × 25"
+  },
+  {
+   "key": "wp_cementitious2k_5kg",
+   "price_idr": 113000,
+   "source": "Waterproofing Semen Base [kg] Rp22.600",
+   "note": "per kg × 5"
+  },
+  {
+   "key": "paving_bata",
+   "price_idr": 2023,
+   "source": "Paving Block Tebal 6 cm f'c 20 MPa [m²] Rp89.000",
+   "note": "per m² ÷ 44"
+  },
+  {
+   "key": "paving_hexagonal",
+   "price_idr": 3296,
+   "source": "Paving Block Tebal 6 cm f'c 20 MPa [m²] Rp89.000",
+   "note": "per m² ÷ 27"
+  },
+  {
+   "key": "kanstin_40cm",
+   "price_idr": 75000,
+   "source": "Kanstin uk 10x20x40 beton f'c 20 MPa [buah] Rp75.000"
+  },
+  {
+   "key": "plafon_gypsum_120x240",
+   "price_idr": 75000,
+   "source": "Papan gypsum / Gypsum board tebal 9 mm [Lembar] Rp75.000"
+  },
+  {
+   "key": "plafon_grc_120x240",
+   "price_idr": 75000,
+   "source": "Plafon Serat Semen / GRC Tebal 4 mm Termasuk Alat Pasang [Lembar] Rp75.000"
+  },
+  {
+   "key": "kompon_sekrup_20kg",
+   "price_idr": 110000,
+   "source": "Compound [kg] Rp5.500",
+   "note": "per kg × 20"
+  },
+  {
+   "key": "list_profil_plafon_4m",
+   "price_idr": 54800,
+   "source": "List Profil Gypsum [m′] Rp13.700",
+   "note": "per m × 4"
+  },
+  {
+   "key": "rockwool_ball",
+   "price_idr": 480000,
+   "source": "Rockwool Density 80kg/m3 tebal 40 mm (t-40) [Lembar] Rp80.000",
+   "note": "per lembar × 6"
+  },
+  {
+   "key": "wallpaper_roll",
+   "price_idr": 890000,
+   "source": "Wallpaper lebar 50 cm [m′] Rp89.000",
+   "note": "per m × 10"
+  },
+  {
+   "key": "lem_sealant_tube",
+   "price_idr": 65000,
+   "source": "Sealent [Tube] Rp65.000"
+  },
+  {
+   "key": "atap_spandek",
+   "price_idr": 502000,
+   "source": "Atap Spandek / Atap Metal Menerus / Genteng Metal [m²] Rp125.500",
+   "note": "per m² × 4"
+  },
+  {
+   "key": "atap_gentengmetal",
+   "price_idr": 25600,
+   "source": "Genteng Metal / Atap Metal Lembaran [m²] Rp40.000",
+   "note": "per m² × 0,64"
+  },
+  {
+   "key": "atap_gentengkeramik",
+   "price_idr": 17400,
+   "source": "Genteng Keramik / Genteng Kodok Glazur [buah] Rp17.400"
+  },
+  {
+   "key": "atap_gentengbeton",
+   "price_idr": 11000,
+   "source": "Genteng Beton [buah] Rp11.000"
+  },
+  {
+   "key": "nok_spandek",
+   "price_idr": 42300,
+   "source": "Nok spandek [m′] Rp42.300",
+   "note": "per m"
+  },
+  {
+   "key": "nok_gentengmetal",
+   "price_idr": 25000,
+   "source": "Nok Genteng Metal Panjang 100 cm [buah] Rp25.000"
+  },
+  {
+   "key": "nok_gentengkeramik",
+   "price_idr": 14100,
+   "source": "Nok / Bubung Genteng Kodok [buah] Rp14.100"
+  },
+  {
+   "key": "nok_gentengbeton",
+   "price_idr": 25000,
+   "source": "Nok genteng Beton [buah] Rp25.000"
+  },
+  {
+   "key": "baja_ringan_c75_6m",
+   "price_idr": 100000,
+   "source": "Baja Ringan Canai Dingin C75 tebal 0.75 mm [Batang] Rp100.000"
+  },
+  {
+   "key": "reng_baja_ringan_6m",
+   "price_idr": 45000,
+   "source": "Reng Baja Ringan tebal 0.45 mm [Batang] Rp45.000"
+  },
+  {
+   "key": "sekrup_roofing_kotak",
+   "price_idr": 150000,
+   "source": "Sekrup Baja Ringan [buah] Rp300",
+   "note": "per buah × 500"
+  },
+  {
+   "key": "aluminium_foil_roll",
+   "price_idr": 1944000,
+   "source": "Aluminium Foil Double Side Tebal 4 mm [m²] Rp32.400",
+   "note": "per m² × 60"
+  },
+  {
+   "key": "lisplang_grc20",
+   "price_idr": 42720,
+   "source": "Lisplank GRC / Serat Semen Lebar 20 cm [m′] Rp17.800",
+   "note": "per m × 2,4"
+  },
+  {
+   "key": "pipa_pvc_aw_half",
+   "price_idr": 27440,
+   "source": "Pipa PVC AW ; DN. 1/2\" (15 mm) + fitting & aksesoris [m′] Rp6.860",
+   "note": "per m × 4"
+  },
+  {
+   "key": "pipa_pvc_aw_34",
+   "price_idr": 40000,
+   "source": "Pipa PVC AW ; DN. 3/4\" (20 mm) + fitting & aksesoris [m′] Rp10.000",
+   "note": "per m × 4"
+  },
+  {
+   "key": "pipa_ppr_half",
+   "price_idr": 61600,
+   "source": "Pipa PPR PN 20 ; DN. 1/2\" (15 mm) + fitting & aksesoris [m′] Rp15.400",
+   "note": "per m × 4"
+  },
+  {
+   "key": "pipa_pvc_d_3in",
+   "price_idr": 120400,
+   "source": "Pipa PVC D ; DN. 3\" (80 mm) + fitting & aksesoris [m′] Rp30.100",
+   "note": "per m × 4"
+  },
+  {
+   "key": "pipa_pvc_4in",
+   "price_idr": 190300,
+   "source": "Pipa PVC D ; DN. 4\" (100 mm) + fitting & aksesoris [m′] Rp47.575",
+   "note": "per m × 4"
+  },
+  {
+   "key": "elbow_air_bersih",
+   "price_idr": 6950,
+   "source": "Elbow / Siku pipa / Knee / Bend [buah] Rp6.950"
+  },
+  {
+   "key": "seal_tape_roll",
+   "price_idr": 5000,
+   "source": "Seal tape [buah] Rp5.000"
+  },
+  {
+   "key": "klem_pipa",
+   "price_idr": 840,
+   "source": "Klem 20 mm [buah] Rp840"
+  },
+  {
+   "key": "floor_drain",
+   "price_idr": 296000,
+   "source": "Floor Drain [unit] Rp296.000"
+  },
+  {
+   "key": "toren_500l",
+   "price_idr": 1400000,
+   "source": "Tangki Toren Kapasitas 0.5 m3 + Material Bantu / Aksesoris [unit] Rp1.400.000"
+  },
+  {
+   "key": "toren_1000l",
+   "price_idr": 2100000,
+   "source": "Tangki Toren Kap. 1 m3 [unit] Rp2.100.000"
+  },
+  {
+   "key": "pompa_air_set",
+   "price_idr": 2224900,
+   "source": "Pompa Jet 27 lpm + Material Bantu / Aksesoris [set] Rp2.150.000 + Check valve 10 K ; DN 1\" (25 mm) + Material Bantu [unit] Rp74.900",
+   "note": "pompa + check valve"
+  },
+  {
+   "key": "kloset_unit",
+   "price_idr": 1602000,
+   "source": "Kloset Duduk [unit] Rp1.602.000"
+  },
+  {
+   "key": "wastafel_set",
+   "price_idr": 2510000,
+   "source": "Wastafel Lengkap [unit] Rp2.450.000 + Flexible Hose [unit] Rp60.000",
+   "note": "wastafel + selang"
+  },
+  {
+   "key": "hollow_4x4_6m",
+   "price_idr": 294600,
+   "source": "Besi Hollow Galvanis 40 mm x 40 mm [m′] Rp49.100",
+   "note": "per m × 6"
+  },
+  {
+   "key": "hollow_4x6_6m",
+   "price_idr": 301400,
+   "source": "Besi Hollow Galvanis 50 mm x 50 mm [kg] Rp20.000",
+   "note": "per kg × 15,07 kg (tebal 1,6 mm)"
+  },
+  {
+   "key": "hollow_5x10_6m",
+   "price_idr": 452200,
+   "source": "Besi Hollow Galvanis 50 mm x 50 mm [kg] Rp20.000",
+   "note": "per kg × 22,61 kg (tebal 1,6 mm)"
+  },
+  {
+   "key": "hollow_10x10_6m",
+   "price_idr": 602800,
+   "source": "Besi Hollow Galvanis 50 mm x 50 mm [kg] Rp20.000",
+   "note": "per kg × 30,14 kg (tebal 1,6 mm)"
+  },
+  {
+   "key": "pipa_besi_3in_6m",
+   "price_idr": 1228800,
+   "source": "Pipa galvanis MED CLASS ; DN. 3\" (80 mm) + fitting & aksesoris [m′] Rp204.800",
+   "note": "per m × 6"
+  },
+  {
+   "key": "pelat_dasar_tiang_kanopi",
+   "price_idr": 47439,
+   "source": "Plat Baja Tebal 2 mm [kg] Rp18.900",
+   "note": "per kg × 2,51 kg (20 × 20 cm, 8 mm)"
+  },
+  {
+   "key": "dynabolt_m12_pcs",
+   "price_idr": 5500,
+   "source": "Dynabolt M12 [buah] Rp5.500"
+  },
+  {
+   "key": "stang_penggantung_kanopi_m",
+   "price_idr": 9590,
+   "source": "Besi Beton Polos diameter >= 12 mm [kg] Rp10.800",
+   "note": "per kg × 0,888 kg/m"
+  },
+  {
+   "key": "flashing_sambungan_atap_dinding_m",
+   "price_idr": 18267,
+   "source": "Seng Plat BJLS 30 Lebar 90cm [m′] Rp54.800",
+   "note": "lebar 30 cm = sepertiga lembar"
+  },
+  {
+   "key": "sealant_flashing_tube",
+   "price_idr": 65500,
+   "source": "Silicone Sealent [Tube] Rp65.500"
+  },
+  {
+   "key": "pipa_pvc_3in_4m",
+   "price_idr": 120400,
+   "source": "Pipa PVC D ; DN. 3\" (80 mm) + fitting & aksesoris [m′] Rp30.100",
+   "note": "per m × 4"
+  },
+  {
+   "key": "kabel_nym_2x15_50m",
+   "price_idr": 580000,
+   "source": "Kabel NYM 2 x 1.5 mm2 dan aksesoris [m′] Rp11.600",
+   "note": "per m × 50"
+  },
+  {
+   "key": "kabel_nym_3x25_50m",
+   "price_idr": 1250000,
+   "source": "Kabel NYM 3 x 2.5 mm2 dan aksesoris [m′] Rp25.000",
+   "note": "per m × 50"
+  },
+  {
+   "key": "pipa_conduit_20mm",
+   "price_idr": 19140,
+   "source": "PVC Conduit HI (High Impact) 20 mm dan aksesoris [m′] Rp6.600",
+   "note": "per m × 2,9"
+  },
+  {
+   "key": "inbow_tdus",
+   "price_idr": 6400,
+   "source": "T Dus [buah] Rp6.400"
+  },
+  {
+   "key": "mcb_utama",
+   "price_idr": 95000,
+   "source": "MCB 1P 10A C Domae [buah] Rp95.000"
+  },
+  {
+   "key": "mcb_grup",
+   "price_idr": 95000,
+   "source": "MCB 1P 10A C Domae [buah] Rp95.000"
+  },
+  {
+   "key": "lampu_led_9w",
+   "price_idr": 56000,
+   "source": "Lampu LED E27 9 Watt dan aksesoris [buah] Rp56.000"
+  },
+  {
+   "key": "lampu_led_12w",
+   "price_idr": 86840,
+   "source": "Downlight 5 Inch 12 Watt LED dan aksesoris [buah] Rp86.840"
+  },
+  {
+   "key": "lampu_led_18w",
+   "price_idr": 80750,
+   "source": "Lampu LED E27 18 Watt [buah] Rp80.750"
+  },
+  {
+   "key": "saklar_dinding",
+   "price_idr": 25000,
+   "source": "Saklar ganda / 2 gang / seri dan aksesoris [buah] Rp25.000"
+  },
+  {
+   "key": "stop_kontak_dinding",
+   "price_idr": 50000,
+   "source": "Stop Kontak Dinding [buah] Rp50.000"
+  },
+  {
+   "key": "paint_interior_2_5l",
+   "price_idr": 121500,
+   "source": "Cat Tembok Interior [kg] Rp36.000",
+   "note": "per kg × 1,35 kg/L × 2,5 L"
+  },
+  {
+   "key": "paint_interior_20l",
+   "price_idr": 972000,
+   "source": "Cat Tembok Interior [kg] Rp36.000",
+   "note": "per kg × 1,35 kg/L × 20 L"
+  },
+  {
+   "key": "paint_interior_5kg",
+   "price_idr": 180000,
+   "source": "Cat Tembok Interior [kg] Rp36.000",
+   "note": "per kg × 5"
+  },
+  {
+   "key": "paint_interior_25kg",
+   "price_idr": 900000,
+   "source": "Cat Tembok Interior [kg] Rp36.000",
+   "note": "per kg × 25"
+  },
+  {
+   "key": "paint_exterior_2_5l",
+   "price_idr": 658125,
+   "source": "Cat Tembok Eksterior [kg] Rp195.000",
+   "note": "per kg × 1,35 kg/L × 2,5 L"
+  },
+  {
+   "key": "paint_exterior_20l",
+   "price_idr": 5265000,
+   "source": "Cat Tembok Eksterior [kg] Rp195.000",
+   "note": "per kg × 1,35 kg/L × 20 L"
+  },
+  {
+   "key": "paint_exterior_5kg",
+   "price_idr": 975000,
+   "source": "Cat Tembok Eksterior [kg] Rp195.000",
+   "note": "per kg × 5"
+  },
+  {
+   "key": "paint_exterior_25kg",
+   "price_idr": 4875000,
+   "source": "Cat Tembok Eksterior [kg] Rp195.000",
+   "note": "per kg × 25"
+  },
+  {
+   "key": "paint_ceiling_2_5l",
+   "price_idr": 129921,
+   "source": "Cat Plafon Interior [kg] Rp38.495",
+   "note": "per kg × 1,35 kg/L × 2,5 L"
+  },
+  {
+   "key": "paint_ceiling_20l",
+   "price_idr": 1039365,
+   "source": "Cat Plafon Interior [kg] Rp38.495",
+   "note": "per kg × 1,35 kg/L × 20 L"
+  },
+  {
+   "key": "paint_ceiling_5kg",
+   "price_idr": 192475,
+   "source": "Cat Plafon Interior [kg] Rp38.495",
+   "note": "per kg × 5"
+  },
+  {
+   "key": "paint_ceiling_25kg",
+   "price_idr": 962375,
+   "source": "Cat Plafon Interior [kg] Rp38.495",
+   "note": "per kg × 25"
+  },
+  {
+   "key": "paint_sealer_2_5l",
+   "price_idr": 291094,
+   "source": "Cat dasar tembok interior / wall sealer interior [kg] Rp86.250",
+   "note": "per kg × 1,35 kg/L × 2,5 L"
+  }
+ ]
+}

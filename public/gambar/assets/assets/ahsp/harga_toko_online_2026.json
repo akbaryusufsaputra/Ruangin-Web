@@ -1,0 +1,341 @@
+{
+ "name": "Harga toko online untuk material yang tidak ada di HSP DKI",
+ "year": 2026,
+ "about": "Diisi tangan dari harga jual di internet, dipilih nilai tengahnya. Perbarui harga bersama source, url, dan date (bulan harga dilihat atau ditulis).",
+ "entries": [
+  {
+   "key": "semen_perekat_keramik_40kg",
+   "price_idr": 120000,
+   "source": "MU-420 40 kg, Rp105.000 sampai Rp138.000",
+   "url": "https://harga.web.id/harga-mu-420-semen.info",
+   "date": "2025-06"
+  },
+  {
+   "key": "tile_size20x25",
+   "price_idr": 75000,
+   "source": "10 produk, Rp58.000 sampai Rp92.000 per dus",
+   "url": "https://www.tokopedia.com/find/keramik-dinding-20x25",
+   "date": "2026-10"
+  },
+  {
+   "key": "tile_size25x40",
+   "price_idr": 74500,
+   "source": "Rp66.500 sampai Rp99.500 per dus",
+   "url": "https://www.tokopedia.com/find/keramik-dinding-25x40",
+   "date": "2026-12"
+  },
+  {
+   "key": "tile_size80x80",
+   "price_idr": 390000,
+   "source": "Niro, Fiorano, Sincere: Rp268.800 sampai Rp580.000 per dus 1,92 m²",
+   "url": "https://www.mitra10.com/finds/granit-80x80",
+   "date": "2026-12"
+  },
+  {
+   "key": "tile_size60x120",
+   "price_idr": 400000,
+   "source": "Sandimas, BDA, Niro: Rp300.000 sampai Rp690.000 per dus 1,44 m²",
+   "url": "https://www.tokopedia.com/find/granit-60x120",
+   "date": "2026-12"
+  },
+  {
+   "key": "plint_25cm",
+   "price_idr": 6500,
+   "source": "plint granit 10 x 60 cm Rp15.000 sampai Rp16.000",
+   "url": "https://www.tokopedia.com/find/plint-granit",
+   "date": "2026-10",
+   "note": "dihitung sebanding panjang"
+  },
+  {
+   "key": "plint_50cm",
+   "price_idr": 17600,
+   "source": "plint granit 10 x 50 cm Rp17.640",
+   "url": "https://www.tokopedia.com/find/plint-granit",
+   "date": "2026-10"
+  },
+  {
+   "key": "plint_80cm",
+   "price_idr": 20500,
+   "source": "plint granit 10 x 60 cm Rp15.000 sampai Rp16.000",
+   "url": "https://www.tokopedia.com/find/plint-granit",
+   "date": "2026-10",
+   "note": "dihitung sebanding panjang"
+  },
+  {
+   "key": "plint_120cm",
+   "price_idr": 31000,
+   "source": "plint granit 10 x 60 cm Rp15.000 sampai Rp16.000",
+   "url": "https://www.tokopedia.com/find/plint-granit",
+   "date": "2026-10",
+   "note": "dihitung sebanding panjang"
+  },
+  {
+   "key": "floor_spcclick_dus",
+   "price_idr": 490000,
+   "source": "TACO 5 mm Rp490.000 dan Rp735.000, Luxor Rp425.000 sampai Rp630.000 per dus",
+   "url": "https://www.tokopedia.com/find/spc-flooring",
+   "date": "2026-12"
+  },
+  {
+   "key": "floor_parketlaminate_dus",
+   "price_idr": 405000,
+   "source": "Rp391.000 sampai Rp420.000 per dus",
+   "url": "https://www.tokopedia.com/find/laminate-flooring",
+   "date": "2026-10"
+  },
+  {
+   "key": "underlayer_foam_20m2",
+   "price_idr": 145000,
+   "source": "foam 2 mm Rp8.600 sampai Rp8.900 per m, lebar 1,2 m",
+   "url": "https://www.tokopedia.com/find/underlayer-foam-2mm",
+   "date": "2026-12",
+   "note": "per m² × 20"
+  },
+  {
+   "key": "plastik_cor_m2",
+   "price_idr": 7500,
+   "source": "lebar 2 m Rp15.000 per m",
+   "url": "https://www.tokopedia.com/find/plastik-cor",
+   "date": "2026-12",
+   "note": "per m²"
+  },
+  {
+   "key": "serat_fiber_10m",
+   "price_idr": 35000,
+   "source": "Aquaproof mesh 10 cm x 10 m Rp35.000",
+   "url": "https://www.tokopedia.com/find/mesh-waterproofing",
+   "date": "2026-12"
+  },
+  {
+   "key": "abu_batu",
+   "price_idr": 240000,
+   "source": "Rp210.000 sampai Rp250.000 per m³, belum ongkos kirim",
+   "url": "https://armadakaryasemesta.co.id/harga-batu-split-per-m3/",
+   "date": "2026-12"
+  },
+  {
+   "key": "paving_grassblock",
+   "price_idr": 23000,
+   "source": "Rp17.400 sampai Rp40.900 per buah",
+   "url": "https://www.tokopedia.com/find/grass-block",
+   "date": "2026-12"
+  },
+  {
+   "key": "sekrup_gypsum_kotak",
+   "price_idr": 60000,
+   "source": "isi 1000, Rp54.000 sampai Rp118.000",
+   "url": "https://www.tokopedia.com/find/sekrup-gypsum-1-dus-isi-1000",
+   "date": "2026-12"
+  },
+  {
+   "key": "kasa_gypsum_roll",
+   "price_idr": 17000,
+   "source": "Rp16.875 per roll",
+   "url": "https://www.tokopedia.com/find/kasa-gypsum-roll",
+   "date": "2026-12"
+  },
+  {
+   "key": "plamir_tembok_5kg",
+   "price_idr": 50000,
+   "source": "siap pakai 5 kg, Rp40.000 sampai Rp63.000",
+   "url": "https://www.brighton.co.id",
+   "date": "2023-06"
+  },
+  {
+   "key": "wpc_wall_panel",
+   "price_idr": 70000,
+   "source": "16 cm x 2,9 m, Rp68.250 sampai Rp74.900",
+   "url": "https://www.tokopedia.com/find/wpc-wall-panel-dinding",
+   "date": "2026-12"
+  },
+  {
+   "key": "klip_wpc",
+   "price_idr": 650,
+   "source": "Rp224 sampai Rp2.400 per buah",
+   "url": "https://www.tokopedia.com/find/clip-wpc",
+   "date": "2026-12"
+  },
+  {
+   "key": "lem_wallpaper_bks",
+   "price_idr": 25000,
+   "source": "Great Wall 125 gr, Rp24.500 sampai Rp31.500",
+   "url": "https://www.tokopedia.com/find/lem-great-wall",
+   "date": "2026-12"
+  },
+  {
+   "key": "hollow_2x4_4m",
+   "price_idr": 21500,
+   "source": "hollow plafon 4 m, Rp17.500 sampai Rp27.500",
+   "url": "https://www.tokopedia.com/find/hollow-2x4-4m",
+   "date": "2026-12"
+  },
+  {
+   "key": "hollow_4x4_4m",
+   "price_idr": 35000,
+   "source": "hollow plafon 0,3 sampai 0,4 mm 4 m, Rp22.000 sampai Rp40.000",
+   "url": "https://www.tokopedia.com/find/hollow-galvalum-4x4",
+   "date": "2026-12"
+  },
+  {
+   "key": "wall_angle_4m",
+   "price_idr": 14000,
+   "source": "wall angle 3 m Rp10.300",
+   "url": "https://primatatamandiri.web.indotrading.com/product/wall-angle-siku-sudut-besi-siku-l-rangka-plafon-3m-p1204907.aspx",
+   "date": "2026-03",
+   "note": "per m × 4"
+  },
+  {
+   "key": "plafon_pvc_20x400",
+   "price_idr": 58000,
+   "source": "20 cm x 4 m Rp58.000, merek lain Rp53.000 sampai Rp79.000",
+   "url": "https://www.tokopedia.com/find/plafon-pvc-4-m-x-20-cm",
+   "date": "2026-12"
+  },
+  {
+   "key": "list_pvc_4m",
+   "price_idr": 54000,
+   "source": "Rp16.500 sampai Rp80.000 per batang",
+   "url": "https://harga.web.id/harga-lis-plafon-pvc-batang-meter.info",
+   "date": "2025-06"
+  },
+  {
+   "key": "sekrup_pvc_kotak",
+   "price_idr": 100000,
+   "source": "sekrup 10 x 19 isi 1000, Rp190.000 sampai Rp215.000",
+   "url": "https://www.tokopedia.com/find/skrup-baja-ringan-1-dus",
+   "date": "2026-12",
+   "note": "per buah × 500"
+  },
+  {
+   "key": "atap_alderon",
+   "price_idr": 850000,
+   "source": "Alderon Twinwall 830, Rp198.000 sampai Rp228.000 per m",
+   "url": "https://harga.web.id/harga-atap-upvc-meter-lembar.info",
+   "date": "2025-06",
+   "note": "per m × 4"
+  },
+  {
+   "key": "nok_alderon",
+   "price_idr": 155000,
+   "source": "nok Alderon Rp155.000",
+   "url": "https://www.brighton.co.id",
+   "date": "2023-05"
+  },
+  {
+   "key": "atap_polycarbonate",
+   "price_idr": 1250000,
+   "source": "5 mm lebar 2,1 m, setengah roll 5,9 m Rp1.600.000 sampai Rp2.400.000",
+   "url": "https://www.tokopedia.com/find/atap-polycarbonate-5mm",
+   "date": "2026-12",
+   "note": "per m × 4"
+  },
+  {
+   "key": "nok_polycarbonate",
+   "price_idr": 14000,
+   "source": "list H aluminium 6 m Rp105.000",
+   "url": "https://www.tokopedia.com/find/sambungan-polycarbonate",
+   "date": "2026-12",
+   "note": "per m × 0,8"
+  },
+  {
+   "key": "atap_spandek_pasir",
+   "price_idr": 340000,
+   "source": "0,3 sampai 0,35 mm Rp69.000 sampai Rp108.000 per m",
+   "url": "https://www.tokopedia.com/find/atap-spandek-pasir",
+   "date": "2026-12",
+   "note": "per m × 4"
+  },
+  {
+   "key": "profil_h_polycarbonate_m",
+   "price_idr": 17500,
+   "source": "list H aluminium 6 m Rp105.000",
+   "url": "https://www.tokopedia.com/find/sambungan-polycarbonate",
+   "date": "2026-12",
+   "note": "per m"
+  },
+  {
+   "key": "talang_pvc_4m",
+   "price_idr": 135000,
+   "source": "talang 6 inci 4 m: Langgeng Rp120.000, Maspion Rp150.000",
+   "url": "https://www.tokopedia.com/find/talang-rumah-pvc",
+   "date": "2026-12"
+  },
+  {
+   "key": "gantungan_talang",
+   "price_idr": 20000,
+   "source": "bracket Maspion Rp19.987",
+   "url": "https://www.tokopedia.com/find/talang-air-pvc-setengah-lingkaran",
+   "date": "2026-12"
+  },
+  {
+   "key": "lisplang_woodplank",
+   "price_idr": 65000,
+   "source": "20 cm x 3 m, Rp64.400 sampai Rp73.000",
+   "url": "https://www.tokopedia.com/find/lisplang-motif-kayu",
+   "date": "2026-12"
+  },
+  {
+   "key": "tee_socket_air_bersih",
+   "price_idr": 4000,
+   "source": "tee AW 1/2 inci, Rp3.200 sampai Rp5.912",
+   "url": "https://www.tokopedia.com/find/equal-tee-pvc-aw-1-2-inch",
+   "date": "2026-12"
+  },
+  {
+   "key": "lem_pvc_kaleng",
+   "price_idr": 45500,
+   "source": "kaleng 400 gr, Rp42.950 sampai Rp51.000",
+   "url": "https://id.my-best.com/139436",
+   "date": "2026-12"
+  },
+  {
+   "key": "elbow_buangan",
+   "price_idr": 26000,
+   "source": "elbow D 3 inci Rucika, Rp26.000 sampai Rp29.900",
+   "url": "https://www.tokopedia.com/find/elbow-pipa-pvc-3-inch",
+   "date": "2026-12"
+  },
+  {
+   "key": "ybranch_buangan",
+   "price_idr": 61000,
+   "source": "Y-branch D 3 inci Rp28.400 sampai Rp38.500, clean out DKI Rp27.900",
+   "url": "https://www.tokopedia.com/find/tee-y-pvc-3",
+   "date": "2026-12"
+  },
+  {
+   "key": "shower_kran_set",
+   "price_idr": 350000,
+   "source": "shower + kran Rp125.788, jet washer Rp123.550, kran 1/2 inci DKI Rp100.000",
+   "url": "https://www.tokopedia.com/find/shower-mandi-1set",
+   "date": "2026-12"
+  },
+  {
+   "key": "klem_isolasi_listrik",
+   "price_idr": 13500,
+   "source": "klem conduit 20 mm isi 20, Rp13.500",
+   "url": "https://www.tokopedia.com/find/klem-pipa-conduit",
+   "date": "2026-12"
+  },
+  {
+   "key": "box_mcb_8g",
+   "price_idr": 240000,
+   "source": "Schneider Domae 8 modul Rp240.625",
+   "url": "https://www.tokopedia.com/dpelectric",
+   "date": "2026-12"
+  },
+  {
+   "key": "elcb_30ma",
+   "price_idr": 400000,
+   "source": "2P 25 A 30 mA: Hager, ABB, Schneider Rp276.000 sampai Rp485.000",
+   "url": "https://www.tokopedia.com/find/elcb-25a-30ma",
+   "date": "2026-12"
+  },
+  {
+   "key": "grounding_set",
+   "price_idr": 255000,
+   "source": "rod 1,5 m Rp90.000 sampai Rp98.900, klem Rp26.900, kabel BC DKI Rp23.000 per m × 6",
+   "url": "https://www.tokopedia.com/find/grounding-rod",
+   "date": "2026-12"
+  }
+ ]
+}

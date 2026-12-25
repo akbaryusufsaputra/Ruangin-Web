@@ -3,7 +3,7 @@
  "name": "AHSP DKI Jakarta 2026",
  "region_code": "31",
  "year": 2026,
- "version": 1,
+ "version": 2,
  "overhead_pct": 15,
  "source": "Bangun Jakarta, Dinas Cipta Karya, Tata Ruang dan Pertanahan DKI (https://dcktrp.jakarta.go.id/bangunjakarta/hsp), dasar SE Dirjen Bina Konstruksi 47/SE/Dk/2026, diambil 19 Nov 2026 (file user HSP_DKI_Jakarta_per_jenis_2026-11-19.xlsx)",
  "items": [
@@ -257,7 +257,7 @@
      "kind": "material",
      "name": "Pasir Pasang",
      "unit": "m3",
-     "coefficient": 0.364,
+     "coefficient": 0.0364,
      "price_key": "pasir_pasang",
      "price_factor": 1
     },
@@ -1699,7 +1699,9 @@
      "unit": "buah",
      "coefficient": 25,
      "price_key": "genteng_keramik_bh",
-     "price_factor": 1
+     "price_factor": 1,
+     "own_price_key": "roof_cover_ceramictile",
+     "own_price_factor": 0.6264
     }
    ]
   },

@@ -394,6 +394,73 @@
    "derived": false
   },
   {
+   "price_key": "pasir_urug",
+   "label": "Pasir Urug",
+   "unit": "m³",
+   "price_idr": 320900,
+   "doc_ref": "Pasir Uruk / Pasir Urug [m³] Rp320.900",
+   "derived": false
+  },
+  {
+   "price_key": "plint_60cm",
+   "label": "Plint 60 cm",
+   "unit": "buah",
+   "price_idr": 26100,
+   "doc_ref": "Plint Homogeneous Tile uk. 10 s.d. 15 cm x 60 cm Polished [buah] Rp26.100",
+   "derived": false
+  },
+  {
+   "price_key": "plint_pvc_2_4m",
+   "label": "Plint PVC (2,4 m)",
+   "unit": "batang",
+   "price_idr": 85200,
+   "doc_ref": "Plint PVC [m′] Rp35.500",
+   "derived": true,
+   "note": "per m′ × 2,4"
+  },
+  {
+   "price_key": "pipa_pvc_3in_4m",
+   "label": "Pipa PVC 3 inci (4 m)",
+   "unit": "batang",
+   "price_idr": 195200,
+   "doc_ref": "Pipa PVC AW ; DN. 3\" (80 mm) + fitting & aksesoris [m] Rp48.800",
+   "derived": true,
+   "note": "per m × 4"
+  },
+  {
+   "price_key": "hollow_10x10_6m",
+   "label": "Besi Hollow 10×10 (6 m)",
+   "unit": "batang",
+   "price_idr": 590000,
+   "doc_ref": "Besi Hollow Galvanis 50 mm x 50 mm [kg] Rp20.000",
+   "derived": true,
+   "note": "perkiraan: tebal 1,6 mm = 4,92 kg/m × 6 m × harga per kg"
+  },
+  {
+   "price_key": "reng_baja_ringan_6m",
+   "label": "Reng Baja Ringan (6 m)",
+   "unit": "batang",
+   "price_idr": 45000,
+   "doc_ref": "Reng Baja Ringan tebal 0.45 mm [batang] Rp45.000",
+   "derived": false
+  },
+  {
+   "price_key": "dynabolt_m12_pcs",
+   "label": "Dynabolt M12",
+   "unit": "buah",
+   "price_idr": 5500,
+   "doc_ref": "Dynabolt M12 [buah] Rp5.500",
+   "derived": false
+  },
+  {
+   "price_key": "sekrup_baja_ringan_10x16",
+   "label": "Sekrup Baja Ringan",
+   "unit": "buah",
+   "price_idr": 300,
+   "doc_ref": "Sekrup Baja Ringan [buah] Rp300",
+   "derived": false
+  },
+  {
    "price_key": "dki.mortar_instan_semen_instan_perekat_bata_ringan",
    "label": "Mortar Instan / Semen Instan Perekat Bata Ringan",
    "unit": "kg",
