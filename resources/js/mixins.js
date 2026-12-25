@@ -78,6 +78,17 @@ export function formatDate(date) {
     return [day, month, year].join(" ");
 }
 
+/* A datetime-local input speaks the time of this computer, the server keeps UTC. */
+export function toLocalInput(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
+export function fromLocalInput(value) {
+    return value ? new Date(value).toISOString() : null;
+}
+
 export function formatDateTime(value, showTime = false) {
     if (!value) return "-";
     const date = new Date(value);

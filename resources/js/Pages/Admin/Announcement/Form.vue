@@ -55,6 +55,7 @@ import { computed, ref } from "vue";
 import { useForm } from "@inertiajs/vue3";
 import FormPage from "@/Components/Admin/FormPage.vue";
 import Field from "@/Components/Admin/Field.vue";
+import { fromLocalInput, toLocalInput } from "@/mixins";
 import DialogModal from "@/Components/Modal/DialogModal.vue";
 
 const props = defineProps({ breadcrumbs: Array, record: Object, statuses: Array, langs: Array, pushReady: Boolean });
@@ -62,13 +63,6 @@ const props = defineProps({ breadcrumbs: Array, record: Object, statuses: Array,
 const r = props.record ?? {};
 const pushSent = Boolean(r.push_sent_at);
 const langOptions = props.langs.map((l) => ({ value: l.value, label: `Hanya yang memakai bahasa ${l.label}` }));
-
-/* The server keeps UTC; the field shows and takes the time of this computer. */
-function toLocalInput(value) {
-  if (!value) return "";
-  const d = new Date(value);
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-}
 
 const form = useForm({
   title: r.title ?? "",
@@ -79,7 +73,7 @@ const form = useForm({
   push: r.push ?? props.pushReady,
   publish_at: toLocalInput(r.publish_at),
 });
-form.transform((data) => ({ ...data, publish_at: data.publish_at ? new Date(data.publish_at).toISOString() : null }));
+form.transform((data) => ({ ...data, publish_at: fromLocalInput(data.publish_at) }));
 
 const confirming = ref(false);
 const scheduled = computed(() => Boolean(form.publish_at) && new Date(form.publish_at) > new Date());
