@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title data-inertia>{{ config('app.name', 'Laravel') }}</title>
-        @php($favicon = asset('favicon.png'))
+        @php($favicon = asset('favicon.png').'?v=2')
         <link rel="shortcut icon" href="{{ $favicon }}">
         <link rel="icon" href="{{ $favicon }}">
         <link rel="preconnect" href="https://fonts.googleapis.com">

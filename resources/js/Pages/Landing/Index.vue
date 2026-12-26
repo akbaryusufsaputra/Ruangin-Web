@@ -3,36 +3,41 @@
 
   <div id="top" class="landing min-h-screen bg-white text-slate-900 text-[15px] leading-relaxed">
     <!-- ================= Navigation ================= -->
-    <header class="fixed inset-x-0 top-3 z-50 px-3">
-      <div
-        class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-white/10 bg-slate-950/90 px-3 py-2.5 shadow-xl shadow-slate-900/20 backdrop-blur sm:px-4"
-      >
-        <a href="#top" class="flex items-center gap-2.5 text-white">
-          <span class="grid h-8 w-8 place-items-center rounded-lg bg-teal-500 text-sm font-extrabold text-slate-950">S</span>
-          <span class="font-semibold tracking-tight">Sketyuk</span>
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white px-5">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5">
+          <img src="../../../images/sketyuk-logo.png" alt="" width="36" height="36" class="h-9 w-9" />
+          <span class="text-lg font-bold tracking-tight text-navy">SketYuk!</span>
         </a>
 
-        <nav aria-label="Utama" class="hidden items-center gap-1 md:flex">
+        <nav aria-label="Utama" class="hidden items-center gap-1 lg:flex">
           <a
             v-for="item in nav"
             :key="item.href"
             :href="item.href"
-            class="rounded-lg px-3 py-1.5 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white"
+            class="rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100 hover:text-navy"
           >{{ item.label }}</a>
         </nav>
 
         <div class="flex items-center gap-2">
           <a
+            :href="webAppUrl"
+            class="hidden items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-semibold text-navy transition hover:border-navy sm:inline-flex"
+          >
+            <svg v-bind="svg" class="h-4 w-4"><path :d="icon.pencil" /></svg>
+            Gambar di web
+          </a>
+          <a
             :href="playStoreUrl"
             target="_blank"
             rel="noopener"
-            class="hidden rounded-lg bg-white px-3.5 py-1.5 text-sm font-semibold text-slate-900 transition hover:bg-teal-50 sm:inline-flex"
+            class="hidden whitespace-nowrap rounded-lg bg-orange-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-orange-800 sm:inline-flex"
           >Unduh aplikasi</a>
           <button
             type="button"
-            class="grid h-9 w-9 place-items-center rounded-lg text-slate-200 hover:bg-white/10 md:hidden"
+            class="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-navy hover:bg-slate-100 lg:hidden"
             :aria-expanded="menuOpen"
-            aria-label="Buka menu"
+            :aria-label="menuOpen ? 'Tutup menu' : 'Buka menu'"
             @click="menuOpen = !menuOpen"
           >
             <svg v-bind="svg" class="h-5 w-5"><path :d="menuOpen ? icon.x : icon.menu" /></svg>
@@ -40,85 +45,134 @@
         </div>
       </div>
 
-      <div
-        v-if="menuOpen"
-        class="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-slate-950/95 p-2 backdrop-blur md:hidden"
-      >
+      <div v-if="menuOpen" class="-mx-5 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-5 pt-2 lg:hidden">
         <a
           v-for="item in nav"
           :key="item.href"
           :href="item.href"
-          class="block rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-white/10"
+          class="block rounded-lg px-1 py-3 text-slate-700 hover:text-navy"
           @click="menuOpen = false"
         >{{ item.label }}</a>
-        <a
-          :href="playStoreUrl"
-          target="_blank"
-          rel="noopener"
-          class="mt-1 block rounded-lg bg-white px-3 py-2.5 text-center text-sm font-semibold text-slate-900"
-        >Unduh aplikasi</a>
+        <div class="mt-3 grid gap-2 sm:hidden">
+          <a :href="webAppUrl" class="flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 font-semibold text-navy">
+            <svg v-bind="svg" class="h-4 w-4"><path :d="icon.pencil" /></svg>
+            Gambar di web
+          </a>
+          <a :href="playStoreUrl" target="_blank" rel="noopener" class="rounded-xl bg-orange-700 px-4 py-3 text-center font-semibold text-white">Unduh aplikasi</a>
+        </div>
       </div>
     </header>
 
     <main>
       <!-- ================= Hero ================= -->
-      <section class="hero-grid relative overflow-hidden px-5 pb-20 pt-36 sm:pt-44">
-        <div class="relative mx-auto max-w-4xl text-center">
-          <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 py-1 pl-1 pr-3 text-xs text-slate-600 shadow-sm">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2 py-0.5 font-medium text-teal-700">
-              <span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span>
-              Gratis
-            </span>
-            Untuk siapa saja<span class="hidden sm:inline">, nggak perlu jago teknik</span>
+      <section class="relative overflow-hidden bg-[#EEF1F6] px-5 pb-16 pt-28 sm:pb-24 sm:pt-32">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.02fr] lg:gap-14">
+          <div>
+            <h1 class="text-4xl font-bold leading-[1.12] tracking-tight text-navy text-balance sm:text-5xl xl:text-[3.5rem]">
+              Mau renovasi rumah? Hitung dulu biayanya dari HP.
+            </h1>
+            <p class="mt-5 max-w-xl text-base text-slate-600 sm:text-lg">
+              Ukur ruangan, langsung ketahuan butuh berapa keramik, cat, dan semen, plus kira-kira habis berapa.
+              Gampang dipakai, dan tetap jalan walau nggak ada sinyal.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                :href="playStoreUrl"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-3.5 font-semibold text-white transition hover:bg-orange-800"
+              >Unduh gratis di Google Play</a>
+              <a
+                :href="webAppUrl"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 font-semibold text-navy transition hover:border-navy"
+              >
+                <svg v-bind="svg" class="h-4 w-4"><path :d="icon.pencil" /></svg>
+                Gambar di web
+              </a>
+            </div>
+            <p class="mt-4 text-sm text-slate-600">Sudah punya akun? Lanjutkan denahmu di browser komputer.</p>
           </div>
 
-          <h1 class="mt-7 text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-6xl">
-            Mau renovasi rumah?<br />
-            <span class="bg-gradient-to-r from-slate-500 to-slate-400 bg-clip-text text-transparent">Hitung dulu biayanya dari HP.</span>
-          </h1>
-
-          <p class="mx-auto mt-6 max-w-2xl text-base text-slate-600 sm:text-lg">
-            Ukur ruangan, langsung ketahuan butuh berapa keramik, cat, dan semen, plus kira-kira habis berapa.
-            Gampang dipakai, dan tetap jalan walau nggak ada sinyal.
-          </p>
-
-          <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              :href="playStoreUrl"
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition hover:bg-slate-800"
-            >
-              Unduh gratis di Google Play
-              <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowRight" /></svg>
-            </a>
-            <a href="#cara-kerja" class="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-slate-600 hover:text-slate-950">
-              Lihat caranya
-              <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowDown" /></svg>
-            </a>
-          </div>
+          <!-- Sample plan, drawn in the style of the logo -->
+          <figure class="relative overflow-hidden rounded-3xl bg-navy p-5 text-white sm:p-7">
+            <svg viewBox="0 0 200 200" class="pointer-events-none absolute -right-px -top-px w-24 text-coral sm:w-32" aria-hidden="true">
+              <path fill="currentColor" d="M200 0v112c-34 4-52-14-60-40-8-28-34-26-58-34C60 30 50 16 52 0Z" />
+            </svg>
+            <svg viewBox="0 0 520 372" class="relative w-full" role="img" aria-label="Contoh denah rumah 9 x 6 meter dengan empat ruangan">
+              <defs>
+                <pattern id="hero-tile" width="14" height="14" patternUnits="userSpaceOnUse">
+                  <path d="M14 0H0V14" fill="none" stroke="#E4D3BF" stroke-width="1" />
+                </pattern>
+                <pattern id="hero-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <path d="M0 0V9" stroke="#E3BF9C" stroke-width="1.6" />
+                </pattern>
+              </defs>
+              <!-- floors: 48 units = 1 m -->
+              <rect x="62" y="56" width="432" height="288" fill="#FBF3EA" />
+              <rect x="62" y="56" width="240" height="168" fill="#F8E3CF" />
+              <rect x="62" y="56" width="240" height="168" fill="url(#hero-hatch)" />
+              <rect x="302" y="248" width="192" height="96" fill="url(#hero-tile)" />
+              <rect x="62" y="224" width="240" height="120" fill="url(#hero-tile)" />
+              <!-- walls -->
+              <g fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round">
+                <rect x="62" y="56" width="432" height="288" />
+                <path d="M302 56v52M302 156v68M302 224v36M302 306v38M62 224h70M182 224h120M302 248h84M432 248h62" />
+              </g>
+              <!-- windows -->
+              <g stroke="#4DB5FF" stroke-width="6">
+                <path d="M130 56h96M366 56h72M62 262v44M494 120v70" />
+              </g>
+              <!-- doors -->
+              <g fill="none" stroke="#F4623A" stroke-width="3" stroke-linecap="round">
+                <path d="M302 108h-48a48 48 0 0 0 48 48" />
+                <path d="M132 224v50a50 50 0 0 0 50-50" />
+                <path d="M386 248v-46a46 46 0 0 1 46 46" />
+                <path d="M302 260h-46a46 46 0 0 0 46 46" />
+              </g>
+              <g font-family="Poppins, sans-serif" text-anchor="middle" fill="#0B1F47">
+                <text x="172" y="136" font-size="15" font-weight="600">Ruang tamu</text>
+                <text x="172" y="156" font-size="13">17,5 m²</text>
+                <text x="400" y="136" font-size="15" font-weight="600">Kamar tidur</text>
+                <text x="400" y="156" font-size="13">16,0 m²</text>
+                <text x="156" y="300" font-size="15" font-weight="600">Dapur</text>
+                <text x="156" y="320" font-size="13">12,5 m²</text>
+                <text x="406" y="294" font-size="15" font-weight="600">KM &amp; cuci</text>
+                <text x="406" y="314" font-size="13">8,0 m²</text>
+              </g>
+              <!-- dimensions -->
+              <g class="dims" fill="none" stroke="#FFC21A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" d="M66 26H490" /><path d="m74 19-8 7 8 7M482 19l8 7-8 7" />
+                <path pathLength="1" d="M28 60V340" /><path d="m21 68 7-8 7 8M21 332l7 8 7-8" />
+              </g>
+              <g font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#FFC21A" text-anchor="middle">
+                <rect x="244" y="14" width="68" height="24" fill="#0B1F47" /><text x="278" y="31">9,00 m</text>
+                <g transform="rotate(-90 28 200)"><rect x="-6" y="188" width="68" height="24" fill="#0B1F47" /><text x="28" y="205">6,00 m</text></g>
+              </g>
+            </svg>
+            <dl class="relative mt-5 grid grid-cols-3 gap-4 border-t border-white/15 pt-4">
+              <div v-for="r in heroResult" :key="r.k">
+                <dt class="text-xs text-slate-300 sm:text-sm">{{ r.k }}</dt>
+                <dd class="mt-0.5 font-semibold tabular-nums sm:text-lg">{{ r.v }}</dd>
+              </div>
+            </dl>
+          </figure>
         </div>
 
-        <div class="relative mx-auto mt-16 grid max-w-4xl gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-sm sm:grid-cols-3">
-          <div v-for="h in highlights" :key="h.title" class="bg-white px-5 py-4 text-left">
-            <div class="text-sm font-semibold text-slate-900">{{ h.title }}</div>
-            <div class="text-sm text-slate-500">{{ h.text }}</div>
+        <dl class="mx-auto mt-14 grid max-w-6xl gap-x-10 gap-y-5 border-t border-slate-300 pt-7 sm:grid-cols-3">
+          <div v-for="h in highlights" :key="h.title">
+            <dt class="font-semibold text-navy">{{ h.title }}</dt>
+            <dd class="text-slate-600">{{ h.text }}</dd>
           </div>
-        </div>
+        </dl>
       </section>
 
       <!-- ================= Cara kerja (dark) ================= -->
-      <section id="cara-kerja" class="scroll-mt-24 relative overflow-hidden bg-slate-950 text-white">
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-teal-500/25 via-teal-500/5 to-transparent"></div>
-        <div class="pointer-events-none absolute left-1/2 top-0 h-24 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-teal-300/70"></div>
-
-        <div class="relative mx-auto max-w-6xl px-5 py-24 sm:py-28">
+      <section id="cara-kerja" class="scroll-mt-24 relative overflow-hidden bg-navy px-5 text-white">
+        <div class="relative mx-auto max-w-6xl py-24 sm:py-28">
           <div class="max-w-2xl">
-            <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-teal-300">
-              <span class="h-px w-6 bg-teal-300/60"></span> Cara kerja
-            </div>
-            <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Cukup ukur,<br class="hidden sm:block" /> sisanya biar Sketyuk yang hitung.
+            <h2 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Cukup ukur,<br class="hidden sm:block" /> sisanya biar SketYuk! yang hitung.
             </h2>
             <p class="mt-4 text-slate-400">
               Nggak perlu rumus, nggak perlu gambar. Masukkan ukuran ruangan, dan kamu langsung tahu harus belanja
@@ -134,14 +188,14 @@
                   type="button"
                   class="group flex w-full gap-4 rounded-2xl border p-5 text-left transition"
                   :class="active === i
-                    ? 'border-teal-400/40 bg-white/[0.06]'
+                    ? 'border-amber-400/60 bg-white/[0.06]'
                     : 'border-white/5 hover:border-white/15 hover:bg-white/[0.03]'"
                   :aria-pressed="active === i"
                   @click="active = i"
                 >
                   <span
                     class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-semibold transition"
-                    :class="active === i ? 'bg-teal-400 text-slate-950' : 'bg-white/10 text-slate-300'"
+                    :class="active === i ? 'bg-amber-400 text-navy' : 'bg-white/10 text-slate-300'"
                   >{{ i + 1 }}</span>
                   <span class="min-w-0">
                     <span class="block font-semibold">{{ s.title }}</span>
@@ -160,8 +214,6 @@
 
             <!-- Phone mockup -->
             <div class="relative mx-auto w-full max-w-md">
-              <div class="absolute -inset-10 rounded-full bg-teal-500/10 blur-3xl"></div>
-
               <div class="relative mx-auto w-[290px] rounded-[2.6rem] border border-white/15 bg-slate-900 p-2.5 shadow-2xl shadow-black/50">
                 <div class="overflow-hidden rounded-[2.1rem] bg-white text-slate-900">
                   <!-- status bar -->
@@ -176,7 +228,7 @@
                       <div class="text-[10px] text-slate-400">Proyek</div>
                       <div class="text-sm font-semibold">Renovasi Rumah Bu Sari</div>
                     </div>
-                    <span class="rounded-md bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-teal-700">Lt. 1</span>
+                    <span class="rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-700">Lt. 1</span>
                   </div>
 
                   <div class="h-[360px] px-4 py-3">
@@ -184,18 +236,18 @@
                     <div v-if="active === 0" class="screen">
                       <div class="text-[11px] font-medium text-slate-500">Ukuran langsung tercatat</div>
                       <div class="relative mt-2 overflow-hidden rounded-xl bg-slate-900 p-4">
-                        <div class="scanline absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-teal-400/30 to-transparent"></div>
+                        <div class="scanline absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-amber-300/40 to-transparent"></div>
                         <div class="rounded-lg border border-lime-300/30 bg-lime-200/90 px-3 py-2 text-right font-mono text-2xl font-semibold tracking-wider text-slate-900">
                           4.215<span class="ml-1 text-sm">m</span>
                         </div>
                         <div class="mt-2 flex justify-between text-[10px] text-slate-400">
-                          <span>Terbaca otomatis</span><span class="text-teal-300">✓ 99%</span>
+                          <span>Terbaca otomatis</span><span class="text-amber-300">✓ 99%</span>
                         </div>
                       </div>
                       <div class="mt-3 space-y-1.5">
                         <div v-for="w in walls" :key="w.k" class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs">
                           <span class="text-slate-500">{{ w.k }}</span>
-                          <span class="font-semibold tabular-nums" :class="w.new ? 'text-teal-700' : ''">{{ w.v }}</span>
+                          <span class="font-semibold tabular-nums" :class="w.new ? 'text-orange-700' : ''">{{ w.v }}</span>
                         </div>
                       </div>
                     </div>
@@ -214,16 +266,16 @@
                           </pattern>
                         </defs>
                         <rect width="240" height="230" fill="url(#pg)" />
-                        <g fill="none" stroke="#0f172a" stroke-width="4" stroke-linejoin="round">
+                        <g fill="none" stroke="#0B1F47" stroke-width="4" stroke-linejoin="round">
                           <rect x="20" y="20" width="200" height="180" />
                           <path d="M120 20v70M20 110h70M120 120v80M150 110h70M120 110h10" />
                         </g>
-                        <g fill="#f0fdfa">
+                        <g fill="#fff7ed">
                           <rect x="22" y="22" width="96" height="86" />
                         </g>
-                        <g font-size="9" font-family="ui-sans-serif" fill="#0f172a" text-anchor="middle">
+                        <g font-size="9" font-family="ui-sans-serif" fill="#0B1F47" text-anchor="middle">
                           <text x="70" y="62" font-weight="600">R. Tamu</text>
-                          <text x="70" y="74" fill="#0f766e">4,0 × 3,5</text>
+                          <text x="70" y="74" fill="#c2410c">4,0 × 3,5</text>
                           <text x="170" y="62" font-weight="600">K. Tidur</text>
                           <text x="170" y="74" fill="#64748b">3,0 × 3,0</text>
                           <text x="68" y="152" font-weight="600">Dapur</text>
@@ -231,10 +283,10 @@
                           <text x="170" y="152" font-weight="600">KM</text>
                           <text x="170" y="164" fill="#64748b">1,5 × 2,0</text>
                         </g>
-                        <g stroke="#14b8a6" stroke-width="1">
+                        <g stroke="#ea580c" stroke-width="1">
                           <path d="M20 10h100M20 6v8M120 6v8" />
                         </g>
-                        <text x="70" y="8" font-size="7" text-anchor="middle" fill="#0f766e">4,00 m</text>
+                        <text x="70" y="8" font-size="7" text-anchor="middle" fill="#c2410c">4,00 m</text>
                       </svg>
                       <div class="mt-2 grid grid-cols-2 gap-2 text-[11px]">
                         <div class="rounded-lg bg-slate-50 px-3 py-2"><div class="text-slate-400">Luas lantai</div><div class="font-semibold">54,2 m²</div></div>
@@ -257,7 +309,7 @@
                           <div class="font-semibold tabular-nums">{{ m.p }}</div>
                         </div>
                       </div>
-                      <div class="mt-3 rounded-xl bg-slate-950 px-3 py-2.5 text-white">
+                      <div class="mt-3 rounded-xl bg-navy px-3 py-2.5 text-white">
                         <div class="flex justify-between text-[10px] text-slate-400"><span>Perkiraan total</span><span>bahan + ongkos tukang</span></div>
                         <div class="mt-0.5 text-lg font-semibold tabular-nums">Rp 27.500.000</div>
                       </div>
@@ -273,7 +325,7 @@
                             <div class="truncate text-xs font-medium">{{ f.n }}</div>
                             <div class="text-[10px] text-slate-400">{{ f.d }}</div>
                           </div>
-                          <svg v-bind="svg" class="h-4 w-4 text-teal-600"><path :d="icon.check" /></svg>
+                          <svg v-bind="svg" class="h-4 w-4 text-orange-600"><path :d="icon.check" /></svg>
                         </div>
                       </div>
                       <div class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-semibold text-white">
@@ -291,17 +343,42 @@
         </div>
       </section>
 
+      <!-- ================= Gambar di web ================= -->
+      <section id="di-web" class="scroll-mt-16 border-b border-slate-200 px-5 py-20 sm:py-24">
+        <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 class="text-3xl font-semibold leading-tight tracking-tight text-navy text-balance sm:text-4xl">Mulai di HP, lanjut di komputer.</h2>
+            <p class="mt-4 max-w-lg text-slate-600">
+              SketYuk! juga bisa dibuka di browser. Masuk dengan akun yang sama, lalu lanjutkan denahmu di layar yang lebih lega.
+            </p>
+            <a
+              :href="webAppUrl"
+              class="mt-7 inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3.5 font-semibold text-white transition hover:bg-navy-light"
+            >
+              Buka SketYuk! di browser
+              <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowRight" /></svg>
+            </a>
+          </div>
+          <dl class="divide-y divide-slate-200 border-y border-slate-200">
+            <div v-for="w in webPoints" :key="w.title" class="py-4 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="font-semibold text-navy">{{ w.title }}</dt>
+              <dd class="mt-1 text-slate-600 sm:mt-0">{{ w.text }}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
       <!-- ================= Fitur ================= -->
       <section id="fitur" class="scroll-mt-24 px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-6xl">
-          <SectionHead kicker="Fitur" title="Renovasi jadi lebih tenang." text="Biar nggak kebanyakan beli, nggak kurang bahan, dan nggak kaget sama tagihan akhir." />
+          <SectionHead title="Renovasi jadi lebih tenang." text="Biar nggak kebanyakan beli, nggak kurang bahan, dan nggak kaget sama tagihan akhir." />
 
           <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
             <div v-for="f in features" :key="f.title" class="group bg-white p-7 transition hover:bg-slate-50">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-orange-50 text-orange-700 ring-1 ring-orange-100">
                 <svg v-bind="svg" class="h-5 w-5"><path :d="icon[f.icon]" /></svg>
               </span>
-              <h3 class="mt-5 font-semibold text-slate-950">
+              <h3 class="mt-5 font-semibold text-navy">
                 {{ f.title }}
                 <span v-if="f.badge" class="ml-1.5 rounded-md bg-slate-100 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-slate-600">{{ f.badge }}</span>
               </h3>
@@ -314,7 +391,7 @@
       <!-- ================= Perbandingan ================= -->
       <section id="perbandingan" class="scroll-mt-24 border-y border-slate-200 bg-slate-50 px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-5xl">
-          <SectionHead kicker="Perbandingan" title="Cara lama vs pakai Sketyuk." />
+          <SectionHead title="Cara lama vs pakai SketYuk!" />
 
           <div class="mt-12 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table class="w-full min-w-[640px] text-left text-sm">
@@ -322,16 +399,16 @@
                 <tr class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
                   <th class="px-6 py-4 font-medium">Urusan</th>
                   <th class="px-6 py-4 font-medium">Cara lama</th>
-                  <th class="bg-teal-50/60 px-6 py-4 font-semibold text-teal-800">Sketyuk</th>
+                  <th class="bg-orange-50 px-6 py-4 font-semibold text-orange-800">SketYuk!</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
                 <tr v-for="r in comparison" :key="r[0]">
                   <td class="px-6 py-4 font-medium text-slate-900">{{ r[0] }}</td>
                   <td class="px-6 py-4 text-slate-500">{{ r[1] }}</td>
-                  <td class="bg-teal-50/40 px-6 py-4 text-slate-900">
+                  <td class="bg-orange-50/50 px-6 py-4 text-slate-900">
                     <span class="flex items-start gap-2">
-                      <svg v-bind="svg" class="mt-0.5 h-4 w-4 shrink-0 text-teal-600"><path :d="icon.check" /></svg>
+                      <svg v-bind="svg" class="mt-0.5 h-4 w-4 shrink-0 text-orange-600"><path :d="icon.check" /></svg>
                       {{ r[2] }}
                     </span>
                   </td>
@@ -345,18 +422,18 @@
       <!-- ================= Untuk siapa ================= -->
       <section class="px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-6xl">
-          <SectionHead kicker="Untuk siapa" title="Cocok buat siapa saja yang lagi ngurus rumah." />
+          <SectionHead title="Cocok buat siapa saja yang lagi ngurus rumah." />
 
           <div class="mt-12 grid gap-5 lg:grid-cols-3">
             <div v-for="p in personas" :key="p.title" class="rounded-2xl border border-slate-200 p-7">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-slate-950 text-white">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-navy text-white">
                 <svg v-bind="svg" class="h-5 w-5"><path :d="icon[p.icon]" /></svg>
               </span>
               <h3 class="mt-5 text-lg font-semibold">{{ p.title }}</h3>
               <p class="mt-1.5 text-sm text-slate-600">{{ p.text }}</p>
               <ul class="mt-5 space-y-2.5">
                 <li v-for="b in p.points" :key="b" class="flex gap-2.5 text-sm text-slate-700">
-                  <svg v-bind="svg" class="mt-0.5 h-4 w-4 shrink-0 text-teal-600"><path :d="icon.check" /></svg>
+                  <svg v-bind="svg" class="mt-0.5 h-4 w-4 shrink-0 text-orange-600"><path :d="icon.check" /></svg>
                   {{ b }}
                 </li>
               </ul>
@@ -366,26 +443,22 @@
       </section>
 
       <!-- ================= Versi Pro (dark) ================= -->
-      <section id="pro" class="scroll-mt-24 relative overflow-hidden bg-slate-950 text-white">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(45,212,191,0.18),transparent_55%)]"></div>
-        <div class="relative mx-auto max-w-6xl px-5 py-24 sm:py-28">
+      <section id="pro" class="scroll-mt-24 relative overflow-hidden bg-navy px-5 text-white">
+        <div class="relative mx-auto max-w-6xl py-24 sm:py-28">
           <div class="max-w-3xl">
-            <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-teal-300">
-              <span class="h-px w-6 bg-teal-300/60"></span> Untuk profesional
-            </div>
-            <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            <h2 class="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
               Perlu tools yang profesional?<br />
-              <span class="text-teal-300">Ini jauh lebih powerful daripada yang kamu bayangkan!</span>
+              <span class="text-amber-300">Ini jauh lebih powerful daripada yang kamu bayangkan!</span>
             </h2>
             <p class="mt-5 text-slate-400">
-              Di balik tampilannya yang simpel, Sketyuk menyimpan perlengkapan lengkap untuk kontraktor, pemborong,
+              Di balik tampilannya yang simpel, SketYuk! menyimpan perlengkapan lengkap untuk kontraktor, pemborong,
               dan desainer: dari survei di lokasi sampai penawaran resmi ke klien.
             </p>
           </div>
 
           <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            <div v-for="f in proFeatures" :key="f.title" class="bg-slate-950 p-7 transition hover:bg-slate-900">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-teal-400/10 text-teal-300 ring-1 ring-teal-400/20">
+            <div v-for="f in proFeatures" :key="f.title" class="bg-navy p-7 transition hover:bg-navy-light">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-amber-300 ring-1 ring-white/15">
                 <svg v-bind="svg" class="h-5 w-5"><path :d="icon[f.icon]" /></svg>
               </span>
               <h3 class="mt-5 font-semibold">{{ f.title }}</h3>
@@ -396,7 +469,7 @@
           <div class="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
             <a
               href="#harga"
-              class="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
+              class="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-semibold text-navy transition hover:bg-amber-300"
             >
               Lihat paket Pro
               <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowDown" /></svg>
@@ -410,7 +483,7 @@
       <section id="harga" class="scroll-mt-24 border-t border-slate-200 bg-slate-50 px-5 py-24 sm:py-28">
         <div class="mx-auto max-w-6xl">
           <SectionHead
-            kicker="Harga"
+           
             title="Mulai gratis, upgrade saat proyek bertambah."
             text="Fitur dasar gratis selamanya. Pembayaran Pro lewat Google Play, langsung dari dalam aplikasi."
           />
@@ -420,13 +493,13 @@
               v-for="p in plans"
               :key="p.code"
               class="relative flex flex-col rounded-2xl border p-6"
-              :class="p.featured ? 'border-slate-950 bg-slate-950 text-white shadow-xl shadow-slate-900/20' : 'border-slate-200 bg-white'"
+              :class="p.featured ? 'border-navy bg-navy text-white shadow-xl shadow-slate-900/20' : 'border-slate-200 bg-white'"
             >
               <span
                 v-if="p.featured"
-                class="absolute -top-3 left-6 rounded-full bg-teal-400 px-2.5 py-0.5 text-[11px] font-semibold text-slate-950"
+                class="absolute -top-3 left-6 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-semibold text-navy"
               >Paling hemat</span>
-              <div class="text-sm font-semibold" :class="p.featured ? 'text-teal-300' : 'text-slate-500'">{{ p.name }}</div>
+              <div class="text-sm font-semibold" :class="p.featured ? 'text-amber-300' : 'text-slate-500'">{{ p.name }}</div>
               <div class="mt-3 flex flex-wrap items-baseline gap-x-1.5">
                 <span class="text-3xl font-bold tracking-tight">{{ p.price }}</span>
                 <span class="whitespace-nowrap text-sm" :class="p.featured ? 'text-slate-400' : 'text-slate-500'">{{ p.suffix }}</span>
@@ -434,7 +507,7 @@
               <p class="mt-3 text-sm" :class="p.featured ? 'text-slate-300' : 'text-slate-600'">{{ p.description }}</p>
               <ul class="mt-6 flex-1 space-y-2.5">
                 <li v-for="f in p.features" :key="f" class="flex gap-2.5 text-sm" :class="p.featured ? 'text-slate-200' : 'text-slate-700'">
-                  <svg v-bind="svg" class="mt-0.5 h-4 w-4 shrink-0" :class="p.featured ? 'text-teal-300' : 'text-teal-600'"><path :d="icon.check" /></svg>
+                  <svg v-bind="svg" class="mt-0.5 h-4 w-4 shrink-0" :class="p.featured ? 'text-amber-300' : 'text-orange-600'"><path :d="icon.check" /></svg>
                   {{ f }}
                 </li>
               </ul>
@@ -443,7 +516,7 @@
                 target="_blank"
                 rel="noopener"
                 class="mt-7 rounded-xl px-4 py-2.5 text-center text-sm font-semibold transition"
-                :class="p.featured ? 'bg-white text-slate-950 hover:bg-teal-50' : 'bg-slate-100 text-slate-900 hover:bg-slate-200'"
+                :class="p.featured ? 'bg-white text-navy hover:bg-orange-50' : 'bg-slate-100 text-slate-900 hover:bg-slate-200'"
               >{{ p.isFree ? 'Unduh gratis' : 'Pilih di aplikasi' }}</a>
             </div>
           </div>
@@ -465,12 +538,16 @@
 
       <!-- ================= CTA ================= -->
       <section class="px-5 py-24">
-        <div class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-16 text-center text-white sm:px-12">
-          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(45,212,191,0.25),transparent_60%)]"></div>
+        <div class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-navy px-6 py-16 text-center text-white sm:px-12">
+          <svg viewBox="0 0 200 200" class="pointer-events-none absolute -right-px -top-px w-24 text-coral sm:w-40" aria-hidden="true">
+            <path fill="currentColor" d="M200 0v112c-34 4-52-14-60-40-8-28-34-26-58-34C60 30 50 16 52 0Z" />
+          </svg>
+          <svg viewBox="0 0 200 200" class="pointer-events-none absolute -bottom-px -left-px w-20 rotate-180 text-coral sm:w-32" aria-hidden="true">
+            <path fill="currentColor" d="M200 0v112c-34 4-52-14-60-40-8-28-34-26-58-34C60 30 50 16 52 0Z" />
+          </svg>
           <div class="relative">
-            <div class="text-xs font-medium uppercase tracking-widest text-teal-300">Coba sekarang</div>
-            <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Sebelum keluar duit,<br /> hitung dulu pakai Sketyuk.
+            <h2 class="text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Sebelum keluar duit,<br class="hidden sm:block" /> hitung dulu pakai SketYuk!
             </h2>
             <p class="mx-auto mt-4 max-w-xl text-slate-400">
               Gratis diunduh. Coba ukur kamarmu sendiri, dan lihat hasilnya dalam beberapa menit.
@@ -480,20 +557,21 @@
                 :href="playStoreUrl"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-teal-50"
+                class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-navy hover:bg-orange-50"
               >
                 Unduh di Google Play
-                <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowRight" /></svg>
               </a>
               <a
-                v-if="contactEmail"
-                :href="`mailto:${contactEmail}`"
-                class="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-medium text-white hover:bg-white/5"
+                :href="webAppUrl"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
               >
-                <svg v-bind="svg" class="h-4 w-4"><path :d="icon.chat" /></svg>
-                Tanya lewat email
+                <svg v-bind="svg" class="h-4 w-4"><path :d="icon.pencil" /></svg>
+                Gambar di web
               </a>
             </div>
+            <p v-if="contactEmail" class="mt-6 text-sm text-slate-300">
+              Ada pertanyaan? <a :href="`mailto:${contactEmail}`" class="font-medium text-white underline underline-offset-4">Tanya lewat email</a>
+            </p>
           </div>
         </div>
       </section>
@@ -501,7 +579,7 @@
       <!-- ================= FAQ ================= -->
       <section id="tanya" class="scroll-mt-24 px-5 pb-28">
         <div class="mx-auto max-w-3xl">
-          <SectionHead kicker="Tanya jawab" title="Yang sering ditanyakan." center />
+          <SectionHead title="Yang sering ditanyakan." center />
           <div class="mt-12 divide-y divide-slate-200 border-y border-slate-200">
             <details v-for="q in faqs" :key="q.q" class="faq group py-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-medium text-slate-900">
@@ -522,32 +600,33 @@
       <div class="mx-auto grid max-w-6xl gap-10 sm:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <div class="flex items-center gap-2.5">
-            <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-950 text-sm font-extrabold text-teal-400">S</span>
-            <span class="font-semibold">Sketyuk</span>
+            <img src="../../../images/sketyuk-logo.png" alt="" width="36" height="36" class="h-9 w-9" />
+            <span class="text-lg font-bold tracking-tight text-navy">SketYuk!</span>
           </div>
           <p class="mt-3 max-w-xs text-sm text-slate-500">
             Ukur ruangan dan hitung biaya renovasi dari HP. Untuk pemilik rumah, tukang, sampai kontraktor.
           </p>
         </div>
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Produk</div>
+          <div class="font-semibold text-navy">Produk</div>
           <ul class="mt-4 space-y-2.5 text-sm">
-            <li v-for="item in nav" :key="item.href"><a :href="item.href" class="text-slate-600 hover:text-slate-950">{{ item.label }}</a></li>
+            <li><a :href="webAppUrl" class="text-slate-600 hover:text-navy">Gambar di web</a></li>
+            <li><a :href="playStoreUrl" target="_blank" rel="noopener" class="text-slate-600 hover:text-navy">Google Play</a></li>
+            <li v-for="item in nav" :key="item.href"><a :href="item.href" class="text-slate-600 hover:text-navy">{{ item.label }}</a></li>
           </ul>
         </div>
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Kontak</div>
+          <div class="font-semibold text-navy">Bantuan</div>
           <ul class="mt-4 space-y-2.5 text-sm">
-            <li><a :href="playStoreUrl" target="_blank" rel="noopener" class="text-slate-600 hover:text-slate-950">Google Play</a></li>
-            <li v-if="contactEmail"><a :href="`mailto:${contactEmail}`" class="text-slate-600 hover:text-slate-950">Email bantuan</a></li>
-            <li><Link :href="route('privacy')" class="text-slate-600 hover:text-slate-950">Kebijakan Privasi</Link></li>
-            <li><Link :href="route('terms')" class="text-slate-600 hover:text-slate-950">Syarat &amp; Ketentuan</Link></li>
-            <li><Link :href="route('account-deletion')" class="text-slate-600 hover:text-slate-950">Hapus akun</Link></li>
+            <li v-if="contactEmail"><a :href="`mailto:${contactEmail}`" class="text-slate-600 hover:text-navy">Email bantuan</a></li>
+            <li><Link :href="route('privacy')" class="text-slate-600 hover:text-navy">Kebijakan Privasi</Link></li>
+            <li><Link :href="route('terms')" class="text-slate-600 hover:text-navy">Syarat &amp; Ketentuan</Link></li>
+            <li><Link :href="route('account-deletion')" class="text-slate-600 hover:text-navy">Hapus akun</Link></li>
           </ul>
         </div>
       </div>
-      <div class="mx-auto mt-12 max-w-6xl border-t border-slate-100 pt-6 text-xs text-slate-400">
-        © {{ year }} Sketyuk. Semua hak dilindungi.
+      <div class="mx-auto mt-12 max-w-6xl border-t border-slate-100 pt-6 text-xs text-slate-500">
+        © {{ year }} SketYuk! Semua hak dilindungi.
       </div>
     </footer>
   </div>
@@ -563,21 +642,20 @@ const props = defineProps({
   contactEmail: { type: String, default: null },
 });
 
-/* Section heading: kicker line, title, optional lead. */
+/* Section heading: title and optional lead. */
 const SectionHead = defineComponent({
-  props: { kicker: String, title: String, text: String, center: Boolean },
+  props: { title: String, text: String, center: Boolean },
   setup(p) {
     return () =>
       h("div", { class: ["max-w-2xl", p.center ? "mx-auto text-center" : ""] }, [
-        h("div", { class: ["flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-teal-700", p.center ? "justify-center" : ""] }, [
-          h("span", { class: "h-px w-6 bg-teal-600/50" }),
-          p.kicker,
-        ]),
-        h("h2", { class: "mt-4 text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl" }, p.title),
+        h("h2", { class: "text-3xl font-semibold leading-tight tracking-tight text-navy text-balance sm:text-4xl" }, p.title),
         p.text ? h("p", { class: "mt-4 text-slate-600" }, p.text) : null,
       ]);
   },
 });
+
+/* The Flutter web app in public/gambar: not an Inertia page, so plain links only. */
+const webAppUrl = "/gambar/";
 
 const menuOpen = ref(false);
 const year = new Date().getFullYear();
@@ -626,6 +704,20 @@ const highlights = [
   { title: "Nggak perlu jago gambar", text: "Denah jadi sendiri dari ukuranmu" },
   { title: "Tahu belanjaan dulu", text: "Sebelum berangkat ke toko bangunan" },
   { title: "Jalan tanpa sinyal", text: "Bisa dipakai di mana saja" },
+];
+
+/* 54 m2 + 5% waste, 1.44 m2 per box = 40 boxes. */
+const heroResult = [
+  { k: "Luas lantai", v: "54 m²" },
+  { k: "Keramik", v: "40 dus" },
+  { k: "Perkiraan", v: "Rp 6,4 jt" },
+];
+
+const webPoints = [
+  { title: "Akun yang sama", text: "Proyek yang sudah tersimpan di akunmu langsung muncul." },
+  { title: "Tersambung ke HP", text: "Perubahan di komputer ikut masuk ke HP, begitu juga sebaliknya." },
+  { title: "Mouse dan keyboard", text: "Geser, perbesar, dan ketik ukuran lebih cepat." },
+  { title: "Belum punya akun?", text: "Daftar dulu lewat aplikasi di HP, gratis." },
 ];
 
 /* ---------- How it works: steps + auto-advancing phone screens ---------- */
@@ -750,6 +842,10 @@ const faqs = [
     a: "Bisa banget. Kamu cukup masukkan ukuran ruangan dan pilih pekerjaannya, misalnya pasang keramik atau ngecat. Sisanya dihitung otomatis.",
   },
   {
+    q: "Bisa dipakai di laptop?",
+    a: "Bisa. Buka Gambar di web, lalu masuk dengan akun yang kamu pakai di aplikasi. Akun baru tetap dibuat lewat aplikasi di HP. Ukur pakai kamera juga hanya ada di HP.",
+  },
+  {
     q: "Harus punya alat ukur khusus?",
     a: "Nggak. Meteran biasa sudah cukup, atau ukur lewat kamera HP. Kalau punya laser meter, angkanya bisa di-scan langsung, gratis.",
   },
@@ -763,7 +859,7 @@ const faqs = [
   },
   {
     q: "Apakah tersedia untuk iPhone?",
-    a: "Saat ini Sketyuk tersedia untuk Android melalui Google Play.",
+    a: "Saat ini SketYuk! tersedia untuk Android melalui Google Play.",
   },
 ];
 
@@ -811,20 +907,12 @@ const addons = computed(() =>
 .landing {
   font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
 }
-.hero-grid {
-  background-color: #f8fafc;
+.dims path[pathLength] {
+  stroke-dasharray: 1;
+  animation: draw 0.9s ease-out both;
 }
-.hero-grid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
 }
 .screen {
   animation: screen-in 0.35s ease-out;
@@ -844,6 +932,6 @@ const addons = computed(() =>
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen, .scanline { animation: none; }
+  .screen, .scanline, .dims path[pathLength] { animation: none; }
 }
 </style>

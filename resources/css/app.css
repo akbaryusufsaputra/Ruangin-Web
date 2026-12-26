@@ -58,6 +58,11 @@
   --color-primary-tint: #fce7ef;
   --color-primary-wash: #fdf4f7;
 
+  /* From the SketYuk! logo, for the public pages. */
+  --color-navy: #0b1f47;
+  --color-navy-light: #16305f;
+  --color-coral: #fb846d;
+
   /* Teal — success, live state, chart series. */
   --color-accent: #0d9488;
   --color-accent-dark: #0f766e;

@@ -1,11 +1,18 @@
 {
+  "resources/images/sketyuk-logo.png": {
+    "file": "assets/sketyuk-logo-DbWCfwsh.png",
+    "src": "resources/images/sketyuk-logo.png"
+  },
   "resources/js/app.js": {
-    "file": "assets/app-flweed_m.js",
+    "file": "assets/app-7_GFQfAT.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-COFR1sjc.css"
+      "assets/app-DvQ-dMA4.css"
+    ],
+    "assets": [
+      "assets/sketyuk-logo-DbWCfwsh.png"
     ]
   }
 }

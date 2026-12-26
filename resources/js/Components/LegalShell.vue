@@ -3,7 +3,7 @@
     <header class="border-b border-slate-200 bg-white">
       <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-4">
         <Link :href="route('landing')" class="flex items-center gap-2.5">
-          <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-950 text-sm font-extrabold text-teal-400">S</span>
+          <img src="../../images/sketyuk-logo.png" alt="" width="32" height="32" class="h-8 w-8" />
           <span class="font-semibold text-slate-950">SketYuk!</span>
         </Link>
         <slot name="actions" />
