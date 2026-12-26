@@ -17,10 +17,10 @@ class HandleInertiaRequests extends Middleware
         return array_merge(parent::share($request), [
             /* Admin sidebar; public pages (no signed-in user) get none, so they do not reveal the panel. */
             'mainMenu' => fn () => $request->user() ? prepare_main_menu() : [],
-            /* Read by SiteLogo.vue; no logo_url, so it draws med-expo's initial tile + name. */
+            /* short_name: SiteLogo.vue. */
             'site' => fn () => [
-                'name' => $request->user() ? 'Sketyuk Control Panel' : 'SketYuk!',
-                'short_name' => 'Sketyuk',
+                'name' => $request->user() ? 'SketYuk! Control Panel' : 'SketYuk!',
+                'short_name' => 'SketYuk!',
             ],
             'currentRoute' => Route::currentRouteName(),
             'homeRoute' => fn () => $request->user() ? home_for($request->user()) : null,

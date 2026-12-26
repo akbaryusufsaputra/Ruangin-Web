@@ -10,7 +10,7 @@
       <header class="page-header">
         <div class="min-w-0">
           <div class="flex items-center gap-3 flex-wrap">
-            <h1 class="page-header__title">Sketyuk Control Panel</h1>
+            <h1 class="page-header__title">SketYuk! Control Panel</h1>
             <span class="status-pill">Live</span>
           </div>
           <p class="page-header__subtitle">Ringkasan pengguna, paket, proyek, dan pricebook</p>

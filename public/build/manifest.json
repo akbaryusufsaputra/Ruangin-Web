@@ -4,12 +4,12 @@
     "src": "resources/images/sketyuk-logo.png"
   },
   "resources/js/app.js": {
-    "file": "assets/app-7_GFQfAT.js",
+    "file": "assets/app-DGgTqBvF.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-DvQ-dMA4.css"
+      "assets/app-F00AUZzM.css"
     ],
     "assets": [
       "assets/sketyuk-logo-DbWCfwsh.png"
