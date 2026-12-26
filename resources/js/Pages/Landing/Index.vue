@@ -175,14 +175,14 @@
               Cukup ukur,<br class="hidden sm:block" /> sisanya biar SketYuk! yang hitung.
             </h2>
             <p class="mt-4 text-slate-400">
-              Nggak perlu rumus, nggak perlu gambar. Masukkan ukuran ruangan, dan kamu langsung tahu harus belanja
-              apa saja dan kira-kira habis berapa.
+              Empat langkah dari ukur ruangan sampai daftar belanja. Nggak perlu rumus, dan semuanya jalan tanpa
+              internet.
             </p>
           </div>
 
-          <div class="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+          <div class="mt-14 grid items-start gap-12 lg:grid-cols-[1.15fr_1fr]">
             <!-- Steps -->
-            <ol class="space-y-3" @mouseenter="pause = true" @mouseleave="pause = false">
+            <ol class="space-y-3">
               <li v-for="(s, i) in steps" :key="s.title">
                 <button
                   type="button"
@@ -190,7 +190,7 @@
                   :class="active === i
                     ? 'border-amber-400/60 bg-white/[0.06]'
                     : 'border-white/5 hover:border-white/15 hover:bg-white/[0.03]'"
-                  :aria-pressed="active === i"
+                  :aria-expanded="active === i"
                   @click="active = i"
                 >
                   <span
@@ -200,12 +200,14 @@
                   <span class="min-w-0">
                     <span class="block font-semibold">{{ s.title }}</span>
                     <span class="mt-1 block text-sm text-slate-400">{{ s.text }}</span>
-                    <span v-if="active === i" class="mt-3 flex flex-wrap gap-2">
-                      <span
-                        v-for="t in s.tags"
-                        :key="t"
-                        class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-slate-300"
-                      >{{ t }}</span>
+                    <span v-if="active === i" class="mt-4 block space-y-2 border-t border-white/10 pt-4">
+                      <span v-for="pt in s.points" :key="pt.t" class="flex items-start gap-2.5 text-sm text-slate-300">
+                        <svg v-bind="svg" class="mt-0.5 h-4 w-4 shrink-0 text-amber-300"><path :d="icon.check" /></svg>
+                        <span>
+                          {{ pt.t }}
+                          <span v-if="pt.pro" class="ml-1 rounded bg-amber-400 px-1.5 py-0.5 align-middle text-[10px] font-semibold text-navy">Pro</span>
+                        </span>
+                      </span>
                     </span>
                   </span>
                 </button>
@@ -213,7 +215,7 @@
             </ol>
 
             <!-- Phone mockup -->
-            <div class="relative mx-auto w-full max-w-md">
+            <div class="relative mx-auto w-full max-w-md lg:sticky lg:top-24">
               <div class="relative mx-auto w-[290px] rounded-[2.6rem] border border-white/15 bg-slate-900 p-2.5 shadow-2xl shadow-black/50">
                 <div class="overflow-hidden rounded-[2.1rem] bg-white text-slate-900">
                   <!-- status bar -->
@@ -232,32 +234,29 @@
                   </div>
 
                   <div class="h-[360px] px-4 py-3">
-                    <!-- 1. Ukur -->
+                    <!-- 1. Buat sket -->
                     <div v-if="active === 0" class="screen">
-                      <div class="text-[11px] font-medium text-slate-500">Ukuran langsung tercatat</div>
-                      <div class="relative mt-2 overflow-hidden rounded-xl bg-slate-900 p-4">
-                        <div class="scanline absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-amber-300/40 to-transparent"></div>
-                        <div class="rounded-lg border border-lime-300/30 bg-lime-200/90 px-3 py-2 text-right font-mono text-2xl font-semibold tracking-wider text-slate-900">
-                          4.215<span class="ml-1 text-sm">m</span>
-                        </div>
-                        <div class="mt-2 flex justify-between text-[10px] text-slate-400">
-                          <span>Terbaca otomatis</span><span class="text-amber-300">✓ 99%</span>
+                      <div class="text-sm font-semibold">Sket Baru</div>
+                      <div class="mt-2 rounded-xl bg-slate-50 p-3">
+                        <div class="text-xs font-semibold">Mau dipandu?</div>
+                        <div class="mt-2 grid grid-cols-2 gap-2 text-center text-[11px] font-semibold">
+                          <span class="rounded-lg bg-orange-700 py-2 text-white">Ya, pandu</span>
+                          <span class="rounded-lg border border-slate-200 bg-white py-2">Gambar sendiri</span>
                         </div>
                       </div>
-                      <div class="mt-3 space-y-1.5">
-                        <div v-for="w in walls" :key="w.k" class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs">
-                          <span class="text-slate-500">{{ w.k }}</span>
-                          <span class="font-semibold tabular-nums" :class="w.new ? 'text-orange-700' : ''">{{ w.v }}</span>
+                      <div class="mt-4 text-[11px] font-medium text-slate-500">Mulai dari Template</div>
+                      <div class="mt-2 grid grid-cols-2 gap-2">
+                        <div v-for="t in templates" :key="t.n" class="rounded-xl border border-slate-100 p-2 text-center">
+                          <svg viewBox="0 0 60 40" class="mx-auto h-14" fill="#fff7ed" stroke="#0B1F47" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path :d="t.d" /></svg>
+                          <div class="mt-1 text-[11px] font-medium">{{ t.n }}</div>
                         </div>
                       </div>
                     </div>
 
-                    <!-- 2. Denah -->
+                    <!-- 2. Sesuaikan ukuran -->
                     <div v-else-if="active === 1" class="screen">
                       <div class="flex gap-1 rounded-lg bg-slate-100 p-0.5 text-[10px] font-semibold">
-                        <span class="flex-1 rounded-md bg-white py-1 text-center shadow-sm">Denah 2D</span>
-                        <span class="flex-1 py-1 text-center text-slate-500">3D</span>
-                        <span class="flex-1 py-1 text-center text-slate-500">Lantai 2</span>
+                        <span v-for="t in phoneTabs" :key="t" class="flex-1 rounded-md py-1 text-center" :class="t === 'Denah' ? 'bg-white shadow-sm' : 'text-slate-500'">{{ t }}</span>
                       </div>
                       <svg viewBox="0 0 240 230" class="mt-3 w-full">
                         <defs>
@@ -288,17 +287,47 @@
                         </g>
                         <text x="70" y="8" font-size="7" text-anchor="middle" fill="#c2410c">4,00 m</text>
                       </svg>
-                      <div class="mt-2 grid grid-cols-2 gap-2 text-[11px]">
-                        <div class="rounded-lg bg-slate-50 px-3 py-2"><div class="text-slate-400">Luas lantai</div><div class="font-semibold">54,2 m²</div></div>
-                        <div class="rounded-lg bg-slate-50 px-3 py-2"><div class="text-slate-400">Luas dinding</div><div class="font-semibold">96,8 m²</div></div>
+                      <div class="mt-1 flex items-center justify-between rounded-lg border border-orange-600 px-3 py-2 text-xs">
+                        <span class="text-slate-500">Panjang dinding</span>
+                        <span class="font-semibold tabular-nums">4,00 m</span>
                       </div>
                     </div>
 
-                    <!-- 3. Hitung -->
+                    <!-- 3. Lihat hasilnya -->
                     <div v-else-if="active === 2" class="screen">
-                      <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-medium text-slate-500">Yang perlu dibeli</span>
-                        <span class="rounded-md bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-700">Kualitas standar</span>
+                      <div class="flex gap-1 rounded-lg bg-slate-100 p-0.5 text-[10px] font-semibold">
+                        <span v-for="t in phoneTabs" :key="t" class="flex-1 rounded-md py-1 text-center" :class="t === '3D' ? 'bg-white shadow-sm' : 'text-slate-500'">{{ t }}</span>
+                      </div>
+                      <svg viewBox="0 0 240 216" class="mt-3 w-full" aria-hidden="true">
+                        <polygon points="120,108 215,158 120,208 25,158" fill="#f7ead9" />
+                        <path d="M135.8 116.3L40.8 166.3M104.2 116.3L199.2 166.3M151.7 124.7L56.7 174.7M88.3 124.7L183.3 174.7M167.5 133L72.5 183M72.5 133L167.5 183M183.3 141.3L88.3 191.3M56.7 141.3L151.7 191.3M199.2 149.7L104.2 199.7M40.8 149.7L135.8 199.7" stroke="#e3c9a8" stroke-width="0.8" />
+                        <polygon points="120,108 25,158 25,86 120,36" fill="#dbe4f3" />
+                        <polygon points="120,108 215,158 215,86 120,36" fill="#fb846d" stroke="#ea580c" stroke-width="2.5" stroke-linejoin="round" />
+                        <polygon points="89.6,100 53.5,119 53.5,87 89.6,68" fill="#8ecbf5" stroke="#fff" stroke-width="2.5" />
+                        <polygon points="180.8,140 201.7,151 201.7,97 180.8,86" fill="#7c4a1e" stroke="#fff" stroke-width="2" />
+                        <polygon points="120,105 158,125 101,155 63,135" fill="#ffffff" />
+                        <polygon points="158,125 101,155 101,170 158,140" fill="#c4d0e4" />
+                        <polygon points="63,135 101,155 101,170 63,150" fill="#dfe6f2" />
+                        <polygon points="120,104 158,124 142.8,132 104.8,112" fill="#16305f" />
+                      </svg>
+                      <div class="mt-2 rounded-xl bg-slate-50 p-3">
+                        <div class="text-[11px] font-medium text-slate-500">Cat dinding</div>
+                        <div class="mt-2 flex gap-2.5">
+                          <span
+                            v-for="(c, i) in paints"
+                            :key="c"
+                            class="h-7 w-7 rounded-full ring-1 ring-slate-200"
+                            :class="i === 0 ? 'outline-2 outline-offset-2 outline-orange-600' : ''"
+                            :style="{ backgroundColor: c }"
+                          ></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 4. Hitung dan bagikan -->
+                    <div v-else class="screen">
+                      <div class="flex gap-1 rounded-lg bg-slate-100 p-0.5 text-[10px] font-semibold">
+                        <span v-for="t in phoneTabs" :key="t" class="flex-1 rounded-md py-1 text-center" :class="t === 'Material' ? 'bg-white shadow-sm' : 'text-slate-500'">{{ t }}</span>
                       </div>
                       <div class="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-100">
                         <div v-for="m in materials" :key="m.n" class="flex items-center justify-between px-3 py-2 text-xs">
@@ -309,26 +338,11 @@
                           <div class="font-semibold tabular-nums">{{ m.p }}</div>
                         </div>
                       </div>
-                      <div class="mt-3 rounded-xl bg-navy px-3 py-2.5 text-white">
+                      <div class="mt-2 rounded-xl bg-navy px-3 py-2 text-white">
                         <div class="flex justify-between text-[10px] text-slate-400"><span>Perkiraan total</span><span>bahan + ongkos tukang</span></div>
-                        <div class="mt-0.5 text-lg font-semibold tabular-nums">Rp 27.500.000</div>
+                        <div class="text-base font-semibold tabular-nums">Rp 27.500.000</div>
                       </div>
-                    </div>
-
-                    <!-- 4. Kirim -->
-                    <div v-else class="screen">
-                      <div class="text-[11px] font-medium text-slate-500">Bagikan ke tukang &amp; keluarga</div>
-                      <div class="mt-2 space-y-2">
-                        <div v-for="f in files" :key="f.n" class="flex items-center gap-3 rounded-xl border border-slate-100 px-3 py-2.5">
-                          <span class="grid h-8 w-8 place-items-center rounded-lg text-[9px] font-bold" :class="f.c">{{ f.ext }}</span>
-                          <div class="min-w-0 flex-1">
-                            <div class="truncate text-xs font-medium">{{ f.n }}</div>
-                            <div class="text-[10px] text-slate-400">{{ f.d }}</div>
-                          </div>
-                          <svg v-bind="svg" class="h-4 w-4 text-orange-600"><path :d="icon.check" /></svg>
-                        </div>
-                      </div>
-                      <div class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-2.5 text-xs font-semibold text-white">
+                      <div class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-700 py-2 text-xs font-semibold text-white">
                         <svg v-bind="svg" class="h-4 w-4"><path :d="icon.chat" /></svg>
                         Kirim lewat WhatsApp
                       </div>
@@ -456,17 +470,25 @@
             </p>
           </div>
 
-          <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-            <div v-for="f in proFeatures" :key="f.title" class="bg-navy p-7 transition hover:bg-navy-light">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-amber-300 ring-1 ring-white/15">
-                <svg v-bind="svg" class="h-5 w-5"><path :d="icon[f.icon]" /></svg>
-              </span>
-              <h3 class="mt-5 font-semibold">{{ f.title }}</h3>
-              <p class="mt-2 text-sm text-slate-400">{{ f.text }}</p>
+          <div class="mt-14">
+            <div v-for="g in proGroups" :key="g.title" class="grid gap-x-12 gap-y-7 border-t border-white/15 py-10 lg:grid-cols-[15rem_1fr]">
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight text-amber-300">{{ g.title }}</h3>
+                <p class="mt-2 text-sm text-slate-400">{{ g.text }}</p>
+              </div>
+              <dl class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+                <div v-for="f in g.items" :key="f.t">
+                  <dt class="font-semibold">
+                    {{ f.t }}
+                    <span v-if="f.baru" class="ml-1 rounded bg-coral px-1.5 py-0.5 align-middle text-[10px] font-semibold text-navy">Baru</span>
+                  </dt>
+                  <dd class="mt-1.5 text-sm text-slate-400">{{ f.d }}</dd>
+                </div>
+              </dl>
             </div>
           </div>
 
-          <div class="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <div class="flex flex-col items-start gap-3 border-t border-white/15 pt-10 sm:flex-row sm:items-center">
             <a
               href="#harga"
               class="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-semibold text-navy transition hover:bg-amber-300"
@@ -474,7 +496,7 @@
               Lihat paket Pro
               <svg v-bind="svg" class="h-4 w-4"><path :d="icon.arrowDown" /></svg>
             </a>
-            <span class="text-sm text-slate-500">Mulai dari gratis, upgrade kapan saja dari dalam aplikasi.</span>
+            <span class="text-sm text-slate-400">Mulai dari gratis, upgrade kapan saja dari dalam aplikasi.</span>
           </div>
         </div>
       </section>
@@ -678,14 +700,10 @@ const icon = {
   arrowRight: "M5 12h14M12 5l7 7-7 7",
   arrowDown: "M12 5v14M19 12l-7 7-7-7",
   chat: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z",
-  scan: "M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10",
   camera: "M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3ZM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
-  layers: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83ZM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
   calculator: "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01",
   tag: "M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42zM7.5 7.5h.01",
   hardhat: "M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1zM10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5M4 15v-3a6 6 0 0 1 6-6M14 6a6 6 0 0 1 6 6v3",
-  file: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8",
-  cube: "M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.3 7 12 12l8.7-5M12 22V12",
   checklist: "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
   home: "m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",
   pencil: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z",
@@ -721,67 +739,76 @@ const webPoints = [
 ];
 
 /* ---------- How it works: steps + auto-advancing phone screens ---------- */
+/* Follows "Cara pakai" in the app (howToStep* in app_id.arb). */
 const steps = [
   {
-    title: "Ukur ruangannya",
-    text: "Pakai meteran biasa lalu ketik angkanya, atau ukur langsung lewat kamera HP.",
-    tags: ["Meteran biasa", "Kamera HP"],
+    title: "Buat sket",
+    text: "Ketuk Sket Baru, lalu pilih template atau gambar sendiri dari nol. Baru pertama kali? Pilih dipandu, nanti dituntun langkah demi langkah.",
+    points: [
+      { t: "Template kamar, rumah, dan kos siap pakai" },
+      { t: "Gambar dinding cukup diseret, otomatis nempel ke dinding lain" },
+      { t: "Satu proyek bisa berisi beberapa sket" },
+      { t: "Jiplak denah dari foto, kamera, atau PDF", pro: true },
+    ],
   },
   {
-    title: "Denah jadi sendiri",
-    text: "Dari ukuranmu, gambar ruangan langsung muncul lengkap dengan luas lantai dan dindingnya.",
-    tags: ["Gambar otomatis", "Bisa dilihat 3D"],
+    title: "Sesuaikan ukuran",
+    text: "Di tab Denah, ketuk dinding untuk mengisi ukurannya. Lalu tambahkan pintu dan jendela.",
+    points: [
+      { t: "Ketik angkanya, ucapkan, atau foto layar meteran laser" },
+      { t: "16 jenis pintu, jendela, dan bouven, tinggal seret ke dinding" },
+      { t: "Lengkapi dengan kolom, tangga, atap, kanopi, dan titik listrik" },
+      { t: "Ukur lewat kamera atau meteran laser Bluetooth", pro: true },
+    ],
   },
   {
-    title: "Ketahuan belanja apa",
-    text: "Mau pasang keramik atau ngecat? Pilih saja, jumlah bahan dan perkiraan biayanya langsung keluar.",
-    tags: ["Keramik", "Cat", "Tembok", "Plafon"],
+    title: "Lihat hasilnya",
+    text: "Buka tab 3D untuk melihat bentuk ruangan dan mengganti warna atau keramik.",
+    points: [
+      { t: "Ketuk dinding atau lantai untuk ganti cat dan keramiknya" },
+      { t: "Lihat satu ruangan saja atau seluruh bangunan" },
+      { t: "Potong bangunan untuk melihat bagian dalam dan rangka atapnya" },
+      { t: "Rumah bertingkat, dari Lantai 1 sampai atap", pro: true },
+    ],
   },
   {
-    title: "Kirim ke tukang",
-    text: "Bagikan hasilnya ke tukang, keluarga, atau toko bangunan lewat WhatsApp.",
-    tags: ["WhatsApp", "Daftar belanja"],
+    title: "Hitung dan bagikan",
+    text: "Tab Material menghitung kebutuhan belanja dan biayanya. Tab Ekspor membuat file untuk dibagikan.",
+    points: [
+      { t: "Jumlah keramik, bata, semen, cat, dan plafon, per ruangan atau gabungan" },
+      { t: "Biaya memakai standar AHSP nasional atau DKI Jakarta 2026" },
+      { t: "Keranjang belanja, lengkap dengan jumlah yang belum dibeli" },
+      { t: "Kirim daftar bahan lewat WhatsApp, atau buat PDF laporan survei" },
+      { t: "Excel, PDF penawaran, dan gambar kerja AutoCAD", pro: true },
+    ],
   },
 ];
 
 const active = ref(0);
-const pause = ref(false);
-let timer = null;
 onMounted(() => {
   document.documentElement.style.scrollBehavior = "smooth";
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-  timer = setInterval(() => {
-    if (!pause.value) active.value = (active.value + 1) % steps.length;
-  }, 4500);
 });
 onBeforeUnmount(() => {
-  clearInterval(timer);
   document.documentElement.style.scrollBehavior = "";
 });
 
-const walls = [
-  { k: "Sisi A — R. Tamu", v: "4,000 m" },
-  { k: "Sisi B — R. Tamu", v: "3,500 m" },
-  { k: "Sisi C — K. Tidur", v: "4,215 m", new: true },
-  { k: "Tinggi plafon", v: "3,000 m" },
+/* Phone mockup */
+const phoneTabs = ["Denah", "3D", "Material", "Ekspor"];
+const templates = [
+  { n: "Persegi", d: "M12 6h36v28H12z" },
+  { n: "Bentuk L", d: "M12 6h18v13h18v15H12z" },
 ];
+const paints = ["#fb846d", "#f7ead9", "#dbe4f3", "#cfe3d1", "#ffffff"];
 
 const materials = [
   { n: "Keramik 60×60", q: "54,2 m² · 40 dus", p: "Rp 6,4 jt" },
   { n: "Bata ringan 10 cm", q: "96,8 m² · 805 buah", p: "Rp 6,8 jt" },
-  { n: "Mortar perekat 40 kg", q: "24 sak", p: "Rp 2,0 jt" },
   { n: "Cat tembok interior", q: "193 m² · 6 pail", p: "Rp 3,9 jt" },
-];
-
-const files = [
-  { n: "Rincian_Biaya_Renovasi.xlsx", d: "Buka di Excel atau Google Sheets", ext: "XLS", c: "bg-emerald-50 text-emerald-700" },
-  { n: "Ringkasan_Renovasi.pdf", d: "Gampang dibaca di HP", ext: "PDF", c: "bg-rose-50 text-rose-700" },
-  { n: "Daftar belanja", d: "Centang saat sudah dibeli", ext: "✓", c: "bg-amber-50 text-amber-700" },
 ];
 
 /* ---------- Features (everyday language), comparison, personas, FAQ ---------- */
 const features = [
-  { icon: "camera", title: "Ukur pakai HP", text: "Nggak punya meteran panjang? Ukur ruangan langsung lewat kamera HP." },
+  { icon: "camera", title: "Ukur pakai HP", badge: "Pro", text: "Nggak punya meteran panjang? Ukur ruangan langsung lewat kamera HP." },
   { icon: "pencil", title: "Denah jadi sendiri", text: "Nggak perlu bisa menggambar. Masukkan ukuran, gambar ruangannya muncul sendiri." },
   { icon: "calculator", title: "Hitung bahan otomatis", text: "Butuh berapa dus keramik atau berapa kaleng cat? Langsung ketahuan, nggak perlu rumus." },
   { icon: "tag", title: "Perkiraan biaya", text: "Lihat kira-kira habis berapa, termasuk ongkos tukang, sebelum mulai kerja." },
@@ -820,16 +847,68 @@ const personas = [
 ];
 
 /* ---------- Pro section: the technical depth, kept for those who need it ---------- */
-const proFeatures = [
-  { icon: "scan", title: "Scan angka laser meter", text: "Arahkan kamera ke layar laser meter, angkanya otomatis masuk. Gratis untuk semua." },
-  { icon: "camera", title: "Kamera ukur & AR", text: "Ukur dari foto dengan kalibrasi skala, atau telusuri lantai langsung lewat kamera AR." },
-  { icon: "layers", title: "Multi-lantai & 3D", text: "Bangunan bertingkat dalam satu proyek, lengkap dengan tampilan 3D." },
-  { icon: "calculator", title: "22 sub-pekerjaan", text: "Dinding, plester, acian, lantai, plafon, cat, dan lainnya dengan koefisien siap pakai." },
-  { icon: "tag", title: "Pricebook & skenario", text: "Simpan harga toko langgananmu, bandingkan opsi ekonomis, standar, dan premium." },
-  { icon: "hardhat", title: "Upah tukang (HOK)", text: "Hitung hari orang kerja dan upah per pekerjaan secara terukur." },
-  { icon: "file", title: "Penawaran (SPH) ber-logo", text: "PDF penawaran atas nama dan logo usahamu, margin keuntungan terhitung otomatis." },
-  { icon: "cube", title: "Export Excel, CAD & 3D", text: "RAB Excel 4-sheet dengan rumus aktif, denah AutoCAD (.dxf), dan model SketchUp (.obj)." },
-  { icon: "checklist", title: "Kontrol budget & sinkron", text: "Pantau sisa anggaran per proyek, data tersinkron aman ke cloud." },
+/* Follows AppFeature in the app (entitlement_service.dart). */
+const proGroups = [
+  {
+    title: "Survei di lokasi",
+    text: "Ukur lebih cepat tanpa bolak-balik mencatat.",
+    items: [
+      { t: "Ukur pakai kamera & AR", d: "Tiga cara: jalan keliling ruangan sambil menandai tiap pojok, berdiri di tengah lalu bidik pojoknya, atau foto dinding satu per satu." },
+      { t: "Meteran laser Bluetooth", d: "Tembak dinding, angkanya langsung terisi di denah tanpa ketik ulang. Mendukung beberapa model Leica, Bosch, dan FNIRSI." },
+      { t: "Jiplak denah", d: "Pakai foto denah, coretan kertas, atau PDF sebagai alas, lalu gambar di atasnya dengan skala yang pas." },
+      { t: "Foto survei dan catatan", d: "Beri garis ukuran, catatan, dan coretan di foto Before, Progress, dan After." },
+    ],
+  },
+  {
+    title: "Gambar bangunan",
+    text: "Untuk rumah utuh, bukan cuma satu kamar.",
+    items: [
+      { t: "Rumah bertingkat", d: "Lantai 1, Lantai 2, sampai atap dalam satu sket, lengkap dengan tampilan 3D dan total belanjanya." },
+      { t: "Sket dan ruangan tanpa batas", d: "Versi gratis dibatasi 2 sket dan 2 ruangan per sket. Di Pro tidak ada batasnya." },
+      { t: "Isi otomatis titik listrik", d: "Lampu, saklar, dan stop kontak diusulkan sesuai fungsi ruangan. Geser dulu kalau belum pas, baru pasang." },
+      { t: "Template dan duplikat sket", d: "Salin sket atau lantai sekali ketuk, dan simpan denah yang sering dipakai sebagai template sendiri." },
+    ],
+  },
+  {
+    title: "Hitung biaya",
+    text: "Dari satu pekerjaan sampai satu bangunan.",
+    items: [
+      { t: "Hitung Bangunan Baru", baru: true, d: "Isi ukuran bangunan, jumlah lantai, dan jumlah kamar. Biaya, bahan, dan tenaganya langsung terhitung, termasuk pilihan pondasi footplate atau batu kali." },
+      { t: "Kalkulator Cepat Pro", baru: true, d: "Hitung tanpa gambar: atap baja ringan, kanopi, plumbing, elektrikal, vinyl/SPC, cor beton, waterproofing, paving, partisi, dan WPC." },
+      { t: "Kebutuhan tenaga dan ongkos tukang", baru: true, d: "Perkiraan hari kerja per jenis tukang dari standar AHSP, plus perbandingan upah harian dan borongan." },
+      { t: "Bandingkan pilihan material", d: "Lihat biaya paket Ekonomis, Standar, dan Premium berdampingan dari ukuran ruangan yang sama." },
+      { t: "Daftar harga sendiri", d: "Simpan harga toko langgananmu dan koefisien sendiri, lalu pakai di semua proyek berikutnya." },
+      { t: "Material buatan sendiri", d: "Buat pekerjaan dan bahan dengan rumusmu sendiri, lalu pakai lagi kapan saja tanpa internet." },
+    ],
+  },
+  {
+    title: "Penawaran ke klien",
+    text: "Rapi, atas nama usahamu sendiri.",
+    items: [
+      { t: "Penawaran dan margin", d: "Tambahkan untung dan biaya jasa terpisah dari modal bahan, lalu kirim harga jualnya ke klien." },
+      { t: "PDF penawaran resmi (SPH)", d: "PDF A4 dengan kop surat, logo, denah, tabel RAB, termin pembayaran, dan tanda tangan digital." },
+      { t: "Nama usaha sendiri", d: "Tampilkan nama usaha, nomor WhatsApp, dan logomu, tanpa tulisan SketYuk! di file yang kamu kirim." },
+      { t: "WhatsApp tanpa batas", d: "Kirim rekap dan penawaran sebanyak yang kamu perlu. Versi gratis dibatasi sekali sehari." },
+    ],
+  },
+  {
+    title: "File gambar dan RAB",
+    text: "Lanjutkan di komputer atau serahkan ke tim.",
+    items: [
+      { t: "Gambar kerja AutoCAD & PDF", baru: true, d: "Lembar A3 berkop berisi denah, atap dan rangkanya, tampak, potongan, daftar kusen, titik listrik, dan tampak 3D." },
+      { t: "Model 3D SketchUp & Blender", baru: true, d: "Model berwarna lengkap dengan pintu dan jendela. Tiap bagian bangunan jadi benda sendiri, jadi mudah diedit." },
+      { t: "Excel RAB berumus", baru: true, d: "Ubah harga di Excel, totalnya ikut berubah. Filenya bisa dibuat di HP tanpa internet." },
+    ],
+  },
+  {
+    title: "Kelola proyek",
+    text: "Pantau dari mulai belanja sampai selesai.",
+    items: [
+      { t: "Rekap Proyek", d: "Gabungkan RAB, daftar belanja, dan Excel dari semua sket dalam satu proyek. Harga yang berbeda antar sket ditandai." },
+      { t: "Daftar belanja dan budget", d: "Centang yang sudah dibeli, catat harga aslinya, dan lihat apakah belanjamu hemat atau melewati anggaran." },
+      { t: "Backup dan pulihkan data", d: "Simpan semua proyek, daftar harga, foto, dan logo ke satu file .zip yang mudah dipindahkan." },
+    ],
+  },
 ];
 
 const faqs = [
@@ -847,7 +926,7 @@ const faqs = [
   },
   {
     q: "Harus punya alat ukur khusus?",
-    a: "Nggak. Meteran biasa sudah cukup, atau ukur lewat kamera HP. Kalau punya laser meter, angkanya bisa di-scan langsung, gratis.",
+    a: "Nggak. Meteran biasa sudah cukup. Kalau punya meteran laser, foto saja layarnya dan angkanya terbaca sendiri, gratis. Ukur lewat kamera HP ada di versi Pro.",
   },
   {
     q: "Seberapa akurat hitungannya?",
@@ -921,17 +1000,10 @@ const addons = computed(() =>
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
-.scanline {
-  animation: scan 1.8s ease-in-out infinite;
-}
-@keyframes scan {
-  0%, 100% { top: -10%; }
-  50% { top: 80%; }
-}
 .faq summary::-webkit-details-marker {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen, .scanline, .dims path[pathLength] { animation: none; }
+  .screen, .dims path[pathLength] { animation: none; }
 }
 </style>
