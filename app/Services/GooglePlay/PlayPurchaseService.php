@@ -32,7 +32,7 @@ class PlayPurchaseService
 
         $owner = Transaction::where('purchase_token', $token)->value('user_id');
         if ($owner && $owner !== $user->id) {
-            throw new PlayPurchaseException('Pembelian ini sudah terhubung ke akun Sketyuk lain.', 409);
+            throw new PlayPurchaseException('Pembelian ini sudah terhubung ke akun SketYuk! lain.', 409);
         }
 
         // Lifetime Founder is closed once the slots are gone. A token we already know
@@ -44,12 +44,12 @@ class PlayPurchaseService
         $purchase = $this->fetch($package, $productId, $token);
 
         if ($purchase->accountId !== null && ! hash_equals($user->playAccountId(), $purchase->accountId)) {
-            throw new PlayPurchaseException('Pembelian ini dibuat dari akun Sketyuk lain.', 403);
+            throw new PlayPurchaseException('Pembelian ini dibuat dari akun SketYuk! lain.', 403);
         }
         // A token not yet linked to this account must carry its obfuscatedExternalAccountId,
         // otherwise a leaked token could be redeemed by any account.
         if ($purchase->accountId === null && $owner === null && config('services.google_play.require_account_id', true)) {
-            throw new PlayPurchaseException('Pembelian ini tidak terikat ke akun Sketyuk. Perbarui aplikasi lalu coba lagi.', 403);
+            throw new PlayPurchaseException('Pembelian ini tidak terikat ke akun SketYuk! ini. Perbarui aplikasi lalu coba lagi.', 403);
         }
         if ($purchase->state === PlayPurchase::CANCELED) {
             throw new PlayPurchaseException('Pembelian dibatalkan atau tidak selesai di Google Play.');
