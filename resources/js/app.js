@@ -34,7 +34,7 @@ const mixins = {
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,
   progress: {
-    color: "#9B1B4A",
+    color: "#F97316",
     showSpinner: true,
   },
   resolve: (name) => {

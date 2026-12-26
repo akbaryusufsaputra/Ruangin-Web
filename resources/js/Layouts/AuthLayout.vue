@@ -5,26 +5,14 @@
       form column carries the identity instead.
     -->
     <aside
-      class="hidden lg:flex flex-col justify-between bg-primary text-white p-12 relative overflow-hidden"
+      class="hidden lg:flex flex-col justify-between bg-navy text-white p-12 relative overflow-hidden"
     >
-      <!-- Soft wash so the flat brand colour does not read as a solid block. -->
-      <div
-        class="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style="
-          background:
-            radial-gradient(
-              circle at 15% 20%,
-              rgba(255, 255, 255, 0.16) 0%,
-              transparent 55%
-            ),
-            radial-gradient(
-              circle at 85% 85%,
-              rgba(13, 148, 136, 0.28) 0%,
-              transparent 55%
-            );
-        "
-      ></div>
+      <svg viewBox="0 0 200 200" class="pointer-events-none absolute -right-px -top-px w-44 text-coral" aria-hidden="true">
+        <path fill="currentColor" d="M200 0v112c-34 4-52-14-60-40-8-28-34-26-58-34C60 30 50 16 52 0Z" />
+      </svg>
+      <svg viewBox="0 0 200 200" class="pointer-events-none absolute -bottom-px -left-px w-28 rotate-180 text-coral" aria-hidden="true">
+        <path fill="currentColor" d="M200 0v112c-34 4-52-14-60-40-8-28-34-26-58-34C60 30 50 16 52 0Z" />
+      </svg>
 
       <div class="relative flex items-center">
         <site-logo size="lg" inverse />
@@ -65,7 +53,7 @@
         </ul>
       </div>
 
-      <p class="relative text-xs text-white/50">
+      <p class="relative self-end text-xs text-white/60">
         {{ new Date().getFullYear() }} &copy; {{ $page.props.site?.name }}
       </p>
     </aside>

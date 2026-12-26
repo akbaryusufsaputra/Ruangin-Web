@@ -53,7 +53,7 @@
           v-for="room in floor.rooms"
           :key="'fill-' + room.id"
           :points="room.polygon.map((p) => p.join(',')).join(' ')"
-          fill="#fdf4f7"
+          fill="#f4f6fb"
           stroke="none"
         />
 

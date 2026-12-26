@@ -5,10 +5,10 @@ Halo **{{ $user->name }}**, paket **{{ $package->name }}** Anda akan berakhir da
 
 Setelah masa aktif berakhir, akun Anda akan otomatis kembali ke paket **Gratis (Free)**. Semua data proyek lama Anda tetap aman, namun fitur Pro akan terkunci sementara hingga diperpanjang.
 
-Perpanjang paket langsung dari aplikasi Sketyuk (pembayaran lewat Google Play). Kalau Anda berlangganan, perpanjangan berjalan otomatis.
+Perpanjang paket langsung dari aplikasi SketYuk! (pembayaran lewat Google Play). Kalau Anda berlangganan, perpanjangan berjalan otomatis.
 
 <x-mail::button :url="$renewUrl">
-Buka Sketyuk di Google Play
+Buka SketYuk! di Google Play
 </x-mail::button>
 
 Terima kasih,<br>

@@ -52,13 +52,13 @@
   --font-mono:
     "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Wine — brand colour. Logo, primary actions, active navigation. */
-  --color-primary: #9b1b4a;
-  --color-primary-dark: #7e1139;
-  --color-primary-tint: #fce7ef;
-  --color-primary-wash: #fdf4f7;
+  /* Navy from the SketYuk! logo — primary actions, active navigation. */
+  --color-primary: #16305f;
+  --color-primary-dark: #0b1f47;
+  --color-primary-tint: #e3e9f5;
+  --color-primary-wash: #f4f6fb;
 
-  /* From the SketYuk! logo, for the public pages. */
+  /* From the SketYuk! logo: public pages and the sign-in panel. */
   --color-navy: #0b1f47;
   --color-navy-light: #16305f;
   --color-coral: #fb846d;

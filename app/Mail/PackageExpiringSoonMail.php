@@ -24,7 +24,7 @@ class PackageExpiringSoonMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Pengingat: Paket {$this->package->name} Berakhir dalam {$this->daysRemaining} Hari — Sketyuk",
+            subject: "Pengingat: Paket {$this->package->name} Berakhir dalam {$this->daysRemaining} Hari — SketYuk!",
         );
     }
 

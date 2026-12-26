@@ -2,7 +2,7 @@
   <ResourceIndex
     :breadcrumbs="breadcrumbs"
     title="Installations"
-    subtitle="Perangkat yang memasang aplikasi Sketyuk"
+    subtitle="Perangkat yang memasang aplikasi SketYuk!"
     noun="Installation"
     permission="module.installations"
     :table-route="route('admin.installations.table')"

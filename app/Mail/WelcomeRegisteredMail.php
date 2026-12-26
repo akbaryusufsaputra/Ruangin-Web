@@ -21,7 +21,7 @@ class WelcomeRegisteredMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Selamat Datang di Sketyuk — Akun Anda Siap Digunakan',
+            subject: 'Selamat Datang di SketYuk! — Akun Anda Siap Digunakan',
         );
     }
 

@@ -3,10 +3,10 @@
 
 Halo **{{ $user->name }}**, masa aktif paket **{{ $previousPackage->name }}** Anda telah berakhir, sehingga sistem secara otomatis mengembalikan akun Anda ke paket **{{ $currentPackageName }}**.
 
-Tenang saja — seluruh data proyek yang sudah Anda buat tetap tersimpan dengan aman. Anda dapat mengaktifkan kembali fitur Pro kapan saja langsung dari aplikasi Sketyuk (pembayaran lewat Google Play):
+Tenang saja — seluruh data proyek yang sudah Anda buat tetap tersimpan dengan aman. Anda dapat mengaktifkan kembali fitur Pro kapan saja langsung dari aplikasi SketYuk! (pembayaran lewat Google Play):
 
 <x-mail::button :url="$renewUrl">
-Buka Sketyuk di Google Play
+Buka SketYuk! di Google Play
 </x-mail::button>
 
 Terima kasih,<br>
