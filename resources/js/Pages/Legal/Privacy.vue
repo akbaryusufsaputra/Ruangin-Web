@@ -68,17 +68,22 @@ const lang = ref("id");
 const content = {
   id: {
     title: "Kebijakan Privasi",
-    updated: "Terakhir diperbarui: 24 Desember 2026",
-    intro: `Kebijakan ini menjelaskan data apa yang dikumpulkan aplikasi ${props.appName} (Denah & Material), untuk apa data itu dipakai, dan bagaimana kamu bisa menghapusnya. Semua fitur ukur, sketsa, dan hitung material tetap bisa dipakai tanpa akun dan tanpa internet; data hanya dikirim ke server kami kalau kamu masuk (login) dan memakai fitur sinkron.`,
+    updated: "Terakhir diperbarui: 26 Desember 2026",
+    intro: `Kebijakan ini menjelaskan data apa yang dikumpulkan aplikasi ${props.appName} (Denah & Material), untuk apa data itu dipakai, dan bagaimana kamu bisa menghapusnya. Semua fitur ukur, sketsa, dan hitung material tetap bisa dipakai tanpa akun dan tanpa internet; data akun dan proyek hanya dikirim ke server kami kalau kamu masuk (login). Tanpa login, yang dikirim saat ada internet hanya data pemakaian, laporan error, dan kode notifikasi yang dijelaskan di bawah.`,
     sections: [
       {
         heading: "Data yang kami kumpulkan",
         items: [
           "Data akun dan profil: nama, email, nomor HP, alamat, profesi, dan nama usaha yang kamu isi. Kalau masuk dengan Google, kami menerima nama, email, dan ID akun Google kamu.",
-          "Data proyek dan Quick Calc yang kamu sinkronkan: nama proyek, denah, ukuran ruangan, dan perkiraan anggaran.",
+          "Data proyek dan Quick Calc yang kamu sinkronkan: nama proyek, denah, ukuran ruangan, catatan, dan perkiraan anggaran.",
+          "Info proyek yang kamu isi sendiri: nama dan nomor HP klien, alamat, lokasi di peta, nama surveyor, tanggal survey, dan catatan. Kalau kamu login, info ini ikut tersinkron. Pastikan klien kamu setuju datanya disimpan.",
+          "Lokasi: hanya kalau kamu mengetuk \"Pakai lokasi saya\" di Info proyek dan memberi izin. Aplikasi mengambil titik lokasi HP (termasuk lokasi akurat) satu kali, lalu menaruhnya sebagai link Google Maps di info proyek. Kalau kamu login dan menyimpannya, titik itu ikut tersinkron. Aplikasi tidak mengambil lokasi di latar belakang, dan kamu bisa mengisi alamat sendiri tanpa memberi izin lokasi.",
+          "Material buatan sendiri: kalau kamu login, material yang kamu buat (nama, bahan, dan harga) dikirim ke tim kami untuk ditinjau. Kalau disetujui, material itu bisa dipakai pengguna lain tanpa nama kamu.",
           "Riwayat pembelian: paket yang dibeli, harga, dan bukti pembelian dari Google Play. Kami tidak pernah menerima data kartu atau rekening; pembayaran diproses oleh Google Play.",
           "Masukan, laporan bug, komentar, dan screenshot yang kamu lampirkan, beserta model perangkat dan versi aplikasi.",
           "Data pemakaian aplikasi (telemetri) dan laporan error: kejadian seperti aplikasi dibuka atau pembelian dimulai, versi aplikasi, model perangkat, dan ID instalasi acak yang dibuat aplikasi (bukan nomor IMEI atau ID iklan).",
+          "ID perangkat Android, dikirim saat kamu masuk dengan Google, supaya Pro gratis hanya diberikan sekali per perangkat.",
+          "Alamat IP, dicatat untuk keamanan saat ada aktivitas akun, misalnya masuk atau membeli paket.",
           "Kode notifikasi acak dari Firebase (Google) yang dipakai untuk mengantar pengumuman ke HP kamu. Kode ini tidak dihubungkan dengan akun kamu.",
         ],
       },
@@ -87,16 +92,18 @@ const content = {
         items: [
           "Foto survei dan foto ruangan tetap tersimpan di HP kamu dan tidak di-upload ke server. Kalau ganti HP, pakai fitur cadangan (.zip) di aplikasi.",
           "Fitur input suara memakai layanan pengenalan suara di perangkat (bisa disediakan oleh Google). Rekaman suara tidak dikirim ke server kami.",
-          "Data kamera, AR, sensor gerak, dan pengukur laser Bluetooth hanya dipakai di perangkat untuk mengukur.",
+          "Data kamera, AR, sensor gerak, dan pengukur laser Bluetooth hanya dipakai di perangkat untuk mengukur. Di Android 11 ke bawah, sistem meminta izin lokasi untuk mencari pengukur laser Bluetooth; pencarian itu tidak menyimpan lokasi kamu.",
         ],
       },
       {
         heading: "Untuk apa data dipakai",
         items: [
           "Menyediakan akun, sinkron proyek antar perangkat, dan cadangan di cloud.",
+          "Menyimpan lokasi proyek supaya bisa dibuka lagi di Google Maps.",
           "Mengaktifkan paket Pro dan memverifikasi pembelian ke Google Play.",
           "Menanggapi masukan dan laporan bug, termasuk mengirim email notifikasi ke tim kami.",
           "Memperbaiki aplikasi berdasarkan data pemakaian dan laporan error.",
+          "Mencegah penyalahgunaan, misalnya Pro gratis yang diambil berkali-kali.",
           "Mengirim email terkait akun, misalnya pengingat masa aktif paket.",
           "Mengirim pengumuman lewat notifikasi HP. Kamu bisa mematikannya di pengaturan HP.",
         ],
@@ -107,7 +114,7 @@ const content = {
       },
       {
         heading: "Keamanan dan penyimpanan",
-        body: "Semua data dikirim lewat koneksi terenkripsi (HTTPS). Data akun disimpan selama akun kamu aktif. Catatan transaksi pembelian tetap kami simpan setelah akun dihapus karena dibutuhkan untuk pembukuan, tetapi tidak lagi terhubung dengan nama atau kontak kamu.",
+        body: "Semua data dikirim lewat koneksi terenkripsi (HTTPS). Data akun disimpan selama akun kamu aktif. Catatan transaksi pembelian tetap kami simpan setelah akun dihapus karena dibutuhkan untuk pembukuan, tetapi tidak lagi terhubung dengan nama atau kontak kamu. ID perangkat dan ID akun Google yang pernah dipakai untuk Pro gratis juga tetap disimpan supaya tidak bisa diambil dua kali.",
       },
       {
         heading: "Anak-anak",
@@ -123,17 +130,22 @@ const content = {
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: 24 December 2026",
-    intro: `This policy explains what data the ${props.appName} app (Floor Plan & Materials) collects, what it is used for, and how you can delete it. Every measuring, sketching and material calculation feature works without an account and without internet; data is only sent to our server when you sign in and use sync.`,
+    updated: "Last updated: 26 December 2026",
+    intro: `This policy explains what data the ${props.appName} app (Floor Plan & Materials) collects, what it is used for, and how you can delete it. Every measuring, sketching and material calculation feature works without an account and without internet; account and project data is only sent to our server when you sign in. Without signing in, only the usage data, error reports and notification code described below are sent when you are online.`,
     sections: [
       {
         heading: "Data we collect",
         items: [
           "Account and profile data: the name, email, phone number, address, profession and business name you enter. If you sign in with Google, we receive your name, email and Google account ID.",
-          "Projects and Quick Calc items you sync: project name, floor plan, room sizes and estimated budget.",
+          "Projects and Quick Calc items you sync: project name, floor plan, room sizes, notes and estimated budget.",
+          "Project info you enter yourself: client name and phone number, address, map location, surveyor name, survey date and notes. If you are signed in, this info is synced too. Make sure your client agrees to their data being stored.",
+          "Location: only when you tap \"Use my location\" in Project info and give permission. The app reads the phone's location (including precise location) once and puts it in the project info as a Google Maps link. If you are signed in and save it, that point is synced too. The app does not collect location in the background, and you can type an address without giving location permission.",
+          "Materials you create: if you are signed in, the materials you create (name, items and prices) are sent to our team for review. If approved, other users can use them, without your name.",
           "Purchase history: the package bought, its price and the Google Play purchase record. We never receive card or bank details; payment is processed by Google Play.",
           "Feedback, bug reports, comments and attached screenshots, together with the device model and app version.",
           "App usage (telemetry) and error reports: events such as app opened or purchase started, app version, device model, and a random installation ID created by the app (not the IMEI or advertising ID).",
+          "The Android device ID, sent when you sign in with Google, so that free Pro is given only once per device.",
+          "IP address, recorded for security during account activity such as signing in or buying a package.",
           "A random notification code from Firebase (Google) used to deliver announcements to your phone. It is not linked to your account.",
         ],
       },
@@ -142,16 +154,18 @@ const content = {
         items: [
           "Survey and room photos stay on your phone and are not uploaded. When changing phones, use the in-app backup (.zip).",
           "Voice input uses the device's speech recognition service (which may be provided by Google). Audio is not sent to our server.",
-          "Camera, AR, motion sensor and Bluetooth laser meter data are only used on the device to measure.",
+          "Camera, AR, motion sensor and Bluetooth laser meter data are only used on the device to measure. On Android 11 and older, the system asks for location permission to find a Bluetooth laser meter; that search does not store your location.",
         ],
       },
       {
         heading: "How we use data",
         items: [
           "To provide your account, sync projects between devices, and back them up in the cloud.",
+          "To save the project location so you can open it again in Google Maps.",
           "To activate Pro packages and verify purchases with Google Play.",
           "To respond to feedback and bug reports, including notification emails to our team.",
           "To improve the app using usage data and error reports.",
+          "To prevent abuse, such as claiming free Pro repeatedly.",
           "To send account emails, such as package expiry reminders.",
           "To send announcements as phone notifications. You can turn them off in your phone settings.",
         ],
@@ -162,7 +176,7 @@ const content = {
       },
       {
         heading: "Security and retention",
-        body: "All data is sent over an encrypted connection (HTTPS). Account data is kept while your account is active. Purchase transaction records are kept after an account is deleted because they are needed for bookkeeping, but they are no longer linked to your name or contact details.",
+        body: "All data is sent over an encrypted connection (HTTPS). Account data is kept while your account is active. Purchase transaction records are kept after an account is deleted because they are needed for bookkeeping, but they are no longer linked to your name or contact details. The device ID and Google account ID once used for free Pro are also kept, so it cannot be claimed twice.",
       },
       {
         heading: "Children",

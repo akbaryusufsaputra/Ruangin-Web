@@ -88,6 +88,7 @@
         <ul class="mt-3 list-disc space-y-1.5 pl-5">
           <li>Catatan transaksi pembelian, karena dibutuhkan untuk pembukuan. Catatan ini tidak lagi terhubung dengan nama atau kontak kamu.</li>
           <li>Masukan dan komentar yang sudah kamu kirim tetap ada, tetapi tidak lagi menampilkan nama kamu.</li>
+          <li>ID perangkat dan ID akun Google yang pernah dipakai untuk Pro gratis, supaya tidak bisa diambil dua kali.</li>
           <li>Data proyek yang masih ada di HP kamu tidak ikut terhapus; hapus aplikasinya untuk menghapus data itu.</li>
         </ul>
       </section>
