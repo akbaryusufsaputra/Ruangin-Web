@@ -267,6 +267,7 @@ class AuthController extends Controller
 
         try {
             $user = DB::transaction(function () use ($referrals, $code, $claims, $request): User {
+                $code = $referrals->takeSeat($code); // first: see takeSeat()
                 $user = $this->registerFromGoogle($claims);
                 $referrals->attach($code, $user, $claims['sub'], $request);
                 if (! $this->grantSignupTrial($user, $claims['sub'], $request->input('device_id'), Referrals::FRIEND_DAYS)) {
@@ -274,7 +275,7 @@ class AuthController extends Controller
                 }
 
                 return $user;
-            });
+            }, attempts: 3);
         } catch (UniqueConstraintViolationException) {
             throw new ReferralRejected('referral_device_used'); // the same account signed up twice at once
         }

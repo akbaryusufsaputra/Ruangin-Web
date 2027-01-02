@@ -86,8 +86,16 @@ class PlayPurchaseService
             ->when($orderId, fn ($q) => $q->where('external_order_id', $orderId))
             ->get();
 
-        foreach ($rows as $trx) {
-            DB::transaction(function () use ($trx): void {
+        $done = 0;
+        foreach ($rows as $row) {
+            DB::transaction(function () use ($row, &$done): void {
+                // Google sends the same refund more than once, sometimes at the same moment.
+                // The lock comes first: MySQL then shows what the other one already saved.
+                User::withTrashed()->whereKey($row->user_id)->lockForUpdate()->first();
+                $trx = Transaction::with(['user', 'package'])->whereKey($row->id)->lockForUpdate()->first();
+                if ($trx?->status !== 'approved') {
+                    return;
+                }
                 $wasCurrent = $this->isCurrentGrant($trx);
                 $trx->update(['status' => 'refunded', 'refunded_at' => now()]);
 
@@ -107,10 +115,11 @@ class PlayPurchaseService
                     subject: $trx,
                     properties: ['order_id' => $trx->external_order_id],
                 );
-            });
+                $done++;
+            }, attempts: 3);
         }
 
-        return $rows->count();
+        return $done;
     }
 
     /**

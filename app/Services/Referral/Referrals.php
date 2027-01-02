@@ -98,10 +98,9 @@ class Referrals
         return $code;
     }
 
-    /** Call inside the transaction that creates the account. */
+    /** Call inside the transaction that creates the account, with a code from takeSeat(). */
     public function attach(ReferralCode $code, User $friend, string $googleSub, Request $request): Referral
     {
-        $code = $this->takeSeat($code);
         RateLimiter::hit('referral-signup-ip:'.$request->ip(), 86400);
 
         try {
@@ -126,7 +125,10 @@ class Referrals
         return $referral;
     }
 
-    /** Counts one use under a row lock, so the last seat goes to one person. */
+    /**
+     * Counts one use under a row lock, so the last seat goes to one person. Must be the first query
+     * of the transaction: MySQL counts from the moment of the first read, and would miss others.
+     */
     public function takeSeat(ReferralCode $code): ReferralCode
     {
         $locked = ReferralCode::whereKey($code->id)->lockForUpdate()->firstOrFail();

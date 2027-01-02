@@ -12,6 +12,7 @@ use App\Models\Transaction;
 use App\Models\TrialClaim;
 use App\Models\User;
 use App\Services\Google\PlayIntegrity;
+use App\Services\GooglePlay\PlayPurchaseService;
 use App\Services\Referral\ProRewards;
 use App\Services\Referral\ReferralRejected;
 use App\Services\Referral\Referrals;
@@ -748,5 +749,26 @@ class ReferralTest extends TestCase
     {
         $this->friend();
         $this->assertTrue(ActivityLog::where('action', 'referral.used')->exists());
+    }
+
+    public function test_second_refund_notice_arriving_in_between_takes_the_days_once(): void
+    {
+        $this->give($this->inviter, 'free');
+        $first = $this->buy($this->inviter, 'ruangin_pro_pass_2d');
+        $this->buy($this->inviter, 'ruangin_pro_pass_2d');
+        $this->assertDaysLeft(4, $this->inviter);
+
+        // Right after the first notice has read the payment, a second one runs completely.
+        $again = true;
+        Transaction::retrieved(function (Transaction $trx) use (&$again, $first): void {
+            if ($again && $trx->id === $first->id) {
+                $again = false;
+                app(PlayPurchaseService::class)->refund($first->purchase_token, $first->external_order_id);
+            }
+        });
+        app(PlayPurchaseService::class)->refund($first->purchase_token, $first->external_order_id);
+
+        $this->assertFalse($again);
+        $this->assertDaysLeft(2, $this->inviter);
     }
 }

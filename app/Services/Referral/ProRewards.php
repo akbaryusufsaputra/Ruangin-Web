@@ -104,7 +104,7 @@ class ProRewards
                 subject: $inviter,
                 properties: ['reward_id' => $reward->id, 'reason' => $reason],
             );
-        });
+        }, attempts: 3);
     }
 
     private function samePhone(User $a, User $b): bool
@@ -152,7 +152,7 @@ class ProRewards
             $next->update(['status' => 'active', 'starts_at' => now(), 'ends_at' => $ends]);
 
             return $next;
-        });
+        }, attempts: 3);
     }
 
     /** Another package replaces the running days: what is left is saved for later. */
@@ -193,8 +193,13 @@ class ProRewards
     /** The payment behind a reward was refunded, at any time. */
     public function revoke(Transaction $trx): void
     {
-        foreach (ProReward::where('transaction_id', $trx->id)->whereNotIn('status', ['rejected', 'revoked'])->lockForUpdate()->get() as $reward) {
-            $this->revokeReward($reward, $trx);
+        foreach (ProReward::where('transaction_id', $trx->id)->pluck('user_id', 'id') as $id => $userId) {
+            // Account first, then the reward: the same order as release(), so they cannot block each other.
+            User::withTrashed()->whereKey($userId)->lockForUpdate()->first();
+            $reward = ProReward::whereKey($id)->lockForUpdate()->first();
+            if ($reward !== null && ! in_array($reward->status, ['rejected', 'revoked'], true)) {
+                $this->revokeReward($reward, $trx);
+            }
         }
     }
 
@@ -230,7 +235,7 @@ class ProRewards
         if ($user === null || ! $this->movable($user)) {
             return;
         }
-        foreach (ProReward::where('user_id', $user->id)->where('status', 'active')->where('starts_at', '>=', $after)->get() as $later) {
+        foreach (ProReward::where('user_id', $user->id)->where('status', 'active')->where('starts_at', '>=', $after)->lockForUpdate()->get() as $later) {
             $later->update(['starts_at' => $later->starts_at->copy()->subSeconds($seconds), 'ends_at' => $later->ends_at->copy()->subSeconds($seconds)]);
         }
         $ends = $user->package_expires_at->copy()->subSeconds($seconds);
