@@ -46,6 +46,7 @@ return [
                 ['module' => 'Transaksi', 'activities' => [
                     ['label' => 'Menu Transaksi & Pendapatan', 'value' => 'module.transactions.index'],
                 ]],
+                ['module' => 'Kode Undangan', 'activities' => $crud('referral-codes', 'Kode Undangan', ['index', 'create', 'edit'])],
             ],
         ],
         [

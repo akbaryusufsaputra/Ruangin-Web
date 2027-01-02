@@ -9,6 +9,7 @@ use App\Models\ContentItem;
 use App\Models\Installation;
 use App\Services\AppVersionPolicy;
 use App\Services\Contest\Contest;
+use App\Services\Referral\Referrals;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -51,6 +52,7 @@ class AppConfigAndTelemetryController extends Controller
             'parameters' => $parameters,
             'content' => [...Contest::notices(), ...$content],
             'app' => $appVersions->configPayload(),
+            'referral' => ['enabled' => Referrals::enabled(), 'friend_days' => Referrals::FRIEND_DAYS],
             'server_time' => now()->toIso8601String(),
         ]);
     }

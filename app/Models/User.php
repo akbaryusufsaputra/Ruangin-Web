@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Mail\PackageUpgradedMail;
 use App\Models\Concerns\HasDatatable;
+use App\Services\Referral\ProRewards;
 use App\Services\FounderSlots;
 use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
@@ -19,12 +20,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasDatatable, HasFactory, Notifiable, SoftDeletes;
+    use HasApiTokens, HasDatatable, HasFactory, Notifiable, SoftDeletes, TwoFactorAuthenticatable;
 
     public array $searchable = ['name', 'email', 'phone'];
 
@@ -53,6 +55,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
     ];
 
     protected function casts(): array
@@ -63,6 +67,7 @@ class User extends Authenticatable
             'package_started_at' => 'datetime',
             'package_expires_at' => 'datetime',
             'package_expiry_reminded_at' => 'datetime',
+            'two_factor_confirmed_at' => 'datetime',
             'is_active' => 'boolean',
             'password' => 'hashed',
             'deleted_at' => 'datetime',
@@ -143,7 +148,7 @@ class User extends Authenticatable
             'package_note' => $note,
         ]);
 
-        return PackageHistory::create([
+        $history = PackageHistory::create([
             'user_id' => $this->id,
             'from_package_id' => $previous,
             'to_package_id' => $target->id,
@@ -154,6 +159,9 @@ class User extends Authenticatable
             'expires_at' => null,
             'notes' => $note,
         ]);
+        app(ProRewards::class)->activateNext($this); // saved Pro days start now
+
+        return $history;
     }
 
     /** Lifetime Founder owners (they get Bantuan Prioritas). */
@@ -263,6 +271,7 @@ class User extends Authenticatable
         );
 
         $paid = $amountPaidIdr ?? $newPackage->price_idr;
+        app(ProRewards::class)->pause($this, $newPackage);
 
         $this->update([
             'package_id' => $newPackage->id,
@@ -346,6 +355,7 @@ class User extends Authenticatable
         DB::transaction(function () use ($channel) {
             $this->projects()->delete();
             $this->quickCalcItems()->delete();
+            UserDevice::where('user_id', $this->id)->delete();
 
             $this->forceFill([
                 'name' => 'Akun dihapus',

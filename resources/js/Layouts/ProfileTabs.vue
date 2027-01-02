@@ -35,6 +35,7 @@ export default {
       tabs: [
         { label: "Profile", route: "admin.profile.show" },
         { label: "Password", route: "admin.profile.password" },
+        { label: "2 Langkah", route: "admin.profile.two-factor" },
       ],
     };
   },

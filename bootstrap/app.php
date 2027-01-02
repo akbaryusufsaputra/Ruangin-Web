@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureAppBuildSupported;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\HasAccess;
+use App\Http\Middleware\RequireTwoFactor;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -32,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'active' => EnsureUserIsActive::class,
             'has_access' => HasAccess::class,
+            'two_factor' => RequireTwoFactor::class,
             'app.build' => EnsureAppBuildSupported::class,
         ]);
     })

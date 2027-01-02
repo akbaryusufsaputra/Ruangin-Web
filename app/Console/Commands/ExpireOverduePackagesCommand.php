@@ -57,6 +57,14 @@ class ExpireOverduePackagesCommand extends Command
                 continue;
             }
 
+            // Google may just have ended it, and saved Pro days may already be running.
+            $user->refresh();
+            if (! $user->hasExpiredPackage()) {
+                $downgradedCount++;
+
+                continue;
+            }
+
             $user->downgradeToFree('system_expired', 'Otomatis turun dari Pro (masa aktif habis)');
             $newPackage = $user->fresh()->package;
 
@@ -71,7 +79,7 @@ class ExpireOverduePackagesCommand extends Command
                 ]
             );
 
-            if ($user->email && $previousPackage) {
+            if ($user->email && $previousPackage && ! $newPackage?->is_pro) {
                 try {
                     Mail::to($user->email)->send(new PackageExpiredMail($user, $previousPackage));
                 } catch (\Throwable $e) {

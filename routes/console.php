@@ -14,6 +14,17 @@ Schedule::command('packages:expire-overdue')
     ->hourly()
     ->withoutOverlapping();
 
+// Ajak teman: cek ulang hadiah yang masa tahannya selesai, nyalakan hari Pro yang tersimpan (setiap jam)
+Schedule::command('referrals:process')
+    ->hourlyAt(10)
+    ->withoutOverlapping();
+
+// Cari refund Google Play yang pemberitahuannya tidak sampai (setiap hari)
+Schedule::command('google-play:check-voided')
+    ->dailyAt('03:30')
+    ->timezone('Asia/Jakarta')
+    ->withoutOverlapping();
+
 // Hapus token API Sanctum yang sudah kedaluwarsa (setiap hari)
 Schedule::command('sanctum:prune-expired --hours=24')
     ->daily()

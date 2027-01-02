@@ -20,11 +20,13 @@ use App\Http\Controllers\Admin\PricebookEntryController;
 use App\Http\Controllers\Admin\PriceListController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ReferralCodeController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SwitchRoleController;
 use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\TransactionController;
+use App\Http\Controllers\Admin\TwoFactorController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsappSettingController;
 use App\Http\Controllers\ContestPageController;
@@ -95,6 +97,15 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
         Route::get('/password', 'showPassword')->name('password');
         Route::put('/password', 'updatePassword')->name('password-update');
     });
+    Route::controller(TwoFactorController::class)->prefix('user/two-factor')->name('profile.two-factor')->group(function () {
+        Route::get('/', 'show');
+        Route::middleware('throttle:5,1')->group(function () {
+            Route::post('/', 'store')->name('.store');
+            Route::post('/confirm', 'confirm')->name('.confirm');
+            Route::post('/verify', 'verify')->name('.verify');
+            Route::delete('/', 'destroy')->name('.destroy');
+        });
+    });
 
     /* No has_access on purpose: a role without permissions must still be able to switch away. */
     Route::post('switch-role', [SwitchRoleController::class, 'store'])->name('switch-role');
@@ -115,6 +126,23 @@ Route::prefix('backend')->name('admin.')->middleware(['auth:sanctum', 'active'])
         ->middleware('has_access:module.packages.run-expire');
     $crud('features', FeatureController::class, 'features', 'feature');
     $crud('transactions', TransactionController::class, 'transactions', 'transaction', ['index']);
+
+    Route::controller(ReferralCodeController::class)->prefix('referral-codes')->name('referral-codes.')->group(function () {
+        Route::middleware('has_access:module.referral-codes.index')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/table', 'table')->name('table');
+        });
+        Route::middleware(['has_access:module.referral-codes.create', 'two_factor'])->group(function () {
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+        });
+        Route::middleware(['has_access:module.referral-codes.edit', 'two_factor'])->group(function () {
+            Route::post('/switch', 'switch')->name('switch');
+            Route::get('/{referralCode}/edit', 'edit')->name('edit')->whereNumber('referralCode');
+            Route::put('/{referralCode}', 'update')->name('update')->whereNumber('referralCode');
+            Route::post('/{referralCode}/toggle', 'toggle')->name('toggle')->whereNumber('referralCode');
+        });
+    });
 
     // App Management
     $crud('app-configs', AppConfigController::class, 'app-configs', 'appConfig');

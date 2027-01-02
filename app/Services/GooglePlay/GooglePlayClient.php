@@ -57,6 +57,18 @@ class GooglePlayClient
         return $this->get("/purchases/subscriptionsv2/tokens/{$token}");
     }
 
+    /** One order: state (PROCESSED, REFUNDED, …) and total, the amount really paid. */
+    public function getOrder(string $orderId): array
+    {
+        return $this->get('/orders/'.rawurlencode($orderId));
+    }
+
+    /** Refunds and chargebacks since $startMs (at most 30 days ago), subscriptions included. */
+    public function voidedPurchases(int $startMs, ?string $pageToken = null): array
+    {
+        return $this->get('/purchases/voidedpurchases?'.http_build_query(array_filter(['startTime' => $startMs, 'type' => 1, 'token' => $pageToken])));
+    }
+
     public function acknowledgeProduct(string $productId, string $token): void
     {
         $this->post("/purchases/products/{$productId}/tokens/{$token}:acknowledge");

@@ -4,9 +4,11 @@ namespace App\Services\GooglePlay;
 
 use App\Models\ActivityLog;
 use App\Models\Package;
+use App\Models\ProReward;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Services\FounderSlots;
+use App\Services\Referral\ProRewards;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +25,10 @@ use Illuminate\Support\Facades\Log;
  */
 class PlayPurchaseService
 {
-    public function __construct(private readonly GooglePlayClient $play) {}
+    public function __construct(
+        private readonly GooglePlayClient $play,
+        private readonly ProRewards $rewards,
+    ) {}
 
     public function redeem(User $user, string $productId, string $token): Transaction
     {
@@ -75,7 +80,7 @@ class PlayPurchaseService
     /** Voided purchase (refund, chargeback, revoke). */
     public function refund(string $token, ?string $orderId = null): int
     {
-        $rows = Transaction::with('user')
+        $rows = Transaction::with(['user', 'package'])
             ->where('purchase_token', $token)
             ->where('status', 'approved')
             ->when($orderId, fn ($q) => $q->where('external_order_id', $orderId))
@@ -86,7 +91,13 @@ class PlayPurchaseService
                 $wasCurrent = $this->isCurrentGrant($trx);
                 $trx->update(['status' => 'refunded', 'refunded_at' => now()]);
 
-                if ($trx->user && $wasCurrent) {
+                $this->rewards->revoke($trx);
+                if ($trx->package?->product_type === 'pass') {
+                    // A Pass that was added to running days has its own reward row, handled above.
+                    if (ProReward::where('transaction_id', $trx->id)->where('source', ProReward::OWN)->doesntExist()) {
+                        $this->rewards->refundPass($trx);
+                    }
+                } elseif ($trx->user && $wasCurrent) {
                     $trx->user->downgradeToFree('google_play_refund', "Pembelian Google Play {$trx->external_order_id} di-refund.");
                 }
 
@@ -100,6 +111,35 @@ class PlayPurchaseService
         }
 
         return $rows->count();
+    }
+
+    /**
+     * Asks Google whether this payment is real money that stayed paid. Null = no clear answer
+     * yet (network, missing permission, refund being handled): ask again later.
+     */
+    public function stillPaid(Transaction $trx): ?bool
+    {
+        try {
+            $purchase = $this->fetch($trx->package, (string) $trx->store_product_id, (string) $trx->purchase_token);
+            if ($purchase->isTest || $purchase->isFree || in_array($purchase->state, [PlayPurchase::REVOKED, PlayPurchase::CANCELED], true)) {
+                return false;
+            }
+            $order = $this->play->getOrder((string) $trx->external_order_id);
+        } catch (PlayPurchaseException) {
+            return false;
+        } catch (\Throwable $e) {
+            Log::warning("Cek ulang pembayaran {$trx->code} ke Google Play gagal: {$e->getMessage()}");
+
+            return null;
+        }
+
+        return match ($order['state'] ?? null) {
+            'PROCESSED' => isset($order['total'])
+                ? (int) ($order['total']['units'] ?? 0) > 0 || (int) ($order['total']['nanos'] ?? 0) > 0
+                : null,
+            'CANCELED', 'REFUNDED', 'PARTIALLY_REFUNDED' => false,
+            default => null,
+        };
     }
 
     /** Retry acknowledgements that failed earlier (Play refunds anything unacknowledged after 3 days). */
@@ -155,7 +195,9 @@ class PlayPurchaseService
 
         try {
             $trx = DB::transaction(function () use ($user, $package, $purchase, $existing): Transaction {
-                $amount = $purchase->isTest ? 0 : (int) $package->price_idr;
+                User::whereKey($user->id)->lockForUpdate()->first();
+                $user->refresh();
+                $amount = $purchase->isTest || $purchase->isFree ? 0 : (int) $package->price_idr;
                 $trx = $existing
                     ?? Transaction::where('purchase_token', $purchase->token)->where('status', 'pending')->first()
                     ?? new Transaction(['requested_at' => $purchase->purchasedAt]);
@@ -165,7 +207,8 @@ class PlayPurchaseService
 
                 // A one-time unlock bought by an active Pro user must not replace their Pro package.
                 $history = null;
-                if ($package->is_pro || ! $user->isProActive()) {
+                $addsDays = $package->product_type === 'pass' && $user->isProActive();
+                if (! $addsDays && ($package->is_pro || ! $user->isProActive())) {
                     $history = $user->assignPackageManually(
                         newPackage: $package,
                         amountPaidIdr: $amount,
@@ -189,8 +232,13 @@ class PlayPurchaseService
                     'store_product_id' => $purchase->productId,
                     'approved_at' => $approvedAt,
                     'expires_at' => $purchase->expiresAt ?? $history?->expires_at,
-                    'notes' => $purchase->isTest ? 'Pembelian tester (license testing) — tidak dihitung pendapatan.' : ($isRenewal ? 'Perpanjangan otomatis' : null),
+                    'notes' => $purchase->isTest ? 'Pembelian tester (license testing) — tidak dihitung pendapatan.'
+                        : ($purchase->isFree ? 'Gratis dari Google (kode promo / masa coba) — tidak dihitung pendapatan.' : ($isRenewal ? 'Perpanjangan otomatis' : null)),
                 ])->save();
+
+                if ($addsDays) {
+                    $this->rewards->addPass($user, $package, $trx);
+                }
 
                 return $trx;
             });
@@ -206,6 +254,12 @@ class PlayPurchaseService
             subject: $trx,
             properties: ['order_id' => $purchase->orderId, 'test' => $purchase->isTest],
         );
+
+        try {
+            $this->rewards->earn($trx->setRelation('package', $package));
+        } catch (\Throwable $e) {
+            report($e); // never in the way of a paid purchase; referrals:process picks it up
+        }
 
         $this->acknowledge($trx, $package, $purchase);
 

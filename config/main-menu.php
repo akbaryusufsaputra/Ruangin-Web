@@ -37,6 +37,7 @@ return [
         $item('menuPackage', 'Packages', 'admin.packages.index', 'module.packages.index'),
         $item('menuFeature', 'Features', 'admin.features.index', 'module.features.index'),
         $item('menuTransaction', 'Transaksi', 'admin.transactions.index', 'module.transactions.index'),
+        $item('menuReferralCode', 'Kode Undangan', 'admin.referral-codes.index', 'module.referral-codes.index'),
 
         $section('sectionAppManagement', 'App Management'),
         $item('menuAppConfig', 'App Configs', 'admin.app-configs.index', 'module.app-configs.index'),

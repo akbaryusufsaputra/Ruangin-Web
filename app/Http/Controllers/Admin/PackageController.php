@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Feature;
 use App\Models\Package;
+use App\Services\Referral\ProRewards;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,7 +18,7 @@ use Inertia\Response;
 class PackageController extends Controller
 {
     /** Codes the mobile app depends on: never renamed or deleted. */
-    public const CORE_CODES = ['free', 'pro_pass_2d', 'quick_calc_unlock', 'ruangin_pro_monthly', 'ruangin_pro_yearly', 'ruangin_pro_lifetime', Package::SAHABAT_SKET_CODE];
+    public const CORE_CODES = ['free', 'pro_pass_2d', 'quick_calc_unlock', 'ruangin_pro_monthly', 'ruangin_pro_yearly', 'ruangin_pro_lifetime', Package::SAHABAT_SKET_CODE, ProRewards::PACKAGE_CODE];
 
     private function breadcrumbs(array $extra = []): array
     {

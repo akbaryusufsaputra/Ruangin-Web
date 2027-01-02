@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\MaterialSuggestionController;
 use App\Http\Controllers\Api\V1\PackageController;
 use App\Http\Controllers\Api\V1\PricebookController;
 use App\Http\Controllers\Api\V1\ProjectSyncController;
+use App\Http\Controllers\Api\V1\ReferralController;
 use App\Services\Contest\ContestScorer;
 use Illuminate\Support\Facades\Route;
 
@@ -48,6 +49,8 @@ Route::prefix('v1')->group(function (): void {
 
         // Payments: Google Play Billing (purchase in-app, server verifies & activates)
         Route::post('/purchases/google-play', [GooglePlayController::class, 'redeem'])->middleware('throttle:redeem');
+        // Ajak teman: own code and reward days
+        Route::get('/referral', [ReferralController::class, 'show']);
         Route::get('/transactions', [PackageController::class, 'myTransactions']);
 
         // AHSP per daerah: regions, published AHSP libraries, published HSPK price lists

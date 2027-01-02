@@ -9,7 +9,10 @@ use App\Models\Package;
 use App\Models\Role;
 use App\Models\TrialClaim;
 use App\Models\User;
+use App\Models\UserDevice;
 use App\Services\GoogleIdTokenVerifier;
+use App\Services\Referral\ReferralRejected;
+use App\Services\Referral\Referrals;
 use App\Services\Security\EntitlementSigner;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
@@ -147,7 +150,10 @@ class AuthController extends Controller
             'device_name' => ['nullable', 'string', 'max:100'],
             // Android ID; limits the sign-up trial to one per device.
             'device_id' => ['nullable', 'string', 'max:128'],
+            // "Punya kode?": only for a new account (see App\Services\Referral\Referrals).
+            'referral_code' => ['nullable', 'string', 'max:40'],
         ]);
+        $typedCode = $existingOnly ? '' : trim((string) ($validated['referral_code'] ?? ''));
 
         $claims = $verifier->verify($validated['id_token']);
         if ($claims === null) {
@@ -179,9 +185,15 @@ class AuthController extends Controller
             if ($closed = $this->mobileSignupClosedResponse()) {
                 return $closed;
             }
-            $user = $this->registerFromGoogle($claims);
+            try {
+                [$user, $trialGranted] = $typedCode === ''
+                    ? $this->signUpWithGoogle($claims, $request)
+                    : $this->signUpWithCode($typedCode, $claims, $request);
+            } catch (ReferralRejected $e) {
+                return $e->toResponse();
+            }
             $isNewUser = true;
-            $trialGranted = $this->grantSignupTrial($user, $claims['sub'], $validated['device_id'] ?? null);
+            $this->sendWelcome($user);
         } else {
             if (! $user->is_active) {
                 return response()->json([
@@ -213,6 +225,10 @@ class AuthController extends Controller
             );
         }
 
+        if (Referrals::enabled()) {
+            UserDevice::remember($user, $request);
+        }
+
         $token = $this->issueToken($user, $validated['device_name'] ?? null);
 
         return response()->json([
@@ -225,8 +241,54 @@ class AuthController extends Controller
             'token_type' => 'Bearer',
             'is_new_user' => $isNewUser,
             'trial_granted' => $trialGranted,
+            'trial_days' => ! $trialGranted ? 0 : ($typedCode === '' ? TrialClaim::DAYS : Referrals::FRIEND_DAYS),
+            ...(! $isNewUser && $typedCode !== '' ? ['referral_message' => 'Kode undangan hanya untuk pendaftar baru.'] : []),
             'user' => $this->formatUserPayload($user->fresh('package')),
         ]);
+    }
+
+    /** @return array{User, bool} the new account and whether it got the 2-day trial */
+    private function signUpWithGoogle(array $claims, Request $request): array
+    {
+        $user = $this->registerFromGoogle($claims);
+
+        return [$user, $this->grantSignupTrial($user, $claims['sub'], $request->input('device_id'))];
+    }
+
+    /**
+     * Account, invitation and the 7 days are written together or not at all.
+     *
+     * @return array{User, bool}
+     */
+    private function signUpWithCode(string $typedCode, array $claims, Request $request): array
+    {
+        $referrals = app(Referrals::class);
+        $code = $referrals->check($typedCode, $claims['sub'], $request);
+
+        try {
+            $user = DB::transaction(function () use ($referrals, $code, $claims, $request): User {
+                $user = $this->registerFromGoogle($claims);
+                $referrals->attach($code, $user, $claims['sub'], $request);
+                if (! $this->grantSignupTrial($user, $claims['sub'], $request->input('device_id'), Referrals::FRIEND_DAYS)) {
+                    throw new ReferralRejected('referral_device_used');
+                }
+
+                return $user;
+            });
+        } catch (UniqueConstraintViolationException) {
+            throw new ReferralRejected('referral_device_used'); // the same account signed up twice at once
+        }
+
+        return [$user, true];
+    }
+
+    private function sendWelcome(User $user): void
+    {
+        try {
+            Mail::to($user->email)->send(new WelcomeRegisteredMail($user));
+        } catch (\Throwable $e) {
+            Log::warning("Gagal mengirim email selamat datang mobile ke {$user->email}: {$e->getMessage()}");
+        }
     }
 
     /** Google sign-in for the web drawing page: unknown emails are refused. */
@@ -299,12 +361,6 @@ class AuthController extends Controller
             subject: $user,
         );
 
-        try {
-            Mail::to($user->email)->send(new WelcomeRegisteredMail($user));
-        } catch (\Throwable $e) {
-            Log::warning("Gagal mengirim email selamat datang mobile ke {$user->email}: {$e->getMessage()}");
-        }
-
         return $user;
     }
 
@@ -314,16 +370,16 @@ class AuthController extends Controller
      * throwaway accounts, so it gets no trial. The claim is kept after the account is deleted
      * (see TrialClaim).
      */
-    private function grantSignupTrial(User $user, ?string $googleSub, ?string $deviceId): bool
+    private function grantSignupTrial(User $user, ?string $googleSub, ?string $deviceId, int $days = TrialClaim::DAYS): bool
     {
         $trial = Package::query()->where('code', TrialClaim::PACKAGE_CODE)->first();
-        $deviceId = filled($deviceId) ? trim($deviceId) : null;
+        $deviceId = filled($deviceId) ? strtolower(trim($deviceId)) : null;
         if ($trial === null || ($googleSub === null && $deviceId === null) || TrialClaim::alreadyClaimed($googleSub, $deviceId)) {
             return false;
         }
 
         try {
-            DB::transaction(function () use ($user, $trial, $googleSub, $deviceId): void {
+            DB::transaction(function () use ($user, $trial, $googleSub, $deviceId, $days): void {
                 TrialClaim::create([
                     'google_sub' => $googleSub,
                     'device_id' => $deviceId,
@@ -335,8 +391,8 @@ class AuthController extends Controller
                     admin: $user,
                     amountPaidIdr: 0,
                     paymentMethod: $googleSub === null ? 'trial_email' : 'trial_google',
-                    notes: 'Pro gratis 2 hari (daftar dengan '.($googleSub === null ? 'email' : 'Google').')',
-                    customExpiresAt: now()->addDays(TrialClaim::DAYS),
+                    notes: "Pro gratis {$days} hari (daftar dengan ".($googleSub === null ? 'email' : 'Google').($days === TrialClaim::DAYS ? '' : ' dan kode undangan').')',
+                    customExpiresAt: now()->addDays($days),
                     sendMail: false,
                 );
             });

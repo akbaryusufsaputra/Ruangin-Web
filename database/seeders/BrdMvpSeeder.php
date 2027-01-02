@@ -7,6 +7,7 @@ use App\Models\ContentItem;
 use App\Models\Feature;
 use App\Models\Package;
 use App\Models\User;
+use App\Services\Referral\ProRewards;
 use Illuminate\Database\Seeder;
 
 class BrdMvpSeeder extends Seeder
@@ -122,9 +123,27 @@ class BrdMvpSeeder extends Seeder
             ]
         );
 
+        // Days earned by inviting friends ("Ajak teman"); given by the system, never sold.
+        Package::updateOrCreate(
+            ['code' => ProRewards::PACKAGE_CODE],
+            [
+                'product_type' => Package::ADMIN_GIFT_TYPE,
+                'store_product_id' => null,
+                'name' => 'Pro Hadiah Ajak Teman',
+                'price_idr' => 0,
+                'price_label' => 'Hadiah (tidak dijual)',
+                'duration_days' => 30,
+                'is_pro' => true,
+                'description' => 'Hari Pro dari mengajak teman. Diberikan otomatis oleh sistem.',
+                'features' => ['Semua fitur Pro selama masa hadiah'],
+                'is_active' => true,
+                'sort_order' => 8,
+            ]
+        );
+
         // Map every feature to the full Pro packages; the lifetime ones also get the priority extras.
         $proFeatureIds = array_values(array_diff_key($featureIdsByCode, array_flip($lifetimeOnly)));
-        foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly'] as $proCode) {
+        foreach (['pro_pass_2d', 'ruangin_pro_monthly', 'ruangin_pro_yearly', ProRewards::PACKAGE_CODE] as $proCode) {
             Package::where('code', $proCode)->first()?->entitledFeatures()->sync($proFeatureIds);
         }
         foreach (['ruangin_pro_lifetime', Package::SAHABAT_SKET_CODE] as $lifetimeCode) {

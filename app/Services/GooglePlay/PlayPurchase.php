@@ -29,6 +29,8 @@ final class PlayPurchase
         public readonly ?string $accountId,
         public readonly bool $isTest,
         public readonly ?string $linkedToken = null,
+        /** Nothing was charged: promo code, rewarded ad or free trial. */
+        public readonly bool $isFree = false,
     ) {}
 
     public static function fromProduct(string $productId, string $token, array $data): self
@@ -52,6 +54,7 @@ final class PlayPurchase
             acknowledged: (int) ($data['acknowledgementState'] ?? 0) === 1,
             accountId: $data['obfuscatedExternalAccountId'] ?? null,
             isTest: array_key_exists('purchaseType', $data) && (int) $data['purchaseType'] === 0,
+            isFree: in_array((int) ($data['purchaseType'] ?? -1), [1, 2], true),
         );
     }
 
@@ -81,6 +84,9 @@ final class PlayPurchase
             accountId: $data['externalAccountIdentifiers']['obfuscatedExternalAccountId'] ?? null,
             isTest: isset($data['testPurchase']),
             linkedToken: $data['linkedPurchaseToken'] ?? null,
+            // A promo code covers the first order only; renewals ("GPA.1234..0") are charged.
+            isFree: isset($line['offerPhase']['freeTrial'])
+                || (isset($line['signupPromotion']) && ! str_contains((string) ($data['latestOrderId'] ?? ''), '..')),
         );
     }
 }
