@@ -5,13 +5,18 @@ namespace Tests\Feature;
 use App\Mail\PackageExpiringSoonMail;
 use App\Mail\PackageUpgradedMail;
 use App\Mail\WelcomeRegisteredMail;
+use App\Models\Package;
+use App\Models\Project;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Firebase\JWT\JWT;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -164,6 +169,89 @@ class GoogleAuthTest extends TestCase
         ])->assertOk();
     }
 
+    /** Anyone can sign up with somebody else's email; the owner then arrives through Google. */
+    public function test_google_login_locks_out_whoever_registered_an_unverified_email(): void
+    {
+        $intruder = $this->postJson('/api/v1/auth/register', [
+            'name' => 'Penitip', 'email' => 'sari@gmail.com', 'password' => 'rahasia-penitip',
+        ])->assertCreated()->json('token');
+        $user = User::where('email', 'sari@gmail.com')->firstOrFail();
+        $project = Project::create(['user_id' => $user->id, 'client_uuid' => (string) Str::uuid(), 'name' => 'Rumah Sari']);
+        $user->assignPackageManually(Package::where('code', 'ruangin_pro_monthly')->firstOrFail(), amountPaidIdr: 0);
+        DB::table('sessions')->insert([
+            'id' => 'sesi-penitip', 'user_id' => $user->id, 'payload' => '', 'last_activity' => time(),
+        ]);
+
+        $owner = $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])
+            ->assertOk()->assertJsonPath('is_new_user', false)->json('token');
+
+        $this->postJson('/api/v1/auth/login', ['email' => 'sari@gmail.com', 'password' => 'rahasia-penitip'])
+            ->assertUnprocessable();
+        $this->meStatus($intruder, 401);
+        $this->meStatus($owner, 200);
+        $this->assertDatabaseMissing('sessions', ['id' => 'sesi-penitip']);
+
+        // Same account: its project and package are untouched.
+        $this->assertSame($user->id, $project->fresh()->user_id);
+        $this->assertSame('ruangin_pro_monthly', $user->fresh()->package->code);
+
+        // The next Google login signs nobody out.
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->assertOk();
+        $this->meStatus($owner, 200);
+    }
+
+    public function test_google_login_keeps_the_password_of_a_verified_email(): void
+    {
+        $token = $this->postJson('/api/v1/auth/register', [
+            'name' => 'Sari', 'email' => 'sari@gmail.com', 'password' => 'rahasia-sari',
+        ])->json('token');
+        $user = User::where('email', 'sari@gmail.com')->firstOrFail();
+
+        // A reset link sent to the address proves that its owner chose the password.
+        $this->post('/reset-password', [
+            'token' => Password::createToken($user), 'email' => 'sari@gmail.com',
+            'password' => 'rahasia-baru', 'password_confirmation' => 'rahasia-baru',
+        ])->assertSessionHasNoErrors();
+        $this->assertNotNull($user->fresh()->email_verified_at);
+        $this->meStatus($token, 401);
+
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->assertOk();
+        $this->postJson('/api/v1/auth/login', ['email' => 'sari@gmail.com', 'password' => 'rahasia-baru'])->assertOk();
+    }
+
+    public function test_locked_out_owner_sets_a_password_again_with_a_reset_link(): void
+    {
+        $this->postJson('/api/v1/auth/register', [
+            'name' => 'Sari', 'email' => 'sari@gmail.com', 'password' => 'rahasia-lama',
+        ])->assertCreated();
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken()])->assertOk();
+
+        $this->post('/reset-password', [
+            'token' => Password::createToken(User::where('email', 'sari@gmail.com')->firstOrFail()),
+            'email' => 'sari@gmail.com',
+            'password' => 'rahasia-baru', 'password_confirmation' => 'rahasia-baru',
+        ])->assertSessionHasNoErrors();
+
+        $this->postJson('/api/v1/auth/login', ['email' => 'sari@gmail.com', 'password' => 'rahasia-baru'])->assertOk();
+    }
+
+    /** Panel accounts are made by an admin, never by self sign-up, so nobody can plant one. */
+    public function test_google_login_keeps_the_password_of_a_panel_account(): void
+    {
+        $staff = User::where('email', 'staff@sketyuk.local')->firstOrFail();
+        $staff->forceFill(['user_type' => 'admin', 'email_verified_at' => null])->saveQuietly();
+
+        $this->postJson('/api/v1/auth/google', ['id_token' => $this->idToken(['email' => 'staff@sketyuk.local'])])->assertOk();
+        $this->postJson('/api/v1/auth/login', ['email' => 'staff@sketyuk.local', 'password' => 'password123'])->assertOk();
+    }
+
+    private function meStatus(string $token, int $status): void
+    {
+        $this->app['auth']->forgetGuards(); // the guard remembers the user between requests
+        $this->withToken($token)->getJson('/api/v1/auth/me')->assertStatus($status);
+        $this->app['auth']->forgetGuards();
+        $this->flushHeaders();
+    }
     public function test_refuses_tokens_that_fail_verification(): void
     {
         $bad = [

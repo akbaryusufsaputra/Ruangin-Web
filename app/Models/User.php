@@ -18,6 +18,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -321,6 +322,17 @@ class User extends Authenticatable
     {
         return $this->roles()->where('allow_mobile_login', true)->exists()
             || $this->roles()->doesntExist();
+    }
+
+    /**
+     * Ends every way in that was set up before the email was proven: the password becomes a
+     * random one and all tokens and web sessions go. Data, package and purchases stay.
+     */
+    public function revokeUnprovenAccess(): void
+    {
+        $this->forceFill(['password' => Str::random(48), 'remember_token' => null])->saveQuietly();
+        $this->tokens()->delete();
+        DB::table('sessions')->where('user_id', $this->id)->delete();
     }
 
     /**

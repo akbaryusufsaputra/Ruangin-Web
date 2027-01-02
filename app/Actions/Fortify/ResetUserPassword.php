@@ -14,7 +14,11 @@ class ResetUserPassword implements ResetsUserPasswords
             'password' => ['required', 'string', Password::min(8), 'confirmed'],
         ])->validate();
 
-        $user->forceFill(['password' => $input['password']])->save();
+        // The link went to the account's email, so whoever used it owns that address.
+        $user->forceFill([
+            'password' => $input['password'],
+            'email_verified_at' => $user->email_verified_at ?? now(),
+        ])->save();
         $user->tokens()->delete();
     }
 }

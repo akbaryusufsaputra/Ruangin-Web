@@ -168,6 +168,7 @@ class AuthController extends Controller
         }
 
         $isNewUser = false;
+        $passwordReset = false;
         $trialGranted = false;
         if ($user === null) {
             if ($existingOnly) {
@@ -191,7 +192,12 @@ class AuthController extends Controller
                 return $this->mobileLoginNotAllowedResponse();
             }
             // Link an email/password account to Google on its first Google login.
-            // Safe: Google verified that this person owns the email.
+            // Safe: Google verified that this person owns the email. Whoever signed up with it
+            // did not have to prove that, so an unproven password and its logins end here.
+            $passwordReset = $user->user_type === 'mobile' && $user->email_verified_at === null;
+            if ($passwordReset) {
+                $user->revokeUnprovenAccess();
+            }
             $user->forceFill([
                 'google_id' => $claims['sub'],
                 'email_verified_at' => $user->email_verified_at ?? now(),
@@ -203,13 +209,18 @@ class AuthController extends Controller
                 description: "{$user->name} login dengan Google melalui aplikasi Mobile.",
                 actor: $user,
                 subject: $user,
+                properties: $passwordReset ? ['password_reset' => true] : [],
             );
         }
 
         $token = $this->issueToken($user, $validated['device_name'] ?? null);
 
         return response()->json([
-            'message' => $isNewUser ? 'Akun baru dibuat dengan Google.' : 'Login dengan Google berhasil.',
+            'message' => match (true) {
+                $isNewUser => 'Akun baru dibuat dengan Google.',
+                $passwordReset => 'Login dengan Google berhasil. Demi keamanan, password lama tidak berlaku lagi. Buat yang baru lewat Lupa Password.',
+                default => 'Login dengan Google berhasil.',
+            },
             'token' => $token,
             'token_type' => 'Bearer',
             'is_new_user' => $isNewUser,
